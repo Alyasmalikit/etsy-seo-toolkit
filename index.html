@@ -4,46 +4,802 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RankCraft — Free Etsy SEO & Profit Toolkit</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="description" content="Free Etsy seller toolkit: optimize all 13 tags, audit listings, combine long-tail keywords, build high-converting titles, and calculate profit & Etsy Ads ROI." />
+  <link rel="canonical" href="https://etsy-seo-toolkit.pages.dev/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://etsy-seo-toolkit.pages.dev/" />
+  <meta property="og:title" content="RankCraft — Free Etsy SEO & Profit Toolkit" />
+  <meta property="og:description" content="Optimize all 13 Etsy tags, audit listing SEO, combine long-tail keywords, and calculate real profit after Etsy fees & ads." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RankCraft Etsy SEO & Profit Toolkit",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://etsy-seo-toolkit.pages.dev/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+    .brand span.badge {
+      background: #fff7ed;
+      color: var(--primary);
+      border: 1px solid #fed7aa;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .panel.active { display: block; }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-header h2 { font-size: 1.2rem; }
+    .preset-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .tag-pill.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .tag-pill.over { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .tag-pill button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+      color: inherit;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .stat-val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .checklist { list-style: none; margin-top: 12px; }
+    .checklist li {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .funnel-banner {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      background: #fff7ed;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      padding: 20px 16px 36px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    #toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <span class="brand-badge">RC</span>
-        <div>
-          <div class="brand-name">RankCraft</div>
-          <div class="brand-sub">Etsy Seller Toolkit</div>
-        </div>
-      </div>
 
-      <nav class="nav-list" id="nav-list" aria-label="Toolkit modules"></nav>
-
-      <div class="sidebar-footer">
-        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle">Toggle Theme</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="reset-state">Reset Saved Data</button>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h1 id="active-tool-title">13-Tag Optimizer</h1>
-          <p id="active-tool-desc" class="muted">Generate and validate 20-character Etsy tags with one-click copy.</p>
-        </div>
-        <div id="topbar-actions" class="topbar-actions"></div>
-      </header>
-
-      <section id="tool-workspace" class="workspace"></section>
-    </main>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      RankCraft <span class="badge">Free Etsy SEO Suite</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span style="font-size:0.8rem;color:var(--muted);" id="saveStatus">Auto-saved locally</span>
+      <button class="btn btn-sm" onclick="clearAllSaved()">Reset All</button>
+    </div>
   </div>
+</header>
 
-  <script src="js/tools-config.js"></script>
-  <script src="js/tools/tag-optimizer.js"></script>
-  <script src="js/tools/listing-audit.js"></script>
-  <script src="js/tools/keyword-finder.js"></script>
-  <script src="js/tools/copy-builder.js"></script>
-  <script src="js/tools/profit-calc.js"></script>
-  <script src="js/app.js"></script>
+<main class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('tags', this)">1. 13-Tag Optimizer</button>
+    <button class="tab-btn" onclick="switchTab('audit', this)">2. Listing SEO Audit</button>
+    <button class="tab-btn" onclick="switchTab('combiner', this)">3. Keyword Combiner</button>
+    <button class="tab-btn" onclick="switchTab('title', this)">4. Title &amp; Description</button>
+    <button class="tab-btn" onclick="switchTab('profit', this)">5. Profit &amp; Ads Calculator</button>
+  </nav>
+
+  <!-- TOOL 1: 13-TAG OPTIMIZER -->
+  <section id="panel-tags" class="panel active">
+    <div class="panel-header">
+      <h2>13-Tag Optimizer (20-Char Limit Check)</h2>
+      <div class="preset-group">
+        <button class="btn btn-sm" onclick="loadTagPreset('wedding')">Sample: Wedding Planner</button>
+        <button class="btn btn-sm" onclick="loadTagPreset('wallart')">Sample: Boho Wall Art</button>
+      </div>
+    </div>
+
+    <label for="tagInput">Add a tag (press Enter or comma — max 20 characters per Etsy tag):</label>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="tagInput" placeholder="e.g. digital wedding planner" onkeydown="handleTagKey(event)" />
+      <button class="btn btn-primary" onclick="addTagFromInput()">Add</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-box">
+        <div style="font-size:0.8rem;color:var(--muted);">Tags Used</div>
+        <div class="stat-val" id="tagCount">0 / 13</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.8rem;color:var(--muted);">Over 20 Chars</div>
+        <div class="stat-val" id="tagOverCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.8rem;color:var(--muted);">Duplicate Words</div>
+        <div class="stat-val" id="tagDupCount">0</div>
+      </div>
+    </div>
+
+    <div class="tag-list" id="tagContainer"></div>
+
+    <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-primary" onclick="copyTags()">Copy All Tags (Comma-Separated)</button>
+      <button class="btn" onclick="exportTagsCSV()">Export CSV</button>
+      <button class="btn" onclick="clearTags()">Clear Tags</button>
+    </div>
+  </section>
+
+  <!-- TOOL 2: LISTING SEO AUDIT -->
+  <section id="panel-audit" class="panel">
+    <div class="panel-header">
+      <h2>Listing SEO Audit</h2>
+      <div class="preset-group">
+        <button class="btn btn-sm" onclick="loadAuditPreset()">Load Sample Listing</button>
+      </div>
+    </div>
+
+    <label for="auditTitle">Listing Title (Max 140 characters — front-load main keyword in first 40 chars):</label>
+    <input type="text" id="auditTitle" maxlength="140" oninput="runAudit()" placeholder="Paste your Etsy listing title..." />
+
+    <label for="auditTags">Tags (Comma-separated, up to 13):</label>
+    <input type="text" id="auditTags" oninput="runAudit()" placeholder="tag 1, tag 2, tag 3..." />
+
+    <label for="auditDesc">First 160 Characters of Description (Meta preview snippet):</label>
+    <textarea id="auditDesc" rows="3" oninput="runAudit()" placeholder="Paste the opening paragraph of your Etsy description..."></textarea>
+
+    <div class="stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:700;">Overall Etsy SEO Score</span>
+        <span class="stat-val" id="auditScore">0 / 100</span>
+      </div>
+      <ul class="checklist" id="auditChecklist"></ul>
+    </div>
+  </section>
+
+  <!-- TOOL 3: KEYWORD COMBINER -->
+  <section id="panel-combiner" class="panel">
+    <div class="panel-header">
+      <h2>Long-Tail Keyword Combiner</h2>
+      <div class="preset-group">
+        <button class="btn btn-sm" onclick="loadCombinerPreset()">Sample: Budget Spreadsheet</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <label for="combA">Audience / Style (One per line)</label>
+        <textarea id="combA" rows="4" placeholder="minimalist&#10;printable&#10;google sheets"></textarea>
+      </div>
+      <div>
+        <label for="combB">Core Product (One per line)</label>
+        <textarea id="combB" rows="4" placeholder="budget tracker&#10;expense planner"></textarea>
+      </div>
+      <div>
+        <label for="combC">Buyer Intent / Format (One per line)</label>
+        <textarea id="combC" rows="4" placeholder="template&#10;2026&#10;for couples"></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-primary" onclick="generateCombinations()">Generate Combinations</button>
+      <button class="btn" onclick="copyCombinations()">Copy Valid (&le;20 Char) Tags</button>
+    </div>
+
+    <div class="stat-box" id="combResultsBox" style="display:none;">
+      <div style="font-weight:700;margin-bottom:8px;" id="combSummary"></div>
+      <div class="tag-list" id="combList"></div>
+    </div>
+  </section>
+
+  <!-- TOOL 4: TITLE & DESCRIPTION BUILDER -->
+  <section id="panel-title" class="panel">
+    <div class="panel-header">
+      <h2>Etsy Title &amp; Description Hook Builder</h2>
+      <div class="preset-group">
+        <button class="btn btn-sm" onclick="loadBuilderPreset()">Sample: Pet Portrait</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="bMainKw">Primary Keyword (First 40 chars)</label>
+        <input type="text" id="bMainKw" oninput="buildListingCopy()" placeholder="e.g. Custom Watercolor Pet Portrait" />
+      </div>
+      <div>
+        <label for="bSubKw">Secondary Keyword</label>
+        <input type="text" id="bSubKw" oninput="buildListingCopy()" placeholder="e.g. Dog Memorial Gift From Photo" />
+      </div>
+      <div>
+        <label for="bOccasion">Occasion / Buyer / Format</label>
+        <input type="text" id="bOccasion" oninput="buildListingCopy()" placeholder="e.g. Printable Digital Download Wall Art" />
+      </div>
+      <div>
+        <label for="bBenefit">Key Benefit / Delivery Speed</label>
+        <input type="text" id="bBenefit" oninput="buildListingCopy()" placeholder="e.g. Instant Edit or 24-Hour Proof" />
+      </div>
+    </div>
+
+    <div class="stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Generated Title (<span id="bTitleLen">0</span>/140 chars)</strong>
+        <button class="btn btn-sm btn-primary" onclick="copyText('bOutTitle')">Copy Title</button>
+      </div>
+      <p id="bOutTitle" style="margin-top:8px;font-weight:600;"></p>
+    </div>
+
+    <div class="stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Generated Opening Hook</strong>
+        <button class="btn btn-sm btn-primary" onclick="copyText('bOutDesc')">Copy Hook</button>
+      </div>
+      <p id="bOutDesc" style="margin-top:8px;white-space:pre-line;"></p>
+    </div>
+  </section>
+
+  <!-- TOOL 5: PROFIT & ADS CALCULATOR -->
+  <section id="panel-profit" class="panel">
+    <div class="panel-header">
+      <h2>Etsy Profit, Fees &amp; Ads ROAS Calculator</h2>
+      <div class="preset-group">
+        <button class="btn btn-sm" onclick="loadProfitPreset('digital')">Sample: $12 Digital Product</button>
+        <button class="btn btn-sm" onclick="loadProfitPreset('physical')">Sample: $38 Physical Item</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <label for="pPrice">Item Sale Price ($)</label>
+        <input type="number" id="pPrice" step="0.01" value="15.00" oninput="calcProfit()" />
+      </div>
+      <div>
+        <label for="pShipCharged">Shipping Charged to Buyer ($)</label>
+        <input type="number" id="pShipCharged" step="0.01" value="0.00" oninput="calcProfit()" />
+      </div>
+      <div>
+        <label for="pCogs">Item Cost / COGS ($)</label>
+        <input type="number" id="pCogs" step="0.01" value="0.00" oninput="calcProfit()" />
+      </div>
+      <div>
+        <label for="pShipCost">Your Actual Shipping Cost ($)</label>
+        <input type="number" id="pShipCost" step="0.01" value="0.00" oninput="calcProfit()" />
+      </div>
+      <div>
+        <label for="pAdSpend">Etsy Ads Spend per Sale ($)</label>
+        <input type="number" id="pAdSpend" step="0.01" value="2.00" oninput="calcProfit()" />
+      </div>
+      <div>
+        <label for="pOffsite">Offsite Ads Fee</label>
+        <select id="pOffsite" onchange="calcProfit()">
+          <option value="0">None (0%)</option>
+          <option value="0.15">Standard Offsite Ads (15%)</option>
+          <option value="0.12">High-Volume Seller (12%)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-box">
+        <div style="font-size:0.8rem;color:var(--muted);">Total Etsy Fees</div>
+        <div class="stat-val" id="resFees">$0.00</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.8rem;color:var(--muted);">Net Profit / Order</div>
+        <div class="stat-val" id="resProfit">$0.00</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.8rem;color:var(--muted);">Net Margin &amp; Break-Even ROAS</div>
+        <div class="stat-val" id="resMargin">0% / 0.0x</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATE FUNNEL BANNER -->
+  <aside class="funnel-banner">
+    <div>
+      <strong>Need automated Etsy bookkeeping, inventory &amp; SEO spreadsheets?</strong>
+      <div style="font-size:0.9rem;color:var(--muted);">Download ready-to-use Google Sheets &amp; Excel templates on <a href="https://theallsheets.blogspot.com/" target="_blank" rel="noopener">The All Sheets</a>.</div>
+    </div>
+    <a href="https://theallsheets.blogspot.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">Explore Templates</a>
+  </aside>
+</main>
+
+<footer>
+  <p><strong>RankCraft Etsy SEO &amp; Profit Toolkit</strong> — Free browser-based seller tools. All inputs stay saved locally in your browser.</p>
+  <p style="margin-top:6px;">Independent utility tool. Not affiliated with, endorsed by, or sponsored by Etsy, Inc.</p>
+</footer>
+
+<div id="toast">Copied!</div>
+
+<script>
+  let tags = [];
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("panel-" + name).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  // --- TOOL 1: 13 TAGS ---
+  function handleTagKey(e) {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      addTagFromInput();
+    }
+  }
+
+  function addTagFromInput() {
+    const input = document.getElementById("tagInput");
+    const raw = input.value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+    raw.forEach(item => {
+      if (tags.length < 13 && !tags.includes(item)) tags.push(item);
+    });
+    input.value = "";
+    renderTags();
+    saveState();
+  }
+
+  function removeTag(idx) {
+    tags.splice(idx, 1);
+    renderTags();
+    saveState();
+  }
+
+  function clearTags() {
+    tags = [];
+    renderTags();
+    saveState();
+  }
+
+  function renderTags() {
+    const box = document.getElementById("tagContainer");
+    box.innerHTML = "";
+    let over = 0;
+    const wordCounts = {};
+    tags.forEach((t, i) => {
+      if (t.length > 20) over++;
+      t.split(/\s+/).forEach(w => { if (w.length > 2) wordCounts[w] = (wordCounts[w] || 0) + 1; });
+      const pill = document.createElement("span");
+      pill.className = "tag-pill " + (t.length <= 20 ? "ok" : "over");
+      pill.innerHTML = `${t} <small>(${t.length}/20)</small> <button onclick="removeTag(${i})">&times;</button>`;
+      box.appendChild(pill);
+    });
+    const dups = Object.values(wordCounts).filter(c => c > 1).length;
+    document.getElementById("tagCount").textContent = `${tags.length} / 13`;
+    document.getElementById("tagOverCount").textContent = over;
+    document.getElementById("tagDupCount").textContent = dups;
+  }
+
+  function copyTags() {
+    if (!tags.length) return showToast("Add tags first");
+    navigator.clipboard.writeText(tags.join(", "));
+    showToast("All tags copied!");
+  }
+
+  function exportTagsCSV() {
+    if (!tags.length) return showToast("Add tags first");
+    const csv = "Tag,Length,Status\n" + tags.map(t => `"${t}",${t.length},${t.length <= 20 ? "Valid" : "Over 20 chars"}`).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "etsy-13-tags.csv";
+    a.click();
+  }
+
+  function loadTagPreset(type) {
+    tags = type === "wedding"
+      ? ["wedding planner", "digital planner", "goodnotes template", "bridal organizer", "wedding checklist", "ipad wedding book", "printable binder", "bride to be gift", "engagement gift", "wedding budget", "guest list tracker", "boho wedding", "instant download"]
+      : ["boho wall art", "minimalist print", "living room decor", "abstract art print", "neutral wall decor", "printable wall art", "gallery wall set", "mid century modern", "bedroom wall art", "digital download", "earthy tones art", "modern home decor", "housewarming gift"];
+    renderTags();
+    saveState();
+  }
+
+  // --- TOOL 2: AUDIT ---
+  function runAudit() {
+    const title = document.getElementById("auditTitle").value.trim();
+    const tagArr = document.getElementById("auditTags").value.split(",").map(s => s.trim()).filter(Boolean);
+    const desc = document.getElementById("auditDesc").value.trim();
+    let score = 0;
+    const checks = [];
+
+    if (title.length >= 60 && title.length <= 140) { score += 25; checks.push(["Title length optimal (60–140 chars)", "PASS"]); }
+    else { checks.push([`Title length is ${title.length} chars (aim for 60–140)`, "FIX"]); }
+
+    if (tagArr.length === 13) { score += 25; checks.push(["All 13 tag slots filled", "PASS"]); }
+    else { checks.push([`Using ${tagArr.length}/13 tags`, "FIX"]); }
+
+    const validTags = tagArr.filter(t => t.length <= 20).length;
+    if (tagArr.length > 0 && validTags === tagArr.length) { score += 25; checks.push(["All tags within 20-char limit", "PASS"]); }
+    else { checks.push(["Some tags exceed 20 characters", "FIX"]); }
+
+    if (desc.length >= 100) { score += 25; checks.push(["Strong opening description hook (100+ chars)", "PASS"]); }
+    else { checks.push(["Write at least 100 chars in your opening description", "FIX"]); }
+
+    document.getElementById("auditScore").textContent = `${score} / 100`;
+    document.getElementById("auditChecklist").innerHTML = checks.map(c =>
+      `<li><span>${c[0]}</span><strong style="color:${c[1] === "PASS" ? "var(--success)" : "var(--danger)"}">${c[1]}</strong></li>`
+    ).join("");
+    saveState();
+  }
+
+  function loadAuditPreset() {
+    document.getElementById("auditTitle").value = "Digital Wedding Planner GoodNotes Template, Printable Bridal Organizer & Wedding Checklist Book, iPad Wedding Budget & Guest List Tracker";
+    document.getElementById("auditTags").value = "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist, ipad wedding book, printable binder, bride to be gift, engagement gift, wedding budget, guest list tracker, boho wedding, instant download";
+    document.getElementById("auditDesc").value = "Plan your dream wedding stress-free with this all-in-one Digital Wedding Planner for GoodNotes & iPad. Includes 60+ hyperlinked pages for budget, guest list, seating chart, and vendor contacts.";
+    runAudit();
+  }
+
+  // --- TOOL 3: COMBINER ---
+  function generateCombinations() {
+    const a = document.getElementById("combA").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const b = document.getElementById("combB").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const c = document.getElementById("combC").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const combos = [];
+    (a.length ? a : [""]).forEach(x => {
+      (b.length ? b : [""]).forEach(y => {
+        (c.length ? c : [""]).forEach(z => {
+          const phrase = [x, y, z].filter(Boolean).join(" ").toLowerCase();
+          if (phrase && !combos.includes(phrase)) combos.push(phrase);
+        });
+      });
+    });
+    const valid = combos.filter(p => p.length <= 20);
+    document.getElementById("combResultsBox").style.display = "block";
+    document.getElementById("combSummary").textContent = `Generated ${combos.length} phrases (${valid.length} fit Etsy's 20-char tag limit):`;
+    document.getElementById("combList").innerHTML = combos.map(p =>
+      `<span class="tag-pill ${p.length <= 20 ? "ok" : "over"}">${p} <small>(${p.length})</small></span>`
+    ).join("");
+    window._validCombos = valid;
+  }
+
+  function copyCombinations() {
+    if (!window._validCombos || !window._validCombos.length) return showToast("Generate combinations first");
+    navigator.clipboard.writeText(window._validCombos.slice(0, 13).join(", "));
+    showToast("Top 13 valid tags copied!");
+  }
+
+  function loadCombinerPreset() {
+    document.getElementById("combA").value = "minimalist\ngoogle sheets\nprintable";
+    document.getElementById("combB").value = "budget tracker\npaycheck planner";
+    document.getElementById("combC").value = "template\n2026";
+    generateCombinations();
+  }
+
+  // --- TOOL 4: TITLE BUILDER ---
+  function buildListingCopy() {
+    const m = document.getElementById("bMainKw").value.trim();
+    const s = document.getElementById("bSubKw").value.trim();
+    const o = document.getElementById("bOccasion").value.trim();
+    const b = document.getElementById("bBenefit").value.trim();
+    const parts = [m, s, o, b].filter(Boolean);
+    const title = parts.join(" | ").slice(0, 140);
+    document.getElementById("bOutTitle").textContent = title;
+    document.getElementById("bTitleLen").textContent = title.length;
+    document.getElementById("bOutDesc").textContent = m
+      ? `Looking for the perfect ${m}? ${s ? "Designed as a thoughtful " + s + ", this" : "This"} ${o || "item"} comes with ${b || "fast digital delivery & friendly support"}.`
+      : "";
+    saveState();
+  }
+
+  function loadBuilderPreset() {
+    document.getElementById("bMainKw").value = "Custom Watercolor Pet Portrait";
+    document.getElementById("bSubKw").value = "Dog Memorial Gift From Photo";
+    document.getElementById("bOccasion").value = "Printable Digital Wall Art";
+    document.getElementById("bBenefit").value = "24-Hour Proof & Unlimited Revisions";
+    buildListingCopy();
+  }
+
+  function copyText(id) {
+    const txt = document.getElementById(id).textContent;
+    if (!txt) return;
+    navigator.clipboard.writeText(txt);
+    showToast("Copied to clipboard!");
+  }
+
+  // --- TOOL 5: PROFIT CALCULATOR ---
+  function calcProfit() {
+    const price = parseFloat(document.getElementById("pPrice").value) || 0;
+    const shipCharged = parseFloat(document.getElementById("pShipCharged").value) || 0;
+    const cogs = parseFloat(document.getElementById("pCogs").value) || 0;
+    const shipCost = parseFloat(document.getElementById("pShipCost").value) || 0;
+    const adSpend = parseFloat(document.getElementById("pAdSpend").value) || 0;
+    const offsiteRate = parseFloat(document.getElementById("pOffsite").value) || 0;
+
+    const revenue = price + shipCharged;
+    const listingFee = 0.20;
+    const transactionFee = revenue * 0.065;
+    const processingFee = revenue * 0.03 + 0.25;
+    const offsiteFee = revenue * offsiteRate;
+    const totalFees = listingFee + transactionFee + processingFee + offsiteFee;
+    const netProfit = revenue - totalFees - cogs - shipCost - adSpend;
+    const margin = revenue > 0 ? ((netProfit / revenue) * 100).toFixed(1) : "0.0";
+    const profitBeforeAds = revenue - totalFees - cogs - shipCost;
+    const beRoas = profitBeforeAds > 0 ? (revenue / profitBeforeAds).toFixed(2) : "0.00";
+
+    document.getElementById("resFees").textContent = "$" + totalFees.toFixed(2);
+    const pEl = document.getElementById("resProfit");
+    pEl.textContent = "$" + netProfit.toFixed(2);
+    pEl.style.color = netProfit >= 0 ? "var(--success)" : "var(--danger)";
+    document.getElementById("resMargin").textContent = `${margin}% / ${beRoas}x`;
+    saveState();
+  }
+
+  function loadProfitPreset(type) {
+    if (type === "digital") {
+      document.getElementById("pPrice").value = "12.00";
+      document.getElementById("pShipCharged").value = "0.00";
+      document.getElementById("pCogs").value = "0.00";
+      document.getElementById("pShipCost").value = "0.00";
+      document.getElementById("pAdSpend").value = "1.50";
+    } else {
+      document.getElementById("pPrice").value = "38.00";
+      document.getElementById("pShipCharged").value = "4.99";
+      document.getElementById("pCogs").value = "11.00";
+      document.getElementById("pShipCost").value = "4.50";
+      document.getElementById("pAdSpend").value = "4.00";
+    }
+    calcProfit();
+  }
+
+  // --- LOCAL STORAGE ---
+  function saveState() {
+    const state = {
+      tags,
+      auditTitle: document.getElementById("auditTitle").value,
+      auditTags: document.getElementById("auditTags").value,
+      auditDesc: document.getElementById("auditDesc").value,
+      bMainKw: document.getElementById("bMainKw").value,
+      bSubKw: document.getElementById("bSubKw").value,
+      bOccasion: document.getElementById("bOccasion").value,
+      bBenefit: document.getElementById("bBenefit").value,
+      pPrice: document.getElementById("pPrice").value,
+      pShipCharged: document.getElementById("pShipCharged").value,
+      pCogs: document.getElementById("pCogs").value,
+      pShipCost: document.getElementById("pShipCost").value,
+      pAdSpend: document.getElementById("pAdSpend").value
+    };
+    localStorage.setItem("rankcraft_state_v1", JSON.stringify(state));
+  }
+
+  function loadState() {
+    const raw = localStorage.getItem("rankcraft_state_v1");
+    if (!raw) {
+      loadTagPreset("wedding");
+      calcProfit();
+      return;
+    }
+    try {
+      const s = JSON.parse(raw);
+      tags = s.tags || [];
+      renderTags();
+      document.getElementById("auditTitle").value = s.auditTitle || "";
+      document.getElementById("auditTags").value = s.auditTags || "";
+      document.getElementById("auditDesc").value = s.auditDesc || "";
+      runAudit();
+      document.getElementById("bMainKw").value = s.bMainKw || "";
+      document.getElementById("bSubKw").value = s.bSubKw || "";
+      document.getElementById("bOccasion").value = s.bOccasion || "";
+      document.getElementById("bBenefit").value = s.bBenefit || "";
+      buildListingCopy();
+      if (s.pPrice) document.getElementById("pPrice").value = s.pPrice;
+      if (s.pShipCharged) document.getElementById("pShipCharged").value = s.pShipCharged;
+      if (s.pCogs) document.getElementById("pCogs").value = s.pCogs;
+      if (s.pShipCost) document.getElementById("pShipCost").value = s.pShipCost;
+      if (s.pAdSpend) document.getElementById("pAdSpend").value = s.pAdSpend;
+      calcProfit();
+    } catch (e) {
+      calcProfit();
+    }
+  }
+
+  function clearAllSaved() {
+    localStorage.removeItem("rankcraft_state_v1");
+    location.reload();
+  }
+
+  loadState();
+</script>
 </body>
 </html>
