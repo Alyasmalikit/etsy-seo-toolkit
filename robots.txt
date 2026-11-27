@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etsy-seo-toolkit.pages.dev/sitemap.xml
