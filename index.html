@@ -3,45 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RankCraft Studio — Free 8-in-1 Etsy SEO &amp; Profit Toolkit</title>
-  <meta name="description" content="All-in-one Etsy seller toolkit: 13-tag optimizer with stemmer, keyword combiner, tag frequency miner, listing comparator, SEO audit, title & description builder, shop kit, and profit/CPC calculator." />
+  <title>RankCraft — Etsy SEO &amp; Profit Toolkit</title>
   <style>
-    :root {
-      --bg: #f3f5f8;
-      --surface: #ffffff;
-      --subtle: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #ea580c;
-      --accent-dark: #c2410c;
-      --accent-soft: #fff7ed;
-      --ok-bg: #ecfdf5;
-      --ok-text: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-text: #92400e;
-      --err-bg: #fef2f2;
-      --err-text: #991b1b;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
       line-height: 1.5;
+      padding-bottom: 48px;
     }
-    /* Top Navbar */
-    .navbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 30;
+    .topbar {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 16px 24px;
     }
-    .nav-inner {
-      max-width: 1140px;
+    .topbar-inner {
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -49,568 +28,455 @@
       gap: 12px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-size: 1.25rem;
       font-weight: 800;
-      font-size: 1.15rem;
+      color: #fb923c;
     }
-    .logo-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 800;
+    .wrap {
+      max-width: 1060px;
+      margin: 24px auto 0;
+      padding: 0 20px;
     }
-    .pill-badge {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    /* Horizontal Tool Strip */
-    .tool-strip-wrap {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .tool-strip {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 10px 20px;
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-    }
-    .tab-btn {
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn:hover { border-color: var(--accent); }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    /* Centered Full-Width Workspace */
-    .page-container {
-      max-width: 1140px;
-      margin: 24px auto;
-      padding: 0 20px;
-    }
-    .tool-header {
-      margin-bottom: 16px;
-    }
-    .tool-header h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .tool-header p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       margin-bottom: 20px;
     }
-    .card-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-top h2 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+    .tab {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 9px 14px;
       border-radius: 8px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .input-row { display: flex; gap: 8px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 15px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover { background: var(--subtle); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .tab:hover { border-color: #fb923c; color: #fff; }
+    .tab.active {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
     }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .metric {
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 22px;
     }
-    .metric-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .metric-val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #fb923c;
+    }
+    .row { display: flex; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #475569; }
+    .btn-orange {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+    .btn-orange:hover { background: #c2410c; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .stat {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-k { font-size: 0.76rem; color: #94a3b8; }
+    .stat-v { font-size: 1.3rem; font-weight: 800; color: #fb923c; margin-top: 2px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      background: #0f172a;
+      border: 1px solid #22c55e;
+      color: #86efac;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .chip.ok { background: var(--ok-bg); border-color: #a7f3d0; color: var(--ok-text); }
-    .chip.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-text); }
-    .chip.err { background: var(--err-bg); border-color: #fecaca; color: var(--err-text); }
-    .chip button {
+    .pill.bad { border-color: #ef4444; color: #fca5a5; }
+    .pill button {
       background: none;
       border: none;
+      color: inherit;
       font-weight: 800;
       cursor: pointer;
-      color: inherit;
     }
-    .audit-list { list-style: none; margin-top: 14px; }
-    .audit-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-    .audit-list li:last-child { border-bottom: none; }
-    .tag-pass { background: var(--ok-bg); color: var(--ok-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
-    .tag-fix { background: var(--err-bg); color: var(--err-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
-    .out-box {
-      background: var(--subtle);
-      border: 1px solid var(--border);
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
       border-radius: 8px;
-      padding: 14px;
-      margin-top: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
       white-space: pre-wrap;
       font-size: 0.9rem;
     }
-    .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
-    .promo-bar {
-      background: var(--accent-soft);
-      border: 1px solid #fed7aa;
-      border-radius: 12px;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    footer {
-      max-width: 1140px;
-      margin: 0 auto 32px;
-      padding: 16px 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .toast {
+    .msg {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--text);
+      bottom: 18px;
+      right: 18px;
+      background: #ea580c;
       color: #fff;
       padding: 10px 16px;
       border-radius: 8px;
+      font-weight: 700;
       font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
+      display: none;
       z-index: 99;
-    }
-    .toast.show { opacity: 1; }
-    @media (max-width: 768px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="logo-mark">RC</div>
-        <span>RankCraft Etsy SEO Suite</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span class="pill-badge">All 8 Tools Free</span>
-        <button class="btn btn-sm" id="resetBtn">Reset Data</button>
-      </div>
-    </div>
-    <div class="tool-strip-wrap">
-      <nav class="tool-strip" id="toolTabs">
-        <button class="tab-btn active" data-tool="tags">1. 13-Tag Optimizer</button>
-        <button class="tab-btn" data-tool="combiner">2. Keyword Combiner</button>
-        <button class="tab-btn" data-tool="extractor">3. Tag Frequency Miner</button>
-        <button class="tab-btn" data-tool="comparator">4. Listing Comparator</button>
-        <button class="tab-btn" data-tool="audit">5. Listing SEO Audit</button>
-        <button class="tab-btn" data-tool="builder">6. Title &amp; Description</button>
-        <button class="tab-btn" data-tool="shopkit">7. Shop Name &amp; Policies</button>
-        <button class="tab-btn" data-tool="profit">8. Profit &amp; Ads CPC</button>
-      </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">RankCraft — Etsy SEO &amp; Profit Toolkit</div>
+      <button class="btn" id="resetBtn" type="button">Reset Defaults</button>
     </div>
   </header>
 
-  <main class="page-container">
-    <div class="tool-header">
-      <h1 id="toolTitle">13-Tag Optimizer</h1>
-      <p id="toolDesc">Validate Etsy's 20-character tag cap, clean punctuation, and spot repeated root words.</p>
-    </div>
+  <main class="wrap">
+    <nav class="nav-tabs" id="tabs">
+      <button class="tab active" data-tab="tags" type="button">1. 13-Tag Optimizer</button>
+      <button class="tab" data-tab="combiner" type="button">2. Keyword Combiner</button>
+      <button class="tab" data-tab="extractor" type="button">3. Tag Frequency</button>
+      <button class="tab" data-tab="comparator" type="button">4. Listing Comparator</button>
+      <button class="tab" data-tab="audit" type="button">5. SEO Audit</button>
+      <button class="tab" data-tab="builder" type="button">6. Title &amp; Description</button>
+      <button class="tab" data-tab="shopkit" type="button">7. Shop Name &amp; Policy</button>
+      <button class="tab" data-tab="profit" type="button">8. Profit &amp; CPC</button>
+    </nav>
 
-    <div id="toolMount"></div>
-
-    <aside class="promo-bar">
-      <div>
-        <strong>Need automated Etsy bookkeeping, inventory &amp; planner spreadsheets?</strong>
-        <div style="font-size:0.86rem;color:var(--muted);">Ready-to-use Google Sheets &amp; Excel templates on The All Sheets.</div>
-      </div>
-      <a href="https://theallsheets.blogspot.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">Browse Templates &rarr;</a>
-    </aside>
+    <section class="panel" id="workspace"></section>
   </main>
 
-  <footer>
-    <span>RankCraft Etsy Seller Suite &middot; Browser-based tools, auto-saved locally.</span>
-    <span>Independent utility tool &middot; Not affiliated with Etsy, Inc.</span>
-  </footer>
-
-  <div class="toast" id="toast">Copied!</div>
+  <div class="msg" id="msg"></div>
 
   <script>
-    const TOOLS = {
-      tags: { title: "13-Tag Optimizer", desc: "Validate Etsy's 20-character tag cap, clean punctuation, and spot repeated root words." },
-      combiner: { title: "Keyword Combiner", desc: "Mix modifiers, products, and formats into long-tail phrases and filter valid 20-char tags." },
-      extractor: { title: "Tag Frequency Miner", desc: "Paste tags from competing listings to rank the most repeated winning phrases." },
-      comparator: { title: "Listing Comparator", desc: "Compare your title and tags against a competitor listing to find missing keyword gaps." },
-      audit: { title: "Listing SEO Audit", desc: "Check title length, tag count, 20-char compliance, and opening description length." },
-      builder: { title: "Title & Description Builder", desc: "Draft a structured Etsy listing title and scannable product description." },
-      shopkit: { title: "Shop Name & Policies", desc: "Generate 20-character shop name ideas and copy ready-to-use shop policies." },
-      profit: { title: "Profit & Ads CPC Calculator", desc: "Calculate Etsy fees, net profit before ads, break-even ROAS, and max profitable CPC." }
+    const DB_KEY = "rankcraft_dark_v1";
+    const data = {
+      tab: "tags",
+      tags: ["wedding planner", "digital planner", "goodnotes template", "bridal organizer", "wedding checklist", "ipad planner", "printable binder", "bride gift", "engagement gift", "wedding budget", "guest list tracker", "boho wedding", "instant download"],
+      combA: "minimalist\ngoogle sheets\nprintable",
+      combB: "budget tracker\npaycheck planner",
+      combC: "template\n2026",
+      extText: "wedding planner, digital planner, goodnotes template, wedding planner, bridal organizer\ndigital planner, wedding budget, wedding planner, guest list tracker",
+      myTitle: "Minimalist Budget Spreadsheet Google Sheets Template",
+      myTags: "budget spreadsheet, google sheets, budget template",
+      theirTitle: "Monthly Budget Spreadsheet Google Sheets Paycheck Debt Tracker",
+      theirTags: "budget spreadsheet, paycheck budget, debt tracker, savings planner",
+      audTitle: "Digital Wedding Planner GoodNotes Template & Bridal Organizer Book",
+      audTags: "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist",
+      audDesc: "Plan your wedding smoothly with hyperlinked pages for budget, guest list, timeline, and vendor notes.",
+      bMain: "Digital Wedding Planner GoodNotes",
+      bSub: "Bridal Organizer & Checklist",
+      bInc: "60+ Hyperlinked Pages, Budget Tracker, Guest List",
+      bType: "digital",
+      sWord: "Sheets",
+      sKind: "digital",
+      price: 15,
+      shipIn: 0,
+      cogs: 0,
+      shipOut: 0,
+      conv: 3
     };
 
-    const STORAGE_KEY = "rankcraft_workspace_v5";
+    try {
+      const saved = JSON.parse(localStorage.getItem(DB_KEY) || "null");
+      if (saved) Object.assign(data, saved);
+    } catch (_) {}
 
-    const state = {
-      activeTool: "tags",
-      tags: [
-        "wedding planner", "digital planner", "goodnotes template", "bridal organizer",
-        "wedding checklist", "ipad planner", "printable binder", "bride gift",
-        "engagement gift", "wedding budget", "guest list tracker", "boho wedding",
-        "instant download"
-      ],
-      combiner: { a: "minimalist\ngoogle sheets\nprintable", b: "budget tracker\npaycheck planner", c: "template\n2026" },
-      extractorRaw:
-        "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist\n" +
-        "digital planner, wedding budget, guest list tracker, wedding planner, ipad planner\n" +
-        "goodnotes template, wedding planner, bridal gift, engagement gift, digital planner",
-      comparator: {
-        myTitle: "Minimalist Budget Spreadsheet Google Sheets Template",
-        myTags: "budget spreadsheet, google sheets, budget template, expense tracker",
-        theirTitle: "Monthly Budget Spreadsheet Google Sheets & Excel Paycheck Tracker",
-        theirTags: "budget spreadsheet, paycheck budget, savings tracker, personal finance, excel budget"
-      },
-      audit: {
-        title: "Digital Wedding Planner GoodNotes Template & Bridal Organizer Book",
-        tags: "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist",
-        desc: "Plan your wedding effortlessly with hyperlinked pages for budget, guest list, timeline, and vendor notes."
-      },
-      builder: {
-        mainKw: "Digital Wedding Planner GoodNotes",
-        subKw: "Bridal Organizer & Checklist",
-        includes: "60+ Hyperlinked Pages, Budget Tracker, Guest List Sheet",
-        delivery: "digital"
-      },
-      shopkit: { niche: "Sheets", type: "digital" },
-      profit: { price: 15, shipCharged: 0, cogs: 0, shipCost: 0, convRate: 3, offsite: 0 }
-    };
-
-    let lastGeneratedCombos = [];
-    let lastExtractedTop = [];
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 1800);
+    function save() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(data)); } catch (_) {}
     }
 
-    function copyVal(text, label = "Copied to clipboard") {
-      if (!text || !String(text).trim()) return toast("Nothing to copy");
-      navigator.clipboard.writeText(String(text)).then(() => toast(label));
+    function notify(text) {
+      const el = document.getElementById("msg");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(window._tm);
+      window._tm = setTimeout(() => { el.style.display = "none"; }, 1600);
     }
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    function copyOut(text) {
+      if (!text) return notify("Nothing to copy");
+      navigator.clipboard.writeText(text).then(() => notify("Copied!"));
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        Object.assign(state, parsed);
-      } catch (_) {}
-    }
+    function render() {
+      save();
+      document.querySelectorAll(".tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === data.tab);
+      });
+      const el = document.getElementById("workspace");
 
-    function stemWord(word) {
-      return word.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/ies$/, "y").replace(/(es\vert{}s)$/, "");
-    }
-
-    function setActiveTool(key) {
-      if (!TOOLS[key]) key = "tags";
-      state.activeTool = key;
-      saveState();
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tool === key));
-      document.getElementById("toolTitle").textContent = TOOLS[key].title;
-      document.getElementById("toolDesc").textContent = TOOLS[key].desc;
-      renderTool(key);
-    }
-
-    function renderTool(key) {
-      const mount = document.getElementById("toolMount");
-
-      if (key === "tags") {
-        mount.innerHTML = `
-          <div class="card">
-            <div class="card-top">
-              <h2>13-Tag Manager (Max 20 Characters Per Tag)</h2>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-sm" id="pPlan">Sample: Wedding Planner</button>
-                <button class="btn btn-sm" id="pArt">Sample: Wall Art</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="newTagInput">Add tag(s) — separate multiple tags with commas</label>
-              <div class="input-row">
-                <input type="text" id="newTagInput" placeholder="e.g. minimalist planner, digital notebook" />
-                <button class="btn btn-primary" id="addTagBtn">Add Tag</button>
-              </div>
-            </div>
-            <div class="grid-3">
-              <div class="metric"><div class="metric-label">Tags Used</div><div class="metric-val" id="mCount">0 / 13</div></div>
-              <div class="metric"><div class="metric-label">Over 20 Chars</div><div class="metric-val" id="mOver">0</div></div>
-              <div class="metric"><div class="metric-label">Repeated Root Words</div><div class="metric-val" id="mStems">0</div></div>
-            </div>
-            <div class="chips" id="tagChips"></div>
-            <div class="note" id="stemNote"></div>
-            <div class="btn-row">
-              <button class="btn btn-primary" id="copyTagsBtn">Copy All Tags</button>
-              <button class="btn" id="cleanTagsBtn">Clean &amp; Deduplicate</button>
-              <button class="btn" id="csvTagsBtn">Download CSV</button>
-              <button class="btn" id="clearTagsBtn">Clear All</button>
-            </div>
+      if (data.tab === "tags") {
+        const over = data.tags.filter((t) => t.length > 20).length;
+        el.innerHTML = `
+          <div class="panel-title">13-Tag Optimizer (Max 20 Characters Per Tag)</div>
+          <label for="tInput">Add tag(s) separated by commas:</label>
+          <div class="row">
+            <input id="tInput" type="text" placeholder="e.g. budget template, wedding gift" />
+            <button class="btn btn-orange" id="tAdd" type="button">Add</button>
+          </div>
+          <div class="grid-3">
+            <div class="stat"><div class="stat-k">Tags Used</div><div class="stat-v">${data.tags.length} / 13</div></div>
+            <div class="stat"><div class="stat-k">Over 20 Chars</div><div class="stat-v">${over}</div></div>
+            <div class="stat"><div class="stat-k">Valid Tags</div><div class="stat-v">${data.tags.length - over}</div></div>
+          </div>
+          <div class="pills" id="tList"></div>
+          <div class="btn-group">
+            <button class="btn btn-orange" id="tCopy" type="button">Copy All Tags</button>
+            <button class="btn" id="tClear" type="button">Clear</button>
           </div>`;
 
-        const paint = () => {
-          const stemFreq = {};
-          state.tags.forEach((t) => t.split(/\s+/).forEach((w) => {
-            const s = stemWord(w);
-            if (s.length > 2) stemFreq[s] = (stemFreq[s] || 0) + 1;
-          }));
-          const over = state.tags.filter((t) => t.length > 20).length;
-          const repeats = Object.entries(stemFreq).filter(([, c]) => c > 1).map(([k]) => k);
-          document.getElementById("mCount").textContent = `${state.tags.length} / 13`;
-          document.getElementById("mOver").textContent = String(over);
-          document.getElementById("mStems").textContent = String(repeats.length);
-          document.getElementById("stemNote").textContent = repeats.length ? `Repeated word stems: ${repeats.slice(0, 8).join(", ")}` : "No repeated word stems detected.";
+        const list = document.getElementById("tList");
+        data.tags.forEach((t, i) => {
+          const span = document.createElement("span");
+          span.className = "pill" + (t.length > 20 ? " bad" : "");
+          span.innerHTML = `${t} (${t.length}) <button type="button">&times;</button>`;
+          span.querySelector("button").onclick = () => { data.tags.splice(i, 1); render(); };
+          list.appendChild(span);
+        });
 
-          const wrap = document.getElementById("tagChips");
-          wrap.innerHTML = "";
-          state.tags.forEach((t, i) => {
-            const hasRep = t.split(/\s+/).some((w) => stemFreq[stemWord(w)] > 2);
-            const span = document.createElement("span");
-            span.className = `chip ${t.length > 20 ? "err" : hasRep ? "warn" : "ok"}`;
-            span.innerHTML = `${t} <small>(${t.length})</small> <button type="button">&times;</button>`;
-            span.querySelector("button").onclick = () => { state.tags.splice(i, 1); saveState(); paint(); };
-            wrap.appendChild(span);
-          });
-        };
-
-        const add = () => {
-          const inp = document.getElementById("newTagInput");
-          inp.value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((item) => {
-            if (state.tags.length < 13 && !state.tags.includes(item)) state.tags.push(item);
+        const addTag = () => {
+          const inp = document.getElementById("tInput");
+          inp.value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((x) => {
+            if (data.tags.length < 13 && !data.tags.includes(x)) data.tags.push(x);
           });
           inp.value = "";
-          saveState();
-          paint();
+          render();
         };
-
-        document.getElementById("addTagBtn").onclick = add;
-        document.getElementById("newTagInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } };
-        document.getElementById("copyTagsBtn").onclick = () => copyVal(state.tags.join(", "), "All tags copied!");
-        document.getElementById("cleanTagsBtn").onclick = () => {
-          const seen = new Set();
-          state.tags = state.tags.map((t) => t.replace(/[^a-z0-9\s-]/gi, "").replace(/\s+/g, " ").trim().toLowerCase()).filter((t) => t && !seen.has(t) && seen.add(t)).slice(0, 13);
-          saveState();
-          paint();
-          toast("Tags cleaned");
-        };
-        document.getElementById("csvTagsBtn").onclick = () => {
-          if (!state.tags.length) return toast("Add tags first");
-          const csv = ["Tag,Length,Valid", ...state.tags.map((t) => `"${t}",${t.length},${t.length <= 20 ? "Yes" : "No"}`)].join("\n");
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-          a.download = "etsy-13-tags.csv";
-          a.click();
-        };
-        document.getElementById("clearTagsBtn").onclick = () => { state.tags = []; saveState(); paint(); };
-        document.getElementById("pPlan").onclick = () => {
-          state.tags = ["wedding planner", "digital planner", "goodnotes template", "bridal organizer", "wedding checklist", "ipad planner", "printable binder", "bride gift", "engagement gift", "wedding budget", "guest list tracker", "boho wedding", "instant download"];
-          saveState();
-          paint();
-        };
-        document.getElementById("pArt").onclick = () => {
-          state.tags = ["boho wall art", "minimalist print", "living room decor", "abstract print", "neutral wall decor", "printable wall art", "gallery wall set", "mid century art", "bedroom wall art", "digital download", "earthy wall art", "modern home decor", "housewarming gift"];
-          saveState();
-          paint();
-        };
-        paint();
+        document.getElementById("tAdd").onclick = addTag;
+        document.getElementById("tInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } };
+        document.getElementById("tCopy").onclick = () => copyOut(data.tags.join(", "));
+        document.getElementById("tClear").onclick = () => { data.tags = []; render(); };
         return;
       }
 
-      if (key === "combiner") {
-        mount.innerHTML = `
-          <div class="card">
-            <div class="card-top">
-              <h2>Long-Tail Keyword Matrix Combiner</h2>
-              <button class="btn btn-sm" id="combPreset">Load Budget Preset</button>
-            </div>
-            <div class="grid-3">
-              <div class="field"><label>Column A (Style / Platform)</label><textarea id="cA" rows="5">${state.combiner.a}</textarea></div>
-              <div class="field"><label>Column B (Core Product)</label><textarea id="cB" rows="5">${state.combiner.b}</textarea></div>
-              <div class="field"><label>Column C (Buyer / Format)</label><textarea id="cC" rows="5">${state.combiner.c}</textarea></div>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-primary" id="runComb">Generate Phrases</button>
-              <button class="btn" id="copyComb">Copy Top 13 Valid (&le;20 Chars)</button>
-            </div>
-            <div class="note" id="combNote"></div>
-            <div class="chips" id="combChips"></div>
-          </div>`;
+      if (data.tab === "combiner") {
+        const split = (v) => v.split("\n").map((s) => s.trim().toLowerCase()).filter(Boolean);
+        const a = split(data.combA), b = split(data.combB), c = split(data.combC);
+        const combos = [];
+        (a.length ? a : [""]).forEach((x) => (b.length ? b : [""]).forEach((y) => (c.length ? c : [""]).forEach((z) => {
+          const p = [x, y, z].filter(Boolean).join(" ").trim();
+          if (p && !combos.includes(p)) combos.push(p);
+        })));
+        const valid = combos.filter((p) => p.length <= 20);
 
-        const run = () => {
-          state.combiner.a = document.getElementById("cA").value;
-          state.combiner.b = document.getElementById("cB").value;
-          state.combiner.c = document.getElementById("cC").value;
-          saveState();
-          const lines = (v) => v.split("\n").map((s) => s.trim().toLowerCase()).filter(Boolean);
-          const a = lines(state.combiner.a), b = lines(state.combiner.b), c = lines(state.combiner.c);
-          const all = [];
-          (a.length ? a : [""]).forEach((x) => (b.length ? b : [""]).forEach((y) => (c.length ? c : [""]).forEach((z) => {
-            const p = [x, y, z].filter(Boolean).join(" ").trim();
-            if (p && !all.includes(p)) all.push(p);
-          })));
-          const valid = all.filter((p) => p.length <= 20);
-          lastGeneratedCombos = valid;
-          document.getElementById("combNote").textContent = `${all.length} total combinations · ${valid.length} fit Etsy's 20-char tag limit.`;
-          document.getElementById("combChips").innerHTML = all.slice(0, 60).map((p) => `<span class="chip ${p.length <= 20 ? "ok" : "err"}">${p} <small>(${p.length})</small></span>`).join("");
-        };
-        document.getElementById("runComb").onclick = run;
-        document.getElementById("copyComb").onclick = () => copyVal(lastGeneratedCombos.slice(0, 13).join(", "), "Top 13 valid tags copied!");
-        document.getElementById("combPreset").onclick = () => {
-          state.combiner = { a: "minimalist\ngoogle sheets\nprintable", b: "budget tracker\npaycheck planner", c: "template\n2026" };
-          saveState();
-          renderTool("combiner");
-        };
-        run();
+        el.innerHTML = `
+          <div class="panel-title">Keyword Combiner</div>
+          <div class="grid-3">
+            <div><label>Group A (one per line)</label><textarea id="cA" rows="4">${data.combA}</textarea></div>
+            <div><label>Group B (one per line)</label><textarea id="cB" rows="4">${data.combB}</textarea></div>
+            <div><label>Group C (one per line)</label><textarea id="cC" rows="4">${data.combC}</textarea></div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-orange" id="cCopy" type="button">Copy First 13 Valid (&le;20 Chars)</button>
+          </div>
+          <div class="pills">${combos.slice(0, 40).map((p) => `<span class="pill${p.length > 20 ? " bad" : ""}">${p} (${p.length})</span>`).join("")}</div>`;
+
+        ["cA", "cB", "cC"].forEach((id) => document.getElementById(id).oninput = (e) => {
+          if (id === "cA") data.combA = e.target.value;
+          if (id === "cB") data.combB = e.target.value;
+          if (id === "cC") data.combC = e.target.value;
+          render();
+        });
+        document.getElementById("cCopy").onclick = () => copyOut(valid.slice(0, 13).join(", "));
         return;
       }
 
-      if (key === "extractor") {
-        mount.innerHTML = `
-          <div class="card">
-            <div class="card-top">
-              <h2>Competitor Tag Frequency Miner</h2>
-              <button class="btn btn-sm" id="extPreset">Load Sample Tags</button>
+      if (data.tab === "extractor") {
+        const items = data.extText.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+        const freq = {};
+        items.forEach((t) => { freq[t] = (freq[t] || 0) + 1; });
+        const ranked = Object.entries(freq).sort((x, y) => y[1] - x[1]);
+
+        el.innerHTML = `
+          <div class="panel-title">Competitor Tag Frequency</div>
+          <label>Paste tags from multiple listings:</label>
+          <textarea id="eIn" rows="4">${data.extText}</textarea>
+          <div class="btn-group">
+            <button class="btn btn-orange" id="eCopy" type="button">Copy Top 13 Tags</button>
+          </div>
+          <div class="pills">${ranked.map(([t, n]) => `<span class="pill">${t} (${n}x)</span>`).join("")}</div>`;
+
+        document.getElementById("eIn").oninput = (e) => { data.extText = e.target.value; render(); };
+        document.getElementById("eCopy").onclick = () => copyOut(ranked.slice(0, 13).map(([t]) => t).join(", "));
+        return;
+      }
+
+      if (data.tab === "comparator") {
+        const mine = new Set(`${data.myTitle} ${data.myTags}`.toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+        const missing = data.theirTags.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).filter((tag) => !tag.split(/\s+/).every((w) => mine.has(w)));
+
+        el.innerHTML = `
+          <div class="panel-title">Listing Comparator</div>
+          <div class="grid-2">
+            <div>
+              <label>Your Title</label><input id="mT" value="${data.myTitle}" />
+              <label>Your Tags</label><textarea id="mG" rows="2">${data.myTags}</textarea>
             </div>
-            <div class="field">
-              <label>Paste tags from multiple competing listings (comma or line separated)</label>
-              <textarea id="extIn" rows="5">${state.extractorRaw}</textarea>
+            <div>
+              <label>Competitor Title</label><input id="hT" value="${data.theirTitle}" />
+              <label>Competitor Tags</label><textarea id="hG" rows="2">${data.theirTags}</textarea>
             </div>
-            <div class="btn-row">
-              <button class="btn btn-primary" id="extRun">Rank Frequent Tags</button>
-              <button class="btn" id="extCopy">Copy Top 13 Tags</button>
-            </div>
-            <div class="chips" id="extChips"></div>
+          </div>
+          <label>Missing Competitor Tags:</label>
+          <div class="pills">${missing.map((t) => `<span class="pill">+ ${t}</span>`).join("") || `<span class="stat-k">None missing</span>`}</div>`;
+
+        document.getElementById("mT").oninput = (e) => { data.myTitle = e.target.value; render(); };
+        document.getElementById("mG").oninput = (e) => { data.myTags = e.target.value; render(); };
+        document.getElementById("hT").oninput = (e) => { data.theirTitle = e.target.value; render(); };
+        document.getElementById("hG").oninput = (e) => { data.theirTags = e.target.value; render(); };
+        return;
+      }
+
+      if (data.tab === "audit") {
+        const tLen = data.audTitle.trim().length;
+        const tArr = data.audTags.split(",").map((s) => s.trim()).filter(Boolean);
+        const dLen = data.audDesc.trim().length;
+        const pts = (tLen >= 60 ? 25 : 0) + (tArr.length === 13 ? 25 : 0) + (tArr.length > 0 && tArr.every((t) => t.length <= 20) ? 25 : 0) + (dLen >= 100 ? 25 : 0);
+
+        el.innerHTML = `
+          <div class="panel-title">Listing SEO Audit — Score: ${pts} / 100</div>
+          <label>Title (${tLen}/140 chars)</label><input id="aT" maxlength="140" value="${data.audTitle}" />
+          <label>Tags (${tArr.length}/13 tags)</label><textarea id="aG" rows="2">${data.audTags}</textarea>
+          <label>Description (${dLen} chars)</label><textarea id="aD" rows="3">${data.audDesc}</textarea>`;
+
+        document.getElementById("aT").oninput = (e) => { data.audTitle = e.target.value; render(); };
+        document.getElementById("aG").oninput = (e) => { data.audTags = e.target.value; render(); };
+        document.getElementById("aD").oninput = (e) => { data.audDesc = e.target.value; render(); };
+        return;
+      }
+
+      if (data.tab === "builder") {
+        const title = [data.bMain, data.bSub, data.bType === "digital" ? "Instant Digital Download" : "Handmade"].filter(Boolean).join(" | ").slice(0, 140);
+        const desc = `${data.bMain}\n${data.bSub}\n\nIncluded:\n${data.bInc.split(",").map((s) => "- " + s.trim()).filter((s) => s !== "- ").join("\n")}`;
+
+        el.innerHTML = `
+          <div class="panel-title">Title &amp; Description Builder</div>
+          <div class="grid-2">
+            <div><label>Main Keyword</label><input id="b1" value="${data.bMain}" /></div>
+            <div><label>Secondary Keyword</label><input id="b2" value="${data.bSub}" /></div>
+            <div><label>Includes (comma-separated)</label><input id="b3" value="${data.bInc}" /></div>
+            <div><label>Type</label><select id="b4"><option value="digital"${data.bType === "digital" ? " selected" : ""}>Digital</option><option value="physical"${data.bType === "physical" ? " selected" : ""}>Physical</option></select></div>
+          </div>
+          <div class="box" id="bOutT">${title}</div>
+          <div class="btn-group"><button class="btn btn-orange" id="cpT" type="button">Copy Title</button></div>
+          <div class="box" id="bOutD">${desc}</div>
+          <div class="btn-group"><button class="btn btn-orange" id="cpD" type="button">Copy Description</button></div>`;
+
+        document.getElementById("b1").oninput = (e) => { data.bMain = e.target.value; render(); };
+        document.getElementById("b2").oninput = (e) => { data.bSub = e.target.value; render(); };
+        document.getElementById("b3").oninput = (e) => { data.bInc = e.target.value; render(); };
+        document.getElementById("b4").onchange = (e) => { data.bType = e.target.value; render(); };
+        document.getElementById("cpT").onclick = () => copyOut(title);
+        document.getElementById("cpD").onclick = () => copyOut(desc);
+        return;
+      }
+
+      if (data.tab === "shopkit") {
+        const word = (data.sWord.replace(/[^a-zA-Z0-9]/g, "") || "Craft");
+        const names = ["The", "Pure", "Smart", "Cozy", "Nova"].map((p, i) => `${p}${word}${["Co", "Lab", "Hub", "Works", "Studio"][i]}`.slice(0, 20));
+        const policy = data.sKind === "digital"
+          ? "Digital Download Policy: Instant digital files are non-refundable once downloaded. Message us anytime for help."
+          : "Shop Policy: Contact us within 7 days of delivery if an item arrives damaged.";
+
+        el.innerHTML = `
+          <div class="panel-title">Shop Name &amp; Policy Generator</div>
+          <div class="grid-2">
+            <div><label>Niche Word</label><input id="s1" value="${data.sWord}" /></div>
+            <div><label>Shop Type</label><select id="s2"><option value="digital"${data.sKind === "digital" ? " selected" : ""}>Digital</option><option value="physical"${data.sKind === "physical" ? " selected" : ""}>Physical</option></select></div>
+          </div>
+          <div class="pills">${names.map((n) => `<span class="pill">${n} (${n.length}/20)</span>`).join("")}</div>
+          <div class="box">${policy}</div>
+          <div class="btn-group"><button class="btn btn-orange" id="cpP" type="button">Copy Policy</button></div>`;
+
+        document.getElementById("s1").oninput = (e) => { data.sWord = e.target.value; render(); };
+        document.getElementById("s2").onchange = (e) => { data.sKind = e.target.value; render(); };
+        document.getElementById("cpP").onclick = () => copyOut(policy);
+        return;
+      }
+
+      if (data.tab === "profit") {
+        const rev = Number(data.price) + Number(data.shipIn);
+        const fees = 0.2 + rev * 0.065 + (rev * 0.03 + 0.25);
+        const profit = rev - fees - Number(data.cogs) - Number(data.shipOut);
+        const maxCpc = profit > 0 && Number(data.conv) > 0 ? profit * (Number(data.conv) / 100) : 0;
+
+        el.innerHTML = `
+          <div class="panel-title">Profit &amp; Ads CPC Calculator</div>
+          <div class="grid-3">
+            <div><label>Price ($)</label><input id="p1" type="number" step="0.01" value="${data.price}" /></div>
+            <div><label>Shipping Charged ($)</label><input id="p2" type="number" step="0.01" value="${data.shipIn}" /></div>
+            <div><label>Cost / COGS ($)</label><input id="p3" type="number" step="0.01" value="${data.cogs}" /></div>
+            <div><label>Shipping Cost ($)</label><input id="p4" type="number" step="0.01" value="${data.shipOut}" /></div>
+            <div><label>Conversion Rate (%)</label><input id="p5" type="number" step="0.1" value="${data.conv}" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="stat"><div class="stat-k">Est. Etsy Fees</div><div class="stat-v">$${fees.toFixed(2)}</div></div>
+            <div class="stat"><div class="stat-k">Profit Before Ads</div><div class="stat-v">$${profit.toFixed(2)}</div></div>
+            <div class="stat"><div class="stat-k">Max Profitable CPC</div><div class="stat-v">$${maxCpc.toFixed(2)}</div></div>
           </div>`;
 
-        const run = () => {
-          state.extractorRaw = document.getElementById("extIn").value;
-          saveState();
-          const items = state.extractorRaw.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter((t) => t && t.length <= 20);
-          const counts = {};
-          items.forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
-          const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-          lastExtractedTop = ranked.slice(0, 13).map(([t]) => t);
-          document.getElementById
+        document.getElementById("p1").oninput = (e) => { data.price = e.target.value; render(); };
+        document.getElementById("p2").oninput = (e) => { data.shipIn = e.target.value; render(); };
+        document.getElementById("p3").oninput = (e) => { data.cogs = e.target.value; render(); };
+        document.getElementById("p4").oninput = (e) => { data.shipOut = e.target.value; render(); };
+        document.getElementById("p5").oninput = (e) => { data.conv = e.target.value; render(); };
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.onclick = () => { data.tab = b.dataset.tab; render(); };
+    });
+
+    document.getElementById("resetBtn").onclick = () => {
+      localStorage.removeItem(DB_KEY);
+      location.reload();
+    };
+
+    render();
+  </script>
+</body>
+</html>
