@@ -3,24 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RankCraft — Etsy SEO &amp; Profit Toolkit</title>
+  <title>RankCraft Studio — Free 13-in-1 Etsy SEO, Keyword &amp; Profit Toolkit</title>
+  <meta name="description" content="Free 13-in-1 Etsy Seller Toolkit: Live Alphabet-Soup Keyword Miner, 13-Tag Optimizer & Stemmer, Reverse Target-Profit & Sale Simulator, Photo Ratio Checker, Seasonal Trend Planner, Listing Comparator, SEO Audit, and Buyer Message Kit." />
   <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --accent-soft: #fff7ed;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
-      padding-bottom: 48px;
     }
-    .topbar {
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
-      padding: 16px 24px;
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
-    .topbar-inner {
-      max-width: 1060px;
+    .nav-inner {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 13px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -28,455 +48,1251 @@
       gap: 12px;
     }
     .brand {
-      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 800;
-      color: #fb923c;
+      font-size: 1.15rem;
     }
-    .wrap {
-      max-width: 1060px;
-      margin: 24px auto 0;
-      padding: 0 20px;
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
     }
-    .nav-tabs {
+    .pill-badge {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tool-strip-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tool-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 6px;
     }
-    .tab {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      padding: 9px 14px;
+    .tab-btn {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.81rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
-    .tab:hover { border-color: #fb923c; color: #fff; }
-    .tab.active {
-      background: #ea580c;
-      border-color: #ea580c;
-      color: #ffffff;
+    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .panel {
-      background: #1e293b;
-      border: 1px solid #334155;
+    .tab-btn.hot {
+      border-color: #fdba74;
+      background: var(--accent-soft);
+    }
+    .tab-btn.hot.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .page-container {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 20px;
+    }
+    .tool-header { margin-bottom: 16px; }
+    .tool-header h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
+    .tool-header p { font-size: 0.9rem; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
     }
-    .panel-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #ffffff;
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin: 12px 0 6px;
-    }
-    input, textarea, select {
+    .card-top h2 { font-size: 1rem; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field textarea, .field select {
       width: 100%;
       padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #f8fafc;
       font-size: 0.92rem;
       font-family: inherit;
+      background: #fff;
+      color: var(--text);
     }
-    input:focus, textarea:focus, select:focus {
+    .field input:focus, .field textarea:focus, .field select:focus {
       outline: none;
-      border-color: #fb923c;
+      border-color: var(--accent);
     }
-    .row { display: flex; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+    .input-row { display: flex; gap: 8px; }
     .btn {
-      background: #334155;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 9px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover { background: #475569; }
-    .btn-orange {
-      background: #ea580c;
-      border-color: #ea580c;
-      color: #ffffff;
+    .btn:hover { background: var(--subtle); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-sm { padding: 6px 11px; font-size: 0.79rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .metric {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
     }
-    .btn-orange:hover { background: #c2410c; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .stat {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-    .stat-k { font-size: 0.76rem; color: #94a3b8; }
-    .stat-v { font-size: 1.3rem; font-weight: 800; color: #fb923c; margin-top: 2px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .pill {
-      background: #0f172a;
-      border: 1px solid #22c55e;
-      color: #86efac;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+    .metric-label { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .metric-val { font-size: 1.32rem; font-weight: 800; margin-top: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--subtle);
     }
-    .pill.bad { border-color: #ef4444; color: #fca5a5; }
-    .pill button {
-      background: none;
-      border: none;
-      color: inherit;
-      font-weight: 800;
+    .chip.ok { background: var(--ok-bg); border-color: #a7f3d0; color: var(--ok-text); }
+    .chip.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-text); }
+    .chip.err { background: var(--err-bg); border-color: #fecaca; color: var(--err-text); }
+    .chip button { background: none; border: none; font-weight: 800; cursor: pointer; color: inherit; }
+    .kw-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.87rem;
+    }
+    .kw-table th, .kw-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kw-table th {
+      background: var(--subtle);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      background: var(--subtle);
       cursor: pointer;
     }
-    .box {
-      background: #0f172a;
-      border: 1px solid #334155;
+    .drop-zone:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .audit-list { list-style: none; margin-top: 14px; }
+    .audit-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .audit-list li:last-child { border-bottom: none; }
+    .tag-pass { background: var(--ok-bg); color: var(--ok-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .tag-fix { background: var(--err-bg); color: var(--err-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .out-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px 14px;
-      margin-top: 12px;
+      padding: 14px;
+      margin-top: 10px;
       white-space: pre-wrap;
       font-size: 0.9rem;
     }
-    .msg {
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+    .promo-bar {
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 32px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: #ea580c;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
       color: #fff;
       padding: 10px 16px;
       border-radius: 8px;
-      font-weight: 700;
       font-size: 0.85rem;
-      display: none;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
       z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">RankCraft — Etsy SEO &amp; Profit Toolkit</div>
-      <button class="btn" id="resetBtn" type="button">Reset Defaults</button>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-mark">RC</div>
+        <span>RankCraft — 13-in-1 Etsy Seller Suite</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="pill-badge">100% Free &middot; Unlimited Searches</span>
+        <button class="btn btn-sm" id="resetBtn">Reset Workspace</button>
+      </div>
+    </div>
+    <div class="tool-strip-wrap">
+      <nav class="tool-strip" id="toolTabs">
+        <button class="tab-btn hot active" data-tool="miner">1. Live Keyword Miner</button>
+        <button class="tab-btn" data-tool="tags">2. 13-Tag Optimizer</button>
+        <button class="tab-btn hot" data-tool="reverse">3. Target Price &amp; Sale Sim</button>
+        <button class="tab-btn" data-tool="profit">4. Profit &amp; Ads CPC</button>
+        <button class="tab-btn hot" data-tool="photo">5. Photo Ratio &amp; Alt Text</button>
+        <button class="tab-btn hot" data-tool="trends">6. Seasonal Launch Calendar</button>
+        <button class="tab-btn hot" data-tool="messages">7. Buyer &amp; Review Scripts</button>
+        <button class="tab-btn" data-tool="combiner">8. Keyword Combiner</button>
+        <button class="tab-btn" data-tool="extractor">9. Tag Frequency Miner</button>
+        <button class="tab-btn" data-tool="comparator">10. Listing Comparator</button>
+        <button class="tab-btn" data-tool="audit">11. Listing SEO Audit</button>
+        <button class="tab-btn" data-tool="builder">12. Title &amp; Description</button>
+        <button class="tab-btn" data-tool="shopkit">13. Shop Name &amp; Policies</button>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <nav class="nav-tabs" id="tabs">
-      <button class="tab active" data-tab="tags" type="button">1. 13-Tag Optimizer</button>
-      <button class="tab" data-tab="combiner" type="button">2. Keyword Combiner</button>
-      <button class="tab" data-tab="extractor" type="button">3. Tag Frequency</button>
-      <button class="tab" data-tab="comparator" type="button">4. Listing Comparator</button>
-      <button class="tab" data-tab="audit" type="button">5. SEO Audit</button>
-      <button class="tab" data-tab="builder" type="button">6. Title &amp; Description</button>
-      <button class="tab" data-tab="shopkit" type="button">7. Shop Name &amp; Policy</button>
-      <button class="tab" data-tab="profit" type="button">8. Profit &amp; CPC</button>
-    </nav>
+  <main class="page-container">
+    <div class="tool-header">
+      <h1 id="toolTitle">Live Buyer-Intent Keyword Miner</h1>
+      <p id="toolDesc">Pull real-time buyer autocomplete suggestions across high-intent modifiers with zero daily limits.</p>
+    </div>
 
-    <section class="panel" id="workspace"></section>
+    <div id="toolMount"></div>
+
+    <aside class="promo-bar">
+      <div>
+        <strong>Want automated Etsy Bookkeeping, Inventory &amp; Profit Spreadsheets?</strong>
+        <div style="font-size:0.86rem;color:var(--muted);">Ready-to-use Google Sheets &amp; Excel templates on The All Sheets.</div>
+      </div>
+      <a href="https://theallsheets.blogspot.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">Browse Templates &rarr;</a>
+    </aside>
   </main>
 
-  <div class="msg" id="msg"></div>
+  <footer>
+    <span>RankCraft Etsy Seller Suite &middot; 13 Free Browser Tools, Auto-Saved Locally.</span>
+    <span>Independent utility tool &middot; Not affiliated with Etsy, Inc.</span>
+  </footer>
+
+  <div class="toast" id="toast">Copied!</div>
 
   <script>
-    const DB_KEY = "rankcraft_dark_v1";
-    const data = {
-      tab: "tags",
-      tags: ["wedding planner", "digital planner", "goodnotes template", "bridal organizer", "wedding checklist", "ipad planner", "printable binder", "bride gift", "engagement gift", "wedding budget", "guest list tracker", "boho wedding", "instant download"],
-      combA: "minimalist\ngoogle sheets\nprintable",
-      combB: "budget tracker\npaycheck planner",
-      combC: "template\n2026",
-      extText: "wedding planner, digital planner, goodnotes template, wedding planner, bridal organizer\ndigital planner, wedding budget, wedding planner, guest list tracker",
-      myTitle: "Minimalist Budget Spreadsheet Google Sheets Template",
-      myTags: "budget spreadsheet, google sheets, budget template",
-      theirTitle: "Monthly Budget Spreadsheet Google Sheets Paycheck Debt Tracker",
-      theirTags: "budget spreadsheet, paycheck budget, debt tracker, savings planner",
-      audTitle: "Digital Wedding Planner GoodNotes Template & Bridal Organizer Book",
-      audTags: "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist",
-      audDesc: "Plan your wedding smoothly with hyperlinked pages for budget, guest list, timeline, and vendor notes.",
-      bMain: "Digital Wedding Planner GoodNotes",
-      bSub: "Bridal Organizer & Checklist",
-      bInc: "60+ Hyperlinked Pages, Budget Tracker, Guest List",
-      bType: "digital",
-      sWord: "Sheets",
-      sKind: "digital",
-      price: 15,
-      shipIn: 0,
-      cogs: 0,
-      shipOut: 0,
-      conv: 3
+    const TOOLS = {
+      miner: { title: "Live Buyer-Intent Keyword Miner", desc: "Pull real-time buyer autocomplete phrases across purchase-intent modifiers and send the top 13 straight to your Tag Optimizer." },
+      tags: { title: "13-Tag Optimizer & Stemmer", desc: "Validate Etsy's 20-character tag cap, clean punctuation, and spot repeated root words." },
+      reverse: { title: "Reverse Target-Profit & Sale Discount Simulator", desc: "Set your desired net profit and planned Etsy % discount to find the exact listing price to charge." },
+      profit: { title: "Profit, Fees & Max Ads CPC Calculator", desc: "Calculate Etsy listing, transaction, payment processing, and Offsite Ads fees plus max profitable CPC." },
+      photo: { title: "Listing Photo Ratio & Alt-Text Optimizer", desc: "Check image resolution (2000px+), 4:3 thumbnail crop safety, and generate SEO Image Alt Text locally." },
+      trends: { title: "12-Month Seasonal Peak & Launch Planner", desc: "Plan listing launches 6–8 weeks ahead of Etsy buyer search spikes with ready-to-copy seasonal tags." },
+      messages: { title: "Buyer Follow-Up & 5-Star Review Script Kit", desc: "Generate Etsy-compliant thank-you notes, digital download help replies, and review requests." },
+      combiner: { title: "Long-Tail Keyword Combiner", desc: "Mix modifiers, products, and formats into long-tail phrases and filter valid 20-char tags." },
+      extractor: { title: "Competitor Tag Frequency Miner", desc: "Paste tags from competing listings to rank the most repeated winning phrases." },
+      comparator: { title: "Side-by-Side Listing Comparator", desc: "Compare your title and tags against a competitor listing to find missing keyword gaps." },
+      audit: { title: "Listing SEO Health Audit", desc: "Check title length, tag count, 20-char compliance, and opening description length." },
+      builder: { title: "Title & Description Studio", desc: "Draft a structured Etsy listing title and scannable product description." },
+      shopkit: { title: "Shop Name & Policy Generator", desc: "Generate 20-character shop name ideas and copy ready-to-use shop policies." }
     };
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(DB_KEY) || "null");
-      if (saved) Object.assign(data, saved);
-    } catch (_) {}
+    const STORAGE_KEY = "rankcraft_suite_v13";
 
-    function save() {
-      try { localStorage.setItem(DB_KEY, JSON.stringify(data)); } catch (_) {}
+    const state = {
+      activeTool: "miner",
+      minerSeed: "wedding budget",
+      minerResults: [],
+      tags: [
+        "wedding planner", "digital planner", "goodnotes template", "bridal organizer",
+        "wedding checklist", "ipad planner", "printable binder", "bride gift",
+        "engagement gift", "wedding budget", "guest list tracker", "boho wedding",
+        "instant download"
+      ],
+      reverse: { targetProfit: 12, saleOff: 20, cogs: 0, shipOut: 0, offsite: 0 },
+      profit: { price: 15, shipCharged: 0, cogs: 0, shipCost: 0, convRate: 3, offsite: 0 },
+      photoAlt: { product: "Minimalist Budget Spreadsheet Template", style: "Clean Pastel Dashboard", buyer: "Personal Finance & Couples" },
+      trendNiche: "digital",
+      msgType: "digital_thanks",
+      msgProduct: "Digital Wedding Planner",
+      msgShop: "TheSheetsStudio",
+      combiner: { a: "minimalist\ngoogle sheets\nprintable", b: "budget tracker\npaycheck planner", c: "template\n2026" },
+      extractorRaw:
+        "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist\n" +
+        "digital planner, wedding budget, guest list tracker, wedding planner, ipad planner\n" +
+        "goodnotes template, wedding planner, bridal gift, engagement gift, digital planner",
+      comparator: {
+        myTitle: "Minimalist Budget Spreadsheet Google Sheets Template",
+        myTags: "budget spreadsheet, google sheets, budget template, expense tracker",
+        theirTitle: "Monthly Budget Spreadsheet Google Sheets & Excel Paycheck Tracker",
+        theirTags: "budget spreadsheet, paycheck budget, savings tracker, personal finance, excel budget"
+      },
+      audit: {
+        title: "Digital Wedding Planner GoodNotes Template & Bridal Organizer Book",
+        tags: "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist",
+        desc: "Plan your wedding effortlessly with hyperlinked pages for budget, guest list, timeline, and vendor notes."
+      },
+      builder: {
+        mainKw: "Digital Wedding Planner GoodNotes",
+        subKw: "Bridal Organizer & Checklist",
+        includes: "60+ Hyperlinked Pages, Budget Tracker, Guest List Sheet",
+        delivery: "digital"
+      },
+      shopkit: { niche: "Sheets", type: "digital" }
+    };
+
+    let lastGeneratedCombos = [];
+    let lastExtractedTop = [];
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
-    function notify(text) {
-      const el = document.getElementById("msg");
-      el.textContent = text;
-      el.style.display = "block";
-      clearTimeout(window._tm);
-      window._tm = setTimeout(() => { el.style.display = "none"; }, 1600);
+    function copyVal(text, label = "Copied to clipboard") {
+      if (!text || !String(text).trim()) return toast("Nothing to copy");
+      navigator.clipboard.writeText(String(text)).then(() => toast(label));
     }
 
-    function copyOut(text) {
-      if (!text) return notify("Nothing to copy");
-      navigator.clipboard.writeText(text).then(() => notify("Copied!"));
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
-    function render() {
-      save();
-      document.querySelectorAll(".tab").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === data.tab);
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        Object.assign(state, parsed);
+      } catch (_) {}
+    }
+
+    function stemWord(word) {
+      return word.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/ies$/, "y").replace(/(es|s)$/, "");
+    }
+
+    function setActiveTool(key) {
+      if (!TOOLS[key]) key = "miner";
+      state.activeTool = key;
+      saveState();
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tool === key));
+      document.getElementById("toolTitle").textContent = TOOLS[key].title;
+      document.getElementById("toolDesc").textContent = TOOLS[key].desc;
+      renderTool(key);
+    }
+
+    // JSONP helper for real-time Google/YouTube/Shopping autocomplete suggestions (works from static sites without CORS blocks)
+    function fetchAutocomplete(query) {
+      return new Promise((resolve) => {
+        const cbName = "ac_cb_" + Math.random().toString(36).slice(2);
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve([]);
+        }, 2500);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          const list = Array.isArray(data) && Array.isArray(data[1]) ? data[1] : [];
+          resolve(list.map((x) => String(x).toLowerCase().trim()));
+        };
+
+        script.src = `https://suggestqueries.google.com/complete/search?client=firefox&ds=sh&q=${encodeURIComponent(query)}&callback=${cbName}`;
+        script.onerror = () => { cleanup(); resolve([]); };
+        document.body.appendChild(script);
       });
-      const el = document.getElementById("workspace");
+    }
 
-      if (data.tab === "tags") {
-        const over = data.tags.filter((t) => t.length > 20).length;
-        el.innerHTML = `
-          <div class="panel-title">13-Tag Optimizer (Max 20 Characters Per Tag)</div>
-          <label for="tInput">Add tag(s) separated by commas:</label>
-          <div class="row">
-            <input id="tInput" type="text" placeholder="e.g. budget template, wedding gift" />
-            <button class="btn btn-orange" id="tAdd" type="button">Add</button>
-          </div>
-          <div class="grid-3">
-            <div class="stat"><div class="stat-k">Tags Used</div><div class="stat-v">${data.tags.length} / 13</div></div>
-            <div class="stat"><div class="stat-k">Over 20 Chars</div><div class="stat-v">${over}</div></div>
-            <div class="stat"><div class="stat-k">Valid Tags</div><div class="stat-v">${data.tags.length - over}</div></div>
-          </div>
-          <div class="pills" id="tList"></div>
-          <div class="btn-group">
-            <button class="btn btn-orange" id="tCopy" type="button">Copy All Tags</button>
-            <button class="btn" id="tClear" type="button">Clear</button>
+    function scoreBuyerIntent(phrase) {
+      const highIntentWords = ["template", "printable", "digital", "download", "tracker", "planner", "gift", "custom", "personalized", "bundle", "editable", "canva", "excel", "sheets", "svg", "pattern", "kit"];
+      let score = 55;
+      highIntentWords.forEach((w) => { if (phrase.includes(w)) score += 12; });
+      if (phrase.length <= 20) score += 10;
+      if (phrase.split(/\s+/).length >= 2 && phrase.split(/\s+/).length <= 4) score += 8;
+      return Math.min(99, score);
+    }
+
+    function renderTool(key) {
+      const mount = document.getElementById("toolMount");
+
+      // 1. LIVE BUYER-INTENT KEYWORD MINER
+      if (key === "miner") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>Unlimited Alphabet-Soup &amp; Buyer-Intent Keyword Miner</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="mEx1">Try: budget spreadsheet</button>
+                <button class="btn btn-sm" id="mEx2">Try: boho wall art</button>
+                <button class="btn btn-sm" id="mEx3">Try: personalized mug</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="minerInput">Enter 1 Product / Niche Seed Keyword:</label>
+              <div class="input-row">
+                <input type="text" id="minerInput" value="${state.minerSeed}" placeholder="e.g. wedding planner, minimalist ring, budget tracker" />
+                <button class="btn btn-primary" id="minerRunBtn">Mine Live Keywords</button>
+              </div>
+            </div>
+            <div class="note" id="minerStatus">Click "Mine Live Keywords" to expand buyer search queries across modifiers (printable, digital, gift, template, custom, a–f).</div>
+            <div class="btn-row" id="minerActions" style="display:none;">
+              <button class="btn btn-primary" id="sendToOptBtn">Send Top 13 Valid Tags to Optimizer &rarr;</button>
+              <button class="btn" id="copyMinerTopBtn">Copy Top 13 Tags</button>
+            </div>
+            <div id="minerTableWrap"></div>
           </div>`;
 
-        const list = document.getElementById("tList");
-        data.tags.forEach((t, i) => {
-          const span = document.createElement("span");
-          span.className = "pill" + (t.length > 20 ? " bad" : "");
-          span.innerHTML = `${t} (${t.length}) <button type="button">&times;</button>`;
-          span.querySelector("button").onclick = () => { data.tags.splice(i, 1); render(); };
-          list.appendChild(span);
-        });
+        const paintMinerTable = () => {
+          const wrap = document.getElementById("minerTableWrap");
+          const actions = document.getElementById("minerActions");
+          if (!state.minerResults.length) {
+            wrap.innerHTML = "";
+            actions.style.display = "none";
+            return;
+          }
+          actions.style.display = "flex";
+          wrap.innerHTML = `
+            <table class="kw-table">
+              <thead>
+                <tr>
+                  <th>Buyer Search Phrase</th>
+                  <th>Chars</th>
+                  <th>Etsy Tag Fit</th>
+                  <th>Buyer Intent</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.minerResults.map((r, idx) => `
+                  <tr>
+                    <td><strong>${r.phrase}</strong></td>
+                    <td>${r.phrase.length}/20</td>
+                    <td><span class="${r.phrase.length <= 20 ? "tag-pass" : "tag-fix"}">${r.phrase.length <= 20 ? "Fits Tag" : "Title Only"}</span></td>
+                    <td><strong>${r.intent}/100</strong></td>
+                    <td><button class="btn btn-sm" data-add-idx="${idx}">+ Add Tag</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>`;
 
-        const addTag = () => {
-          const inp = document.getElementById("tInput");
-          inp.value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((x) => {
-            if (data.tags.length < 13 && !data.tags.includes(x)) data.tags.push(x);
+          wrap.querySelectorAll("[data-add-idx]").forEach((btn) => {
+            btn.onclick = () => {
+              const item = state.minerResults[Number(btn.dataset.addIdx)].phrase;
+              if (state.tags.length >= 13) return toast("13-Tag Optimizer is full (13/13)");
+              if (!state.tags.includes(item)) {
+                state.tags.push(item);
+                saveState();
+                toast(`Added "${item}" to 13-Tag Optimizer`);
+              } else {
+                toast("Already in your 13 tags");
+              }
+            };
+          });
+        };
+
+        const runMiner = async () => {
+          const seed = document.getElementById("minerInput").value.trim().toLowerCase();
+          if (!seed) return toast("Enter a seed keyword first");
+          state.minerSeed = seed;
+          const status = document.getElementById("minerStatus");
+          status.textContent = `Mining live buyer queries for "${seed}"...`;
+
+          const queries = [
+            seed,
+            `${seed} printable`,
+            `${seed} digital`,
+            `${seed} template`,
+            `${seed} gift`,
+            `custom ${seed}`,
+            `${seed} bundle`,
+            `${seed} a`,
+            `${seed} b`,
+            `${seed} c`,
+            `${seed} for`
+          ];
+
+          const batches = await Promise.all(queries.map((q) => fetchAutocomplete(q)));
+          const seen = new Set();
+          const collected = [];
+
+          // Fallback expansion if browser blocks external script queries
+          const fallbackModifiers = ["template", "printable", "digital", "gift", "tracker", "bundle", "custom", "minimalist", "for women", "instant download"];
+          const rawPool = batches.flat();
+          if (rawPool.length < 5) {
+            fallbackModifiers.forEach((m) => {
+              rawPool.push(`${seed} ${m}`);
+              rawPool.push(`${m} ${seed}`);
+            });
+          }
+
+          rawPool.forEach((p) => {
+            const clean = p.replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ").trim();
+            if (clean && !seen.has(clean)) {
+              seen.add(clean);
+              collected.push({ phrase: clean, intent: scoreBuyerIntent(clean) });
+            }
+          });
+
+          collected.sort((a, b) => b.intent - a.intent);
+          state.minerResults = collected.slice(0, 35);
+          saveState();
+          status.textContent = `Found ${state.minerResults.length} buyer-intent keyword ideas for "${seed}".`;
+          paintMinerTable();
+        };
+
+        document.getElementById("minerRunBtn").onclick = runMiner;
+        document.getElementById("minerInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); runMiner(); } };
+        document.getElementById("mEx1").onclick = () => { document.getElementById("minerInput").value = "budget spreadsheet"; runMiner(); };
+        document.getElementById("mEx2").onclick = () => { document.getElementById("minerInput").value = "boho wall art"; runMiner(); };
+        document.getElementById("mEx3").onclick = () => { document.getElementById("minerInput").value = "personalized mug"; runMiner(); };
+
+        document.getElementById("copyMinerTopBtn").onclick = () => {
+          const top13 = state.minerResults.filter((r) => r.phrase.length <= 20).slice(0, 13).map((r) => r.phrase);
+          copyVal(top13.join(", "), "Top 13 valid tags copied!");
+        };
+        document.getElementById("sendToOptBtn").onclick = () => {
+          const top13 = state.minerResults.filter((r) => r.phrase.length <= 20).slice(0, 13).map((r) => r.phrase);
+          if (!top13.length) return toast("Mine keywords first");
+          state.tags = top13;
+          saveState();
+          toast("Loaded 13 tags into Optimizer!");
+          setActiveTool("tags");
+        };
+
+        paintMinerTable();
+        return;
+      }
+
+      // 2. 13-TAG OPTIMIZER
+      if (key === "tags") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>13-Tag Manager (Max 20 Characters Per Tag)</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="pPlan">Sample: Wedding Planner</button>
+                <button class="btn btn-sm" id="pArt">Sample: Wall Art</button>
+                <button class="btn btn-sm btn-primary" id="sendToAuditBtn">Audit These Tags &rarr;</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="newTagInput">Add tag(s) — separate multiple tags with commas</label>
+              <div class="input-row">
+                <input type="text" id="newTagInput" placeholder="e.g. minimalist planner, digital notebook" />
+                <button class="btn btn-primary" id="addTagBtn">Add Tag</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="metric"><div class="metric-label">Tags Used</div><div class="metric-val" id="mCount">0 / 13</div></div>
+              <div class="metric"><div class="metric-label">Over 20 Chars</div><div class="metric-val" id="mOver">0</div></div>
+              <div class="metric"><div class="metric-label">Repeated Root Words</div><div class="metric-val" id="mStems">0</div></div>
+            </div>
+            <div class="chips" id="tagChips"></div>
+            <div class="note" id="stemNote"></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="copyTagsBtn">Copy All Tags</button>
+              <button class="btn" id="cleanTagsBtn">Clean &amp; Deduplicate</button>
+              <button class="btn" id="csvTagsBtn">Download CSV</button>
+              <button class="btn" id="clearTagsBtn">Clear All</button>
+            </div>
+          </div>`;
+
+        const paint = () => {
+          const stemFreq = {};
+          state.tags.forEach((t) => t.split(/\s+/).forEach((w) => {
+            const s = stemWord(w);
+            if (s.length > 2) stemFreq[s] = (stemFreq[s] || 0) + 1;
+          }));
+          const over = state.tags.filter((t) => t.length > 20).length;
+          const repeats = Object.entries(stemFreq).filter(([, c]) => c > 1).map(([k]) => k);
+          document.getElementById("mCount").textContent = `${state.tags.length} / 13`;
+          document.getElementById("mOver").textContent = String(over);
+          document.getElementById("mStems").textContent = String(repeats.length);
+          document.getElementById("stemNote").textContent = repeats.length ? `Repeated word stems: ${repeats.slice(0, 8).join(", ")}` : "No repeated word stems detected.";
+
+          const wrap = document.getElementById("tagChips");
+          wrap.innerHTML = "";
+          state.tags.forEach((t, i) => {
+            const hasRep = t.split(/\s+/).some((w) => stemFreq[stemWord(w)] > 2);
+            const span = document.createElement("span");
+            span.className = `chip ${t.length > 20 ? "err" : hasRep ? "warn" : "ok"}`;
+            span.innerHTML = `${t} <small>(${t.length})</small> <button type="button">&times;</button>`;
+            span.querySelector("button").onclick = () => { state.tags.splice(i, 1); saveState(); paint(); };
+            wrap.appendChild(span);
+          });
+        };
+
+        const add = () => {
+          const inp = document.getElementById("newTagInput");
+          inp.value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((item) => {
+            if (state.tags.length < 13 && !state.tags.includes(item)) state.tags.push(item);
           });
           inp.value = "";
-          render();
+          saveState();
+          paint();
         };
-        document.getElementById("tAdd").onclick = addTag;
-        document.getElementById("tInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } };
-        document.getElementById("tCopy").onclick = () => copyOut(data.tags.join(", "));
-        document.getElementById("tClear").onclick = () => { data.tags = []; render(); };
+
+        document.getElementById("addTagBtn").onclick = add;
+        document.getElementById("newTagInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } };
+        document.getElementById("copyTagsBtn").onclick = () => copyVal(state.tags.join(", "), "All tags copied!");
+        document.getElementById("cleanTagsBtn").onclick = () => {
+          const seen = new Set();
+          state.tags = state.tags.map((t) => t.replace(/[^a-z0-9\s-]/gi, "").replace(/\s+/g, " ").trim().toLowerCase()).filter((t) => t && !seen.has(t) && seen.add(t)).slice(0, 13);
+          saveState();
+          paint();
+          toast("Tags cleaned");
+        };
+        document.getElementById("csvTagsBtn").onclick = () => {
+          if (!state.tags.length) return toast("Add tags first");
+          const csv = ["Tag,Length,Valid", ...state.tags.map((t) => `"${t}",${t.length},${t.length <= 20 ? "Yes" : "No"}`)].join("\n");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+          a.download = "etsy-13-tags.csv";
+          a.click();
+        };
+        document.getElementById("clearTagsBtn").onclick = () => { state.tags = []; saveState(); paint(); };
+        document.getElementById("pPlan").onclick = () => {
+          state.tags = ["wedding planner", "digital planner", "goodnotes template", "bridal organizer", "wedding checklist", "ipad planner", "printable binder", "bride gift", "engagement gift", "wedding budget", "guest list tracker", "boho wedding", "instant download"];
+          saveState();
+          paint();
+        };
+        document.getElementById("pArt").onclick = () => {
+          state.tags = ["boho wall art", "minimalist print", "living room decor", "abstract print", "neutral wall decor", "printable wall art", "gallery wall set", "mid century art", "bedroom wall art", "digital download", "earthy wall art", "modern home decor", "housewarming gift"];
+          saveState();
+          paint();
+        };
+        document.getElementById("sendToAuditBtn").onclick = () => {
+          state.audit.tags = state.tags.join(", ");
+          saveState();
+          setActiveTool("audit");
+        };
+        paint();
         return;
       }
 
-      if (data.tab === "combiner") {
-        const split = (v) => v.split("\n").map((s) => s.trim().toLowerCase()).filter(Boolean);
-        const a = split(data.combA), b = split(data.combB), c = split(data.combC);
-        const combos = [];
-        (a.length ? a : [""]).forEach((x) => (b.length ? b : [""]).forEach((y) => (c.length ? c : [""]).forEach((z) => {
-          const p = [x, y, z].filter(Boolean).join(" ").trim();
-          if (p && !combos.includes(p)) combos.push(p);
-        })));
-        const valid = combos.filter((p) => p.length <= 20);
-
-        el.innerHTML = `
-          <div class="panel-title">Keyword Combiner</div>
-          <div class="grid-3">
-            <div><label>Group A (one per line)</label><textarea id="cA" rows="4">${data.combA}</textarea></div>
-            <div><label>Group B (one per line)</label><textarea id="cB" rows="4">${data.combB}</textarea></div>
-            <div><label>Group C (one per line)</label><textarea id="cC" rows="4">${data.combC}</textarea></div>
-          </div>
-          <div class="btn-group">
-            <button class="btn btn-orange" id="cCopy" type="button">Copy First 13 Valid (&le;20 Chars)</button>
-          </div>
-          <div class="pills">${combos.slice(0, 40).map((p) => `<span class="pill${p.length > 20 ? " bad" : ""}">${p} (${p.length})</span>`).join("")}</div>`;
-
-        ["cA", "cB", "cC"].forEach((id) => document.getElementById(id).oninput = (e) => {
-          if (id === "cA") data.combA = e.target.value;
-          if (id === "cB") data.combB = e.target.value;
-          if (id === "cC") data.combC = e.target.value;
-          render();
-        });
-        document.getElementById("cCopy").onclick = () => copyOut(valid.slice(0, 13).join(", "));
-        return;
-      }
-
-      if (data.tab === "extractor") {
-        const items = data.extText.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
-        const freq = {};
-        items.forEach((t) => { freq[t] = (freq[t] || 0) + 1; });
-        const ranked = Object.entries(freq).sort((x, y) => y[1] - x[1]);
-
-        el.innerHTML = `
-          <div class="panel-title">Competitor Tag Frequency</div>
-          <label>Paste tags from multiple listings:</label>
-          <textarea id="eIn" rows="4">${data.extText}</textarea>
-          <div class="btn-group">
-            <button class="btn btn-orange" id="eCopy" type="button">Copy Top 13 Tags</button>
-          </div>
-          <div class="pills">${ranked.map(([t, n]) => `<span class="pill">${t} (${n}x)</span>`).join("")}</div>`;
-
-        document.getElementById("eIn").oninput = (e) => { data.extText = e.target.value; render(); };
-        document.getElementById("eCopy").onclick = () => copyOut(ranked.slice(0, 13).map(([t]) => t).join(", "));
-        return;
-      }
-
-      if (data.tab === "comparator") {
-        const mine = new Set(`${data.myTitle} ${data.myTags}`.toLowerCase().match(/[a-z0-9]{3,}/g) || []);
-        const missing = data.theirTags.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).filter((tag) => !tag.split(/\s+/).every((w) => mine.has(w)));
-
-        el.innerHTML = `
-          <div class="panel-title">Listing Comparator</div>
-          <div class="grid-2">
-            <div>
-              <label>Your Title</label><input id="mT" value="${data.myTitle}" />
-              <label>Your Tags</label><textarea id="mG" rows="2">${data.myTags}</textarea>
+      // 3. REVERSE TARGET-PROFIT & SALE DISCOUNT SIMULATOR
+      if (key === "reverse") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>Reverse Target-Profit &amp; Etsy Sale Discount Solver</h2>
             </div>
-            <div>
-              <label>Competitor Title</label><input id="hT" value="${data.theirTitle}" />
-              <label>Competitor Tags</label><textarea id="hG" rows="2">${data.theirTags}</textarea>
+            <div class="grid-3">
+              <div class="field"><label>Desired Net Profit Per Sale ($)</label><input type="number" step="0.50" id="rProf" value="${state.reverse.targetProfit}" /></div>
+              <div class="field"><label>Planned Etsy Sale Discount (%)</label><input type="number" step="1" max="80" id="rSale" value="${state.reverse.saleOff}" /></div>
+              <div class="field"><label>Item / Material Cost ($)</label><input type="number" step="0.50" id="rCogs" value="${state.reverse.cogs}" /></div>
+              <div class="field"><label>Your Shipping Cost ($)</label><input type="number" step="0.50" id="rShip" value="${state.reverse.shipOut}" /></div>
+              <div class="field">
+                <label>Offsite Ads Fee</label>
+                <select id="rOff">
+                  <option value="0" ${Number(state.reverse.offsite) === 0 ? "selected" : ""}>0% (Organic Sale)</option>
+                  <option value="0.15" ${Number(state.reverse.offsite) === 0.15 ? "selected" : ""}>15% (Standard Offsite Ad)</option>
+                  <option value="0.12" ${Number(state.reverse.offsite) === 0.12 ? "selected" : ""}>12% (High-Volume Offsite Ad)</option>
+                </select>
+              </div>
             </div>
-          </div>
-          <label>Missing Competitor Tags:</label>
-          <div class="pills">${missing.map((t) => `<span class="pill">+ ${t}</span>`).join("") || `<span class="stat-k">None missing</span>`}</div>`;
-
-        document.getElementById("mT").oninput = (e) => { data.myTitle = e.target.value; render(); };
-        document.getElementById("mG").oninput = (e) => { data.myTags = e.target.value; render(); };
-        document.getElementById("hT").oninput = (e) => { data.theirTitle = e.target.value; render(); };
-        document.getElementById("hG").oninput = (e) => { data.theirTags = e.target.value; render(); };
-        return;
-      }
-
-      if (data.tab === "audit") {
-        const tLen = data.audTitle.trim().length;
-        const tArr = data.audTags.split(",").map((s) => s.trim()).filter(Boolean);
-        const dLen = data.audDesc.trim().length;
-        const pts = (tLen >= 60 ? 25 : 0) + (tArr.length === 13 ? 25 : 0) + (tArr.length > 0 && tArr.every((t) => t.length <= 20) ? 25 : 0) + (dLen >= 100 ? 25 : 0);
-
-        el.innerHTML = `
-          <div class="panel-title">Listing SEO Audit — Score: ${pts} / 100</div>
-          <label>Title (${tLen}/140 chars)</label><input id="aT" maxlength="140" value="${data.audTitle}" />
-          <label>Tags (${tArr.length}/13 tags)</label><textarea id="aG" rows="2">${data.audTags}</textarea>
-          <label>Description (${dLen} chars)</label><textarea id="aD" rows="3">${data.audDesc}</textarea>`;
-
-        document.getElementById("aT").oninput = (e) => { data.audTitle = e.target.value; render(); };
-        document.getElementById("aG").oninput = (e) => { data.audTags = e.target.value; render(); };
-        document.getElementById("aD").oninput = (e) => { data.audDesc = e.target.value; render(); };
-        return;
-      }
-
-      if (data.tab === "builder") {
-        const title = [data.bMain, data.bSub, data.bType === "digital" ? "Instant Digital Download" : "Handmade"].filter(Boolean).join(" | ").slice(0, 140);
-        const desc = `${data.bMain}\n${data.bSub}\n\nIncluded:\n${data.bInc.split(",").map((s) => "- " + s.trim()).filter((s) => s !== "- ").join("\n")}`;
-
-        el.innerHTML = `
-          <div class="panel-title">Title &amp; Description Builder</div>
-          <div class="grid-2">
-            <div><label>Main Keyword</label><input id="b1" value="${data.bMain}" /></div>
-            <div><label>Secondary Keyword</label><input id="b2" value="${data.bSub}" /></div>
-            <div><label>Includes (comma-separated)</label><input id="b3" value="${data.bInc}" /></div>
-            <div><label>Type</label><select id="b4"><option value="digital"${data.bType === "digital" ? " selected" : ""}>Digital</option><option value="physical"${data.bType === "physical" ? " selected" : ""}>Physical</option></select></div>
-          </div>
-          <div class="box" id="bOutT">${title}</div>
-          <div class="btn-group"><button class="btn btn-orange" id="cpT" type="button">Copy Title</button></div>
-          <div class="box" id="bOutD">${desc}</div>
-          <div class="btn-group"><button class="btn btn-orange" id="cpD" type="button">Copy Description</button></div>`;
-
-        document.getElementById("b1").oninput = (e) => { data.bMain = e.target.value; render(); };
-        document.getElementById("b2").oninput = (e) => { data.bSub = e.target.value; render(); };
-        document.getElementById("b3").oninput = (e) => { data.bInc = e.target.value; render(); };
-        document.getElementById("b4").onchange = (e) => { data.bType = e.target.value; render(); };
-        document.getElementById("cpT").onclick = () => copyOut(title);
-        document.getElementById("cpD").onclick = () => copyOut(desc);
-        return;
-      }
-
-      if (data.tab === "shopkit") {
-        const word = (data.sWord.replace(/[^a-zA-Z0-9]/g, "") || "Craft");
-        const names = ["The", "Pure", "Smart", "Cozy", "Nova"].map((p, i) => `${p}${word}${["Co", "Lab", "Hub", "Works", "Studio"][i]}`.slice(0, 20));
-        const policy = data.sKind === "digital"
-          ? "Digital Download Policy: Instant digital files are non-refundable once downloaded. Message us anytime for help."
-          : "Shop Policy: Contact us within 7 days of delivery if an item arrives damaged.";
-
-        el.innerHTML = `
-          <div class="panel-title">Shop Name &amp; Policy Generator</div>
-          <div class="grid-2">
-            <div><label>Niche Word</label><input id="s1" value="${data.sWord}" /></div>
-            <div><label>Shop Type</label><select id="s2"><option value="digital"${data.sKind === "digital" ? " selected" : ""}>Digital</option><option value="physical"${data.sKind === "physical" ? " selected" : ""}>Physical</option></select></div>
-          </div>
-          <div class="pills">${names.map((n) => `<span class="pill">${n} (${n.length}/20)</span>`).join("")}</div>
-          <div class="box">${policy}</div>
-          <div class="btn-group"><button class="btn btn-orange" id="cpP" type="button">Copy Policy</button></div>`;
-
-        document.getElementById("s1").oninput = (e) => { data.sWord = e.target.value; render(); };
-        document.getElementById("s2").onchange = (e) => { data.sKind = e.target.value; render(); };
-        document.getElementById("cpP").onclick = () => copyOut(policy);
-        return;
-      }
-
-      if (data.tab === "profit") {
-        const rev = Number(data.price) + Number(data.shipIn);
-        const fees = 0.2 + rev * 0.065 + (rev * 0.03 + 0.25);
-        const profit = rev - fees - Number(data.cogs) - Number(data.shipOut);
-        const maxCpc = profit > 0 && Number(data.conv) > 0 ? profit * (Number(data.conv) / 100) : 0;
-
-        el.innerHTML = `
-          <div class="panel-title">Profit &amp; Ads CPC Calculator</div>
-          <div class="grid-3">
-            <div><label>Price ($)</label><input id="p1" type="number" step="0.01" value="${data.price}" /></div>
-            <div><label>Shipping Charged ($)</label><input id="p2" type="number" step="0.01" value="${data.shipIn}" /></div>
-            <div><label>Cost / COGS ($)</label><input id="p3" type="number" step="0.01" value="${data.cogs}" /></div>
-            <div><label>Shipping Cost ($)</label><input id="p4" type="number" step="0.01" value="${data.shipOut}" /></div>
-            <div><label>Conversion Rate (%)</label><input id="p5" type="number" step="0.1" value="${data.conv}" /></div>
-          </div>
-          <div class="grid-3">
-            <div class="stat"><div class="stat-k">Est. Etsy Fees</div><div class="stat-v">$${fees.toFixed(2)}</div></div>
-            <div class="stat"><div class="stat-k">Profit Before Ads</div><div class="stat-v">$${profit.toFixed(2)}</div></div>
-            <div class="stat"><div class="stat-k">Max Profitable CPC</div><div class="stat-v">$${maxCpc.toFixed(2)}</div></div>
+            <div class="grid-3">
+              <div class="metric"><div class="metric-label">Actual Sale Checkout Price</div><div class="metric-val" id="rSalePrice">$0.00</div></div>
+              <div class="metric"><div class="metric-label">Original List Price (Before ${state.reverse.saleOff}% Off)</div><div class="metric-val" style="color:var(--accent);" id="rListPrice">$0.00</div></div>
+              <div class="metric"><div class="metric-label">Total Etsy Fees at Sale Price</div><div class="metric-val" id="rFees">$0.00</div></div>
+            </div>
+            <div class="note">Formula solves backwards from Etsy's $0.20 listing fee + 6.5% transaction fee + (3% + $0.25) payment processing + optional Offsite Ads so your net profit stays protected even during a shop-wide sale.</div>
           </div>`;
 
-        document.getElementById("p1").oninput = (e) => { data.price = e.target.value; render(); };
-        document.getElementById("p2").oninput = (e) => { data.shipIn = e.target.value; render(); };
-        document.getElementById("p3").oninput = (e) => { data.cogs = e.target.value; render(); };
-        document.getElementById("p4").oninput = (e) => { data.shipOut = e.target.value; render(); };
-        document.getElementById("p5").oninput = (e) => { data.conv = e.target.value; render(); };
+        const paintRev = () => {
+          state.reverse.targetProfit = parseFloat(document.getElementById("rProf").value) || 0;
+          state.reverse.saleOff = Math.min(85, Math.max(0, parseFloat(document.getElementById("rSale").value) || 0));
+          state.reverse.cogs = parseFloat(document.getElementById("rCogs").value) || 0;
+          state.reverse.shipOut = parseFloat(document.getElementById("rShip").value) || 0;
+          state.reverse.offsite = parseFloat(document.getElementById("rOff").value) || 0;
+          saveState();
+
+          const pctFee = 0.065 + 0.03 + state.reverse.offsite;
+          const fixedCosts = 0.20 + 0.25 + state.reverse.cogs + state.reverse.shipOut + state.reverse.targetProfit;
+          const checkoutPrice = fixedCosts / (1 - pctFee);
+          const discountFactor = 1 - (state.reverse.saleOff / 100);
+          const originalListPrice = discountFactor > 0 ? checkoutPrice / discountFactor : checkoutPrice;
+          const estFees = 0.20 + 0.25 + checkoutPrice * pctFee;
+
+          document.getElementById("rSalePrice").textContent = `$${checkoutPrice.toFixed(2)}`;
+          document.getElementById("rListPrice").textContent = `$${originalListPrice.toFixed(2)}`;
+          document.getElementById("rFees").textContent = `$${estFees.toFixed(2)}`;
+        };
+
+        ["rProf", "rSale", "rCogs", "rShip", "rOff"].forEach((id) => {
+          document.getElementById(id).oninput = paintRev;
+          document.getElementById(id).onchange = paintRev;
+        });
+        paintRev();
+        return;
+      }
+
+      // 4. PROFIT & ADS CPC
+      if (key === "profit") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top"><h2>Fee, Profit &amp; Ads Bid Estimator</h2></div>
+            <div class="grid-3">
+              <div class="field"><label>Sale Price ($)</label><input type="number" step="0.01" id="pP" value="${state.profit.price}" /></div>
+              <div class="field"><label>Shipping Charged ($)</label><input type="number" step="0.01" id="pSI" value="${state.profit.shipCharged}" /></div>
+              <div class="field"><label>Item Cost / COGS ($)</label><input type="number" step="0.01" id="pC" value="${state.profit.cogs}" /></div>
+              <div class="field"><label>Actual Shipping Cost ($)</label><input type="number" step="0.01" id="pSO" value="${state.profit.shipCost}" /></div>
+              <div class="field"><label>Conversion Rate (%)</label><input type="number" step="0.1" id="pCV" value="${state.profit.convRate}" /></div>
+              <div class="field">
+                <label>Offsite Ads Rate</label>
+                <select id="pOF">
+                  <option value="0" ${Number(state.profit.offsite) === 0 ? "selected" : ""}>0% (None)</option>
+                  <option value="0.15" ${Number(state.profit.offsite) === 0.15 ? "selected" : ""}>15% (Standard)</option>
+                  <option value="0.12" ${Number(state.profit.offsite) === 0.12 ? "selected" : ""}>12% (High Volume)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="metric"><div class="metric-label">Estimated Etsy Fees</div><div class="metric-val" id="mF">$0.00</div></div>
+              <div class="metric"><div class="metric-label">Profit Before Ads</div><div class="metric-val" id="mPr">$0.00</div></div>
+              <div class="metric"><div class="metric-label">Max CPC / Break-Even ROAS</div><div class="metric-val" id="mCp">$0.00 / 0.0x</div></div>
+            </div>
+          </div>`;
+
+        const paint = () => {
+          state.profit.price = parseFloat(document.getElementById("pP").value) || 0;
+          state.profit.shipCharged = parseFloat(document.getElementById("pSI").value) || 0;
+          state.profit.cogs = parseFloat(document.getElementById("pC").value) || 0;
+          state.profit.shipCost = parseFloat(document.getElementById("pSO").value) || 0;
+          state.profit.convRate = parseFloat(document.getElementById("pCV").value) || 0;
+          state.profit.offsite = parseFloat(document.getElementById("pOF").value) || 0;
+          saveState();
+          const rev = state.profit.price + state.profit.shipCharged;
+          const fees = 0.2 + rev * 0.065 + (rev * 0.03 + 0.25) + rev * state.profit.offsite;
+          const net = rev - fees - state.profit.cogs - state.profit.shipCost;
+          const maxCpc = net > 0 && state.profit.convRate > 0 ? net * (state.profit.convRate / 100) : 0;
+          const beRoas = net > 0 ? (rev / net).toFixed(1) : "0.0";
+          document.getElementById("mF").textContent = `$${fees.toFixed(2)}`;
+          const pEl = document.getElementById("mPr");
+          pEl.textContent = `$${net.toFixed(2)}`;
+          pEl.style.color = net >= 0 ? "var(--ok-text)" : "var(--err-text)";
+          document.getElementById("mCp").textContent = `$${maxCpc.toFixed(2)} / ${beRoas}x`;
+        };
+        ["pP", "pSI", "pC", "pSO", "pCV", "pOF"].forEach((id) => { document.getElementById(id).oninput = paint; document.getElementById(id).onchange = paint; });
+        paint();
+        return;
+      }
+
+      // 5. PHOTO RATIO & ALT-TEXT CHECKER
+      if (key === "photo") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top"><h2>Listing Photo Resolution, 4:3 Crop &amp; SEO Alt-Text Checker</h2></div>
+            <div class="drop-zone" id="photoDrop">
+              <strong>Click to select any listing image (JPG, PNG, WEBP)</strong>
+              <p class="note">Processed 100% locally in your browser—never uploaded to any server.</p>
+              <input type="file" id="photoFile" accept="image/*" style="display:none;" />
+            </div>
+            <div id="photoMetrics" style="display:none;margin-top:16px;">
+              <div class="grid-3">
+                <div class="metric"><div class="metric-label">Dimensions</div><div class="metric-val" id="phDim">-</div></div>
+                <div class="metric"><div class="metric-label">Aspect Ratio (Ideal 4:3 = 1.33)</div><div class="metric-val" id="phRatio">-</div></div>
+                <div class="metric"><div class="metric-label">Etsy Quality Verdict</div><div class="metric-val" id="phVerdict">-</div></div>
+              </div>
+              <div class="note" id="phAdvice"></div>
+            </div>
+
+            <div class="card-top" style="margin-top:22px;"><h2>Etsy Image Alt-Text Generator (Boosts Google Image Ranking)</h2></div>
+            <div class="grid-3">
+              <div class="field"><label>Product Name</label><input id="altProd" value="${state.photoAlt.product}" /></div>
+              <div class="field"><label>Visual Details / Colors</label><input id="altStyle" value="${state.photoAlt.style}" /></div>
+              <div class="field"><label>Target Buyer / Use Case</label><input id="altBuyer" value="${state.photoAlt.buyer}" /></div>
+            </div>
+            <div class="out-box" id="altOut"></div>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" id="copyAltBtn">Copy Image Alt Text</button></div>
+          </div>`;
+
+        const zone = document.getElementById("photoDrop");
+        const fileInp = document.getElementById("photoFile");
+        zone.onclick = () => fileInp.click();
+        fileInp.onchange = (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const img = new Image();
+          img.onload = () => {
+            const w = img.width, h = img.height;
+            const ratio = (w / h).toFixed(2);
+            const isSharp = w >= 2000;
+            const is43 = Math.abs(w / h - 1.333) <= 0.12;
+            document.getElementById("photoMetrics").style.display = "block";
+            document.getElementById("phDim").textContent = `${w} × ${h}px`;
+            document.getElementById("phRatio").textContent = `${ratio}:1`;
+            const vEl = document.getElementById("phVerdict");
+            vEl.textContent = isSharp && is43 ? "Thumbnail Ready" : isSharp ? "Crop Warning" : "Low Width";
+            vEl.style.color = isSharp && is43 ? "var(--ok-text)" : "var(--warn-text)";
+            document.getElementById("phAdvice").textContent =
+              `${isSharp ? "Width meets Etsy's 2000px+ zoom recommendation." : "Increase shortest/longest edge to at least 2000px for crisp zoom."} ` +
+              `${is43 ? "Aspect ratio matches Etsy's 4:3 search thumbnail without edge clipping." : "Tip: Etsy crops search thumbnails to 4:3 (e.g., 2400×1800px)—keep key text centered."}`;
+          };
+          img.src = URL.createObjectURL(file);
+        };
+
+        const paintAlt = () => {
+          state.photoAlt.product = document.getElementById("altProd").value.trim();
+          state.photoAlt.style = document.getElementById("altStyle").value.trim();
+          state.photoAlt.buyer = document.getElementById("altBuyer").value.trim();
+          saveState();
+          document.getElementById("altOut").textContent =
+            `${state.photoAlt.product} featuring ${state.photoAlt.style}, designed for ${state.photoAlt.buyer}.`.slice(0, 250);
+        };
+        ["altProd", "altStyle", "altBuyer"].forEach((id) => document.getElementById(id).oninput = paintAlt);
+        document.getElementById("copyAltBtn").onclick = () => copyVal(document.getElementById("altOut").textContent, "Alt text copied!");
+        paintAlt();
+        return;
+      }
+
+      // 6. 12-MONTH SEASONAL LAUNCH PLANNER
+      if (key === "trends") {
+        const CAL = {
+          digital: [
+            { peak: "Jan – Feb", publish: "Mid November", event: "New Year Reset & Tax Prep", tags: "2026 budget planner, habit tracker, tax spreadsheet, goal planner, digital notebook" },
+            { peak: "May – Jun", publish: "Mid March", event: "Summer Wedding & Graduation", tags: "wedding planner, bridal checklist, graduation gift, party invite, seating chart" },
+            { peak: "Aug – Sep", publish: "Late June", event: "Back to School & Teacher Prep", tags: "student planner, teacher binder, college budget, study schedule, goodnotes school" },
+            { peak: "Nov – Dec", publish: "Late September", event: "Black Friday, Holiday & Next-Year Planners", tags: "christmas planner, holiday budget, gift tracker, 2027 digital planner, printable games" }
+          ],
+          wallart: [
+            { peak: "Feb – Apr", publish: "January", event: "Spring Home Refresh & Nursery", tags: "botanical print, nursery wall art, spring decor, pastel art print, gallery wall set" },
+            { peak: "May – Jun", publish: "March", event: "Mother's Day & Father's Day Custom Prints", tags: "custom family portrait, mom gift print, dad wall art, housewarming gift, line art print" },
+            { peak: "Sep – Oct", publish: "July", event: "Autumn & Halloween Printable Art", tags: "fall wall art, moody landscape, halloween decor, vintage autumn print, dark academia" },
+            { peak: "Nov – Dec", publish: "September", event: "Christmas Gallery Walls & Holiday Gifts", tags: "christmas wall art, winter landscape, holiday printable, festive decor, vintage santa" }
+          ],
+          gifts: [
+            { peak: "Feb 14", publish: "Early January", event: "Valentine's Day Personalized Gifts", tags: "valentine gift, custom couple gift, anniversary print, gift for boyfriend, love letter" },
+            { peak: "May – Jun", publish: "Mid March", event: "Mother's Day, Father's Day & Bridesmaids", tags: "bridesmaid gift, mother of bride, custom jewelry, personalized mug, gift for mom" },
+            { peak: "Oct – Dec", publish: "Late August", event: "Q4 Holiday Gifting & Stocking Stuffers", tags: "christmas gift, stocking stuffer, secret santa gift, personalized ornament, gift for her" }
+          ]
+        };
+
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>12-Month Etsy Buyer Peak &amp; Launch Calendar</h2>
+              <select id="trNiche" style="width:auto;">
+                <option value="digital" ${state.trendNiche === "digital" ? "selected" : ""}>Digital Planners &amp; Spreadsheets</option>
+                <option value="wallart" ${state.trendNiche === "wallart" ? "selected" : ""}>Printable Wall Art &amp; Decor</option>
+                <option value="gifts" ${state.trendNiche === "gifts" ? "selected" : ""}>Personalized &amp; POD Gifts</option>
+              </select>
+            </div>
+            <table class="kw-table">
+              <thead>
+                <tr>
+                  <th>Buyer Peak</th>
+                  <th>Publish Listings By</th>
+                  <th>Seasonal Opportunity</th>
+                  <th>Starter Seasonal Tags</th>
+                  <th>Copy</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${CAL[state.trendNiche].map((row, idx) => `
+                  <tr>
+                    <td><strong>${row.peak}</strong></td>
+                    <td><span class="tag-pass">${row.publish}</span></td>
+                    <td>${row.event}</td>
+                    <td style="font-size:0.82rem;color:var(--muted);">${row.tags}</td>
+                    <td><button class="btn btn-sm" data-tr-idx="${idx}">Copy Tags</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+
+        document.getElementById("trNiche").onchange = (e) => { state.trendNiche = e.target.value; saveState(); renderTool("trends"); };
+        mount.querySelectorAll("[data-tr-idx]").forEach((b) => {
+          b.onclick = () => copyVal(CAL[state.trendNiche][Number(b.dataset.trIdx)].tags, "Seasonal tags copied!");
+        });
+        return;
+      }
+
+      // 7. BUYER FOLLOW-UP & 5-STAR REVIEW SCRIPTS
+      if (key === "messages") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top"><h2>Etsy Buyer Message &amp; 5-Star Review Script Generator</h2></div>
+            <div class="grid-3">
+              <div class="field">
+                <label>Scenario</label>
+                <select id="msgSel">
+                  <option value="digital_thanks" ${state.msgType === "digital_thanks" ? "selected" : ""}>Digital Order Thank-You &amp; Access Help</option>
+                  <option value="review_nudge" ${state.msgType === "review_nudge" ? "selected" : ""}>Polite 5-Star Review Follow-Up</option>
+                  <option value="custom_proof" ${state.msgType === "custom_proof" ? "selected" : ""}>Custom Order Proof Approval</option>
+                  <option value="download_fix" ${state.msgType === "download_fix" ? "selected" : ""}>Mobile App Download Troubleshooting</option>
+                </select>
+              </div>
+              <div class="field"><label>Product Name</label><input id="msgProd" value="${state.msgProduct}" /></div>
+              <div class="field"><label>Your Shop Name</label><input id="msgShop" value="${state.msgShop}" /></div>
+            </div>
+            <div class="out-box" id="msgOut"></div>
+            <div class="btn-row"><button class="btn btn-primary" id="copyMsgBtn">Copy Buyer Message</button></div>
+          </div>`;
+
+        const paintMsg = () => {
+          state.msgType = document.getElementById("msgSel").value;
+          state.msgProduct = document.getElementById("msgProd").value.trim() || "your order";
+          state.msgShop = document.getElementById("msgShop").value.trim() || "Our Shop";
+          saveState();
+
+          const templates = {
+            digital_thanks: `Hi there! Thank you so much for supporting ${state.msgShop} and picking up the ${state.msgProduct}.\n\nYour files are ready right away under You > Purchases & Reviews on a web browser. If you have any questions getting started or customizing your file, just reply here—I am always happy to help!\n\nWarm regards,\n${state.msgShop}`,
+            review_nudge: `Hi! I hope you are enjoying your ${state.msgProduct}.\n\nIf everything worked smoothly for you, we would truly appreciate it if you could share a quick review on Etsy—it helps small shops like ${state.msgShop} tremendously. And if you need any help at all, please message me anytime!\n\nThank you again,\n${state.msgShop}`,
+            custom_proof: `Hi there! Here is your custom proof for ${state.msgProduct}.\n\nPlease double-check all spelling, dates, and layout details. Once you reply "Approved," I will finalize and send/ship your order right away!\n\nBest,\n${state.msgShop}`,
+            download_fix: `Hi! Etsy's mobile app does not support direct file downloads, which is why the button may not appear on your phone.\n\nTo download your ${state.msgProduct} easily:\n1. Open Safari or Chrome on your phone or computer.\n2. Go to etsy.com and sign in.\n3. Tap You > Purchases & Reviews > Download Files.\n\nLet me know once you're in—I am here if you need anything!\n${state.msgShop}`
+          };
+          document.getElementById("msgOut").textContent = templates[state.msgType];
+        };
+
+        ["msgSel", "msgProd", "msgShop"].forEach((id) => {
+          document.getElementById(id).oninput = paintMsg;
+          document.getElementById(id).onchange = paintMsg;
+        });
+        document.getElementById("copyMsgBtn").onclick = () => copyVal(document.getElementById("msgOut").textContent, "Message copied!");
+        paintMsg();
+        return;
+      }
+
+      // 8. KEYWORD COMBINER
+      if (key === "combiner") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>Long-Tail Keyword Matrix Combiner</h2>
+              <button class="btn btn-sm" id="combPreset">Load Budget Preset</button>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Column A (Style / Platform)</label><textarea id="cA" rows="5">${state.combiner.a}</textarea></div>
+              <div class="field"><label>Column B (Core Product)</label><textarea id="cB" rows="5">${state.combiner.b}</textarea></div>
+              <div class="field"><label>Column C (Buyer / Format)</label><textarea id="cC" rows="5">${state.combiner.c}</textarea></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="runComb">Generate Phrases</button>
+              <button class="btn" id="copyComb">Copy Top 13 Valid (&le;20 Chars)</button>
+            </div>
+            <div class="note" id="combNote"></div>
+            <div class="chips" id="combChips"></div>
+          </div>`;
+
+        const run = () => {
+          state.combiner.a = document.getElementById("cA").value;
+          state.combiner.b = document.getElementById("cB").value;
+          state.combiner.c = document.getElementById("cC").value;
+          saveState();
+          const lines = (v) => v.split("\n").map((s) => s.trim().toLowerCase()).filter(Boolean);
+          const a = lines(state.combiner.a), b = lines(state.combiner.b), c = lines(state.combiner.c);
+          const all = [];
+          (a.length ? a : [""]).forEach((x) => (b.length ? b : [""]).forEach((y) => (c.length ? c : [""]).forEach((z) => {
+            const p = [x, y, z].filter(Boolean).join(" ").trim();
+            if (p && !all.includes(p)) all.push(p);
+          })));
+          const valid = all.filter((p) => p.length <= 20);
+          lastGeneratedCombos = valid;
+          document.getElementById("combNote").textContent = `${all.length} total combinations · ${valid.length} fit Etsy's 20-char tag limit.`;
+          document.getElementById("combChips").innerHTML = all.slice(0, 60).map((p) => `<span class="chip ${p.length <= 20 ? "ok" : "err"}">${p} <small>(${p.length})</small></span>`).join("");
+        };
+        document.getElementById("runComb").onclick = run;
+        document.getElementById("copyComb").onclick = () => copyVal(lastGeneratedCombos.slice(0, 13).join(", "), "Top 13 valid tags copied!");
+        document.getElementById("combPreset").onclick = () => {
+          state.combiner = { a: "minimalist\ngoogle sheets\nprintable", b: "budget tracker\npaycheck planner", c: "template\n2026" };
+          saveState();
+          renderTool("combiner");
+        };
+        run();
+        return;
+      }
+
+      // 9. TAG FREQUENCY MINER
+      if (key === "extractor") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>Competitor Tag Frequency Miner</h2>
+              <button class="btn btn-sm" id="extPreset">Load Sample Tags</button>
+            </div>
+            <div class="field">
+              <label>Paste tags from multiple competing listings (comma or line separated)</label>
+              <textarea id="extIn" rows="5">${state.extractorRaw}</textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="extRun">Rank Frequent Tags</button>
+              <button class="btn" id="extCopy">Copy Top 13 Tags</button>
+            </div>
+            <div class="chips" id="extChips"></div>
+          </div>`;
+
+        const run = () => {
+          state.extractorRaw = document.getElementById("extIn").value;
+          saveState();
+          const items = state.extractorRaw.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter((t) => t && t.length <= 20);
+          const counts = {};
+          items.forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
+          const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+          lastExtractedTop = ranked.slice(0, 13).map(([t]) => t);
+          document.getElementById("extChips").innerHTML = ranked.slice(0, 30).map(([t, c]) => `<span class="chip ${c > 1 ? "ok" : ""}">${t} <small>(${c}x)</small></span>`).join("");
+        };
+        document.getElementById("extRun").onclick = run;
+        document.getElementById("extCopy").onclick = () => copyVal(lastExtractedTop.join(", "), "Top 13 tags copied!");
+        document.getElementById("extPreset").onclick = () => {
+          state.extractorRaw = "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist\ndigital planner, wedding budget, guest list tracker, wedding planner, ipad planner\ngoodnotes template, wedding planner, bridal gift, engagement gift, digital planner";
+          saveState();
+          renderTool("extractor");
+        };
+        run();
+        return;
+      }
+
+      // 10. LISTING COMPARATOR
+      if (key === "comparator") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top">
+              <h2>Side-by-Side Listing Keyword Gap Check</h2>
+              <button class="btn btn-sm" id="cmpPreset">Load Sample</button>
+            </div>
+            <div class="grid-2">
+              <div>
+                <div class="field"><label>Your Title</label><input type="text" id="cmpMyT" value="${state.comparator.myTitle}" /></div>
+                <div class="field"><label>Your Tags</label><textarea id="cmpMyG" rows="3">${state.comparator.myTags}</textarea></div>
+              </div>
+              <div>
+                <div class="field"><label>Competitor Title</label><input type="text" id="cmpThT" value="${state.comparator.theirTitle}" /></div>
+                <div class="field"><label>Competitor Tags</label><textarea id="cmpThG" rows="3">${state.comparator.theirTags}</textarea></div>
+              </div>
+            </div>
+            <strong>Competitor Tags Missing From Your Draft:</strong>
+            <div class="chips" id="cmpGaps"></div>
+            <div class="note" id="cmpWords"></div>
+          </div>`;
+
+        const paint = () => {
+          state.comparator.myTitle = document.getElementById("cmpMyT").value;
+          state.comparator.myTags = document.getElementById("cmpMyG").value;
+          state.comparator.theirTitle = document.getElementById("cmpThT").value;
+          state.comparator.theirTags = document.getElementById("cmpThG").value;
+          saveState();
+          const mine = new Set(`${state.comparator.myTitle} ${state.comparator.myTags}`.toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+          const theirTags = state.comparator.theirTags.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+          const missing = theirTags.filter((tag) => !tag.split(/\s+/).every((w) => mine.has(w)));
+          const words = [...new Set((state.comparator.theirTitle.toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter((w) => !mine.has(w)))];
+          document.getElementById("cmpGaps").innerHTML = missing.length ? missing.map((t) => `<span class="chip ok">+ ${t}</span>`).join("") : `<span class="note">No missing tags found.</span>`;
+          document.getElementById("cmpWords").textContent = words.length ? `Notable title words in competitor listing: ${words.slice(0, 10).join(", ")}` : "";
+        };
+        ["cmpMyT", "cmpMyG", "cmpThT", "cmpThG"].forEach((id) => document.getElementById(id).oninput = paint);
+        document.getElementById("cmpPreset").onclick = () => {
+          state.comparator = {
+            myTitle: "Minimalist Budget Spreadsheet Google Sheets Template",
+            myTags: "budget spreadsheet, google sheets, budget template, expense tracker",
+            theirTitle: "Monthly Budget Spreadsheet Google Sheets & Excel Paycheck Tracker",
+            theirTags: "budget spreadsheet, paycheck budget, savings tracker, personal finance, excel budget"
+          };
+          saveState();
+          renderTool("comparator");
+        };
+        paint();
+        return;
+      }
+
+      // 11. LISTING SEO AUDIT
+      if (key === "audit") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top"><h2>Listing SEO Checklist</h2></div>
+            <div class="field"><label>Title (Target 60–140 chars)</label><input type="text" id="aT" maxlength="140" value="${state.audit.title}" /></div>
+            <div class="field"><label>Tags (Comma-separated, target 13 tags &le;20 chars)</label><textarea id="aG" rows="2">${state.audit.tags}</textarea></div>
+            <div class="field"><label>Opening Description (Target 100+ chars)</label><textarea id="aD" rows="3">${state.audit.desc}</textarea></div>
+            <div class="metric"><div class="metric-label">Audit Score</div><div class="metric-val" id="aScore">0 / 100</div></div>
+            <ul class="audit-list" id="aList"></ul>
+          </div>`;
+
+        const paint = () => {
+          state.audit.title = document.getElementById("aT").value;
+          state.audit.tags = document.getElementById("aG").value;
+          state.audit.desc = document.getElementById("aD").value;
+          saveState();
+          const tLen = state.audit.title.trim().length;
+          const tArr = state.audit.tags.split(",").map((s) => s.trim()).filter(Boolean);
+          const dLen = state.audit.desc.trim().length;
+          const checks = [
+            { label: `Title length (${tLen}/140 chars — aim for 60+)`, pass: tLen >= 60 && tLen <= 140 },
+            { label: `Tag count (${tArr.length}/13 tags)`, pass: tArr.length === 13 },
+            { label: "All entered tags are 20 characters or fewer", pass: tArr.length > 0 && tArr.every((t) => t.length <= 20) },
+            { label: `Opening description length (${dLen} chars — aim for 100+)`, pass: dLen >= 100 }
+          ];
+          document.getElementById("aScore").textContent = `${checks.filter((c) => c.pass).length * 25} / 100`;
+          document.getElementById("aList").innerHTML = checks.map((c) => `<li><span>${c.label}</span><span class="${c.pass ? "tag-pass" : "tag-fix"}">${c.pass ? "PASS" : "IMPROVE"}</span></li>`).join("");
+        };
+        ["aT", "aG", "aD"].forEach((id) => document.getElementById(id).oninput = paint);
+        paint();
+        return;
+      }
+
+      // 12. TITLE & DESCRIPTION STUDIO
+      if (key === "builder") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top"><h2>Title &amp; Product Description Studio</h2></div>
+            <div class="grid-2">
+              <div class="field"><label>Primary Keyword</label><input type="text" id="bM" value="${state.builder.mainKw}" /></div>
+              <div class="field"><label>Secondary Phrase</label><input type="text" id="bS" value="${state.builder.subKw}" /></div>
+              <div class="field"><label>What's Included (Comma-separated)</label><input type="text" id="bI" value="${state.builder.includes}" /></div>
+              <div class="field">
+                <label>Fulfillment Type</label>
+                <select id="bD">
+                  <option value="digital" ${state.builder.delivery === "digital" ? "selected" : ""}>Digital Download</option>
+                  <option value="physical" ${state.builder.delivery === "physical" ? "selected" : ""}>Physical / Made-to-Order</option>
+                </select>
+              </div>
+            </div>
+            <strong>Generated Title (<span id="bTC">0</span>/140):</strong>
+            <div class="out-box" id="bTO"></div>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" id="cpBT">Copy Title</button></div>
+            <div style="margin-top:16px;"><strong>Generated Description:</strong></div>
+            <div class="out-box" id="bDO"></div>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" id="cpBD">Copy Description</button></div>
+          </div>`;
+
+        const paint = () => {
+          state.builder.mainKw = document.getElementById("bM").value.trim();
+          state.builder.subKw = document.getElementById("bS").value.trim();
+          state.builder.includes = document.getElementById("bI").value.trim();
+          state.builder.delivery = document.getElementById("bD").value;
+          saveState();
+          const suffix = state.builder.delivery === "digital" ? "Instant Digital Download" : "Handmade Gift";
+          const title = [state.builder.mainKw, state.builder.subKw, suffix].filter(Boolean).join(" | ").slice(0, 140);
+          document.getElementById("bTO").textContent = title;
+          document.getElementById("bTC").textContent = String(title.length);
+          const bullets = state.builder.includes.split(",").map((s) => s.trim()).filter(Boolean).map((s) => `- ${s}`).join("\n") || "- Ready to use immediately";
+          const delTxt = state.builder.delivery === "digital"
+            ? "HOW TO DOWNLOAD:\n1. Complete purchase on Etsy.\n2. Download your files under Purchases & Reviews.\n3. Open and start using right away."
+            : "SHIPPING & CARE:\n- Made to order with care.\n- Tracking provided as soon as your order ships.";
+          document.getElementById("bDO").textContent = `${state.builder.mainKw || "Listing Overview"}\n${state.builder.subKw ? state.builder.subKw + "\n" : ""}\nWHAT'S INCLUDED:\n${bullets}\n\n${delTxt}`;
+        };
+        ["bM", "bS", "bI", "bD"].forEach((id) => { document.getElementById(id).oninput = paint; document.getElementById(id).onchange = paint; });
+        document.getElementById("cpBT").onclick = () => copyVal(document.getElementById("bTO").textContent, "Title copied!");
+        document.getElementById("cpBD").onclick = () => copyVal(document.getElementById("bDO").textContent, "Description copied!");
+        paint();
+        return;
+      }
+
+      // 13. SHOP NAME & POLICIES
+      if (key === "shopkit") {
+        mount.innerHTML = `
+          <div class="card">
+            <div class="card-top"><h2>Shop Name Ideas &amp; Policy Templates</h2></div>
+            <div class="grid-2">
+              <div class="field"><label>Core Word / Niche</label><input type="text" id="sN" value="${state.shopkit.niche}" /></div>
+              <div class="field">
+                <label>Shop Model</label>
+                <select id="sT">
+                  <option value="digital" ${state.shopkit.type === "digital" ? "selected" : ""}>Digital Templates / Downloads</option>
+                  <option value="physical" ${state.shopkit.type === "physical" ? "selected" : ""}>Physical / Handmade / POD</option>
+                </select>
+              </div>
+            </div>
+            <strong>Shop Name Ideas (Max 20 Chars, No Spaces):</strong>
+            <div class="chips" id="sNames"></div>
+            <div style="margin-top:16px;"><strong>Policy Template:</strong></div>
+            <div class="out-box" id="sPol"></div>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" id="cpPol">Copy Policy</button></div>
+          </div>`;
+
+        const paint = () => {
+          state.shopkit.niche = document.getElementById("sN").value;
+          state.shopkit.type = document.getElementById("sT").value;
+          saveState();
+          const base = state.shopkit.niche.replace(/[^a-zA-Z0-9]/g, "") || "Studio";
+          const pre = ["The", "Craft", "Pure", "Smart", "Cozy", "Nova"];
+          const suf = ["Co", "Hub", "Lab", "Works", "Space", "Forge"];
+          document.getElementById("sNames").innerHTML = pre.map((p, i) => `${p}${base}${suf[i]}`.slice(0, 20)).map((n) => `<span class="chip ok">${n} <small>(${n.length}/20)</small></span>`).join("");
+          document.getElementById("sPol").textContent = state.shopkit.type === "digital"
+            ? "DIGITAL DOWNLOAD POLICY:\n- Due to instant delivery, digital downloads are non-refundable once downloaded.\n- Message us anytime if you need help opening or using your files."
+            : "RETURNS & EXCHANGES POLICY:\n- Contact us within 7 days of delivery if an item arrives damaged or incorrect.\n- Custom orders cannot be returned unless defective.";
+        };
+        document.getElementById("sN").oninput = paint;
+        document.getElementById("sT").onchange = paint;
+        document.getElementById("cpPol").onclick = () => copyVal(document.getElementById("sPol").textContent, "Policy copied!");
+        paint();
       }
     }
 
-    document.querySelectorAll(".tab").forEach((b) => {
-      b.onclick = () => { data.tab = b.dataset.tab; render(); };
-    });
-
-    document.getElementById("resetBtn").onclick = () => {
-      localStorage.removeItem(DB_KEY);
-      location.reload();
-    };
-
-    render();
-  </script>
-</body>
-</html>
+    document.querySelectorAll(".
