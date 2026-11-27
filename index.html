@@ -3,329 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RankCraft Studio — Etsy SEO, Listing &amp; Profit Suite</title>
-  <meta name="description" content="All-in-one Etsy seller workspace: 13-tag optimizer with stemmer, keyword combiner, tag frequency miner, listing comparator, SEO audit, title & description builder, shop kit, and profit/CPC calculator." />
+  <title>RankCraft Studio — Free 8-in-1 Etsy SEO &amp; Profit Toolkit</title>
+  <meta name="description" content="All-in-one Etsy seller toolkit: 13-tag optimizer with stemmer, keyword combiner, tag frequency miner, listing comparator, SEO audit, title & description builder, shop kit, and profit/CPC calculator." />
   <style>
     :root {
-      --bg-app: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f8fafc;
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #d95d1e;
-      --accent-hover: #b84912;
-      --accent-soft: #fff4ed;
-      --success-bg: #ecfdf5;
-      --success-text: #065f46;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --accent-soft: #fff7ed;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
       --warn-bg: #fffbeb;
       --warn-text: #92400e;
       --err-bg: #fef2f2;
       --err-text: #991b1b;
-      --radius: 10px;
-      --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-app);
-      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
     }
-    .app-shell { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: 248px;
-      flex-shrink: 0;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    /* Top Navbar */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      height: 100vh;
-      overflow-y: auto;
+      z-index: 30;
     }
-    .brand-box {
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 8px 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
     }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
+    .logo-mark {
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background: var(--accent);
       color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
       display: grid;
       place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
     }
-    .brand-name { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
-    .brand-sub { font-size: 0.75rem; color: var(--text-muted); }
-    .nav-group-label {
-      font-size: 0.7rem;
+    .pill-badge {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      padding: 10px 10px 4px;
-    }
-    .nav-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-    .nav-item:hover { background: var(--bg-subtle); }
-    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .sidebar-card {
-      margin-top: auto;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-    }
-    .sidebar-card-title { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
-    .sidebar-card-copy { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 8px; }
-    .sidebar-link { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-    .sidebar-link:hover { text-decoration: underline; }
-    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .topbar-left h1 { font-size: 1.2rem; font-weight: 700; }
-    .topbar-left p { font-size: 0.84rem; color: var(--text-muted); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .status-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success-text);
-      white-space: nowrap;
     }
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-subtle);
+    /* Horizontal Tool Strip */
+    .tool-strip-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tool-strip {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--subtle);
       border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
-    .content-area { padding: 24px; max-width: 1120px; width: 100%; flex: 1; }
+    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    /* Centered Full-Width Workspace */
+    .page-container {
+      max-width: 1140px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+    .tool-header {
+      margin-bottom: 16px;
+    }
+    .tool-header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .tool-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
     .card {
-      background: var(--bg-surface);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
     }
-    .card-toolbar {
+    .card-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .card-title { font-size: 0.95rem; font-weight: 700; }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card-top h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
     .field input, .field textarea, .field select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-family: inherit;
       background: #fff;
-      color: var(--text-main);
+      color: var(--text);
     }
-    .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
     .input-row { display: flex; gap: 8px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.84rem;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
-    .btn:hover { background: var(--bg-subtle); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-ghost { background: transparent; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .metric-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
-    .metric-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
-    .metric-value { font-size: 1.3rem; font-weight: 800; margin-top: 2px; }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn:hover { background: var(--subtle); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .metric {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .metric-val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      background: var(--subtle);
     }
-    .chip.ok { background: var(--success-bg); border-color: #a7f3d0; color: var(--success-text); }
+    .chip.ok { background: var(--ok-bg); border-color: #a7f3d0; color: var(--ok-text); }
     .chip.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-text); }
     .chip.err { background: var(--err-bg); border-color: #fecaca; color: var(--err-text); }
-    .chip button { background: none; border: none; font-weight: 700; cursor: pointer; color: inherit; padding: 0 2px; }
-    .audit-list { list-style: none; margin-top: 12px; }
+    .chip button {
+      background: none;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      color: inherit;
+    }
+    .audit-list { list-style: none; margin-top: 14px; }
     .audit-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
     .audit-list li:last-child { border-bottom: none; }
-    .badge-pass { color: var(--success-text); background: var(--success-bg); padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
-    .badge-fix { color: var(--err-text); background: var(--err-bg); padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
-    .output-box {
-      background: var(--bg-subtle);
+    .tag-pass { background: var(--ok-bg); color: var(--ok-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .tag-fix { background: var(--err-bg); color: var(--err-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .out-box {
+      background: var(--subtle);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 14px;
       margin-top: 10px;
       white-space: pre-wrap;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
-    .helper-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
-    .site-footer { padding: 14px 24px; border-top: 1px solid var(--border); background: var(--bg-surface); font-size: 0.78rem; color: var(--text-muted); }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+    .promo-bar {
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    footer {
+      max-width: 1140px;
+      margin: 0 auto 32px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--text-main);
+      background: var(--text);
       color: #fff;
-      padding: 9px 14px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.2s, transform 0.2s;
       pointer-events: none;
-      z-index: 100;
+      transition: opacity 0.2s;
+      z-index: 99;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 860px) {
+    .toast.show { opacity: 1; }
+    @media (max-width: 768px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .mobile-menu-btn { display: inline-flex; }
-      .sidebar { position: fixed; left: -260px; z-index: 60; transition: left 0.2s; }
-      .sidebar.open { left: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand-box">
-        <div class="brand-logo">RC</div>
-        <div>
-          <div class="brand-name">RankCraft</div>
-          <div class="brand-sub">Seller Workspace</div>
-        </div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-mark">RC</div>
+        <span>RankCraft Etsy SEO Suite</span>
       </div>
-
-      <div class="nav-group-label">SEO &amp; Keywords</div>
-      <button class="nav-item active" data-tool="tags">13-Tag Optimizer</button>
-      <button class="nav-item" data-tool="combiner">Keyword Combiner</button>
-      <button class="nav-item" data-tool="extractor">Tag Frequency Miner</button>
-      <button class="nav-item" data-tool="comparator">Listing Comparator</button>
-
-      <div class="nav-group-label">Listings &amp; Shop</div>
-      <button class="nav-item" data-tool="audit">Listing SEO Audit</button>
-      <button class="nav-item" data-tool="builder">Title &amp; Description</button>
-      <button class="nav-item" data-tool="shopkit">Shop Name &amp; Policies</button>
-
-      <div class="nav-group-label">Finance &amp; Ads</div>
-      <button class="nav-item" data-tool="profit">Profit &amp; Ads CPC</button>
-
-      <div class="sidebar-card">
-        <div class="sidebar-card-title">Spreadsheet Templates</div>
-        <p class="sidebar-card-copy">Automated Etsy bookkeeping &amp; planner sheets.</p>
-        <a href="https://theallsheets.blogspot.com/" target="_blank" rel="noopener" class="sidebar-link">Open The All Sheets &rarr;</a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="pill-badge">All 8 Tools Free</span>
+        <button class="btn btn-sm" id="resetBtn">Reset Data</button>
       </div>
-    </aside>
-
-    <div class="main-wrap">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
-          <div>
-            <h1 id="activeToolTitle">13-Tag Optimizer</h1>
-            <p id="activeToolDesc">Optimize up to 13 tags within Etsy's 20-character limit and spot repeated word stems.</p>
-          </div>
-        </div>
-        <div class="topbar-right">
-          <span class="status-pill">Local Mode Active</span>
-          <button class="btn btn-ghost btn-sm" id="resetBtn">Reset Workspace</button>
-        </div>
-      </header>
-
-      <main class="content-area" id="toolMount"></main>
-
-      <footer class="site-footer">
-        <span>RankCraft Seller Workspace &middot; Independent tool, not affiliated with Etsy, Inc.</span>
-      </footer>
     </div>
-  </div>
+    <div class="tool-strip-wrap">
+      <nav class="tool-strip" id="toolTabs">
+        <button class="tab-btn active" data-tool="tags">1. 13-Tag Optimizer</button>
+        <button class="tab-btn" data-tool="combiner">2. Keyword Combiner</button>
+        <button class="tab-btn" data-tool="extractor">3. Tag Frequency Miner</button>
+        <button class="tab-btn" data-tool="comparator">4. Listing Comparator</button>
+        <button class="tab-btn" data-tool="audit">5. Listing SEO Audit</button>
+        <button class="tab-btn" data-tool="builder">6. Title &amp; Description</button>
+        <button class="tab-btn" data-tool="shopkit">7. Shop Name &amp; Policies</button>
+        <button class="tab-btn" data-tool="profit">8. Profit &amp; Ads CPC</button>
+      </nav>
+    </div>
+  </header>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <main class="page-container">
+    <div class="tool-header">
+      <h1 id="toolTitle">13-Tag Optimizer</h1>
+      <p id="toolDesc">Validate Etsy's 20-character tag cap, clean punctuation, and spot repeated root words.</p>
+    </div>
+
+    <div id="toolMount"></div>
+
+    <aside class="promo-bar">
+      <div>
+        <strong>Need automated Etsy bookkeeping, inventory &amp; planner spreadsheets?</strong>
+        <div style="font-size:0.86rem;color:var(--muted);">Ready-to-use Google Sheets &amp; Excel templates on The All Sheets.</div>
+      </div>
+      <a href="https://theallsheets.blogspot.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">Browse Templates &rarr;</a>
+    </aside>
+  </main>
+
+  <footer>
+    <span>RankCraft Etsy Seller Suite &middot; Browser-based tools, auto-saved locally.</span>
+    <span>Independent utility tool &middot; Not affiliated with Etsy, Inc.</span>
+  </footer>
+
+  <div class="toast" id="toast">Copied!</div>
 
   <script>
     const TOOLS = {
       tags: { title: "13-Tag Optimizer", desc: "Validate Etsy's 20-character tag cap, clean punctuation, and spot repeated root words." },
       combiner: { title: "Keyword Combiner", desc: "Mix modifiers, products, and formats into long-tail phrases and filter valid 20-char tags." },
-      extractor: { title: "Tag Frequency Miner", desc: "Paste tags from competing listings to rank the most repeated phrases." },
-      comparator: { title: "Listing Comparator", desc: "Compare your title and tags against a competitor listing to find missing keywords." },
+      extractor: { title: "Tag Frequency Miner", desc: "Paste tags from competing listings to rank the most repeated winning phrases." },
+      comparator: { title: "Listing Comparator", desc: "Compare your title and tags against a competitor listing to find missing keyword gaps." },
       audit: { title: "Listing SEO Audit", desc: "Check title length, tag count, 20-char compliance, and opening description length." },
       builder: { title: "Title & Description Builder", desc: "Draft a structured Etsy listing title and scannable product description." },
       shopkit: { title: "Shop Name & Policies", desc: "Generate 20-character shop name ideas and copy ready-to-use shop policies." },
       profit: { title: "Profit & Ads CPC Calculator", desc: "Calculate Etsy fees, net profit before ads, break-even ROAS, and max profitable CPC." }
     };
 
-    const STORAGE_KEY = "rankcraft_workspace_v4";
+    const STORAGE_KEY = "rankcraft_workspace_v5";
 
     const state = {
       activeTool: "tags",
@@ -368,12 +400,12 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
     function copyVal(text, label = "Copied to clipboard") {
-      if (!text || !String(text).trim()) return toast("Nothing to copy yet");
+      if (!text || !String(text).trim()) return toast("Nothing to copy");
       navigator.clipboard.writeText(String(text)).then(() => toast(label));
     }
 
@@ -387,12 +419,6 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         Object.assign(state, parsed);
-        if (parsed.combiner) Object.assign(state.combiner, parsed.combiner);
-        if (parsed.comparator) Object.assign(state.comparator, parsed.comparator);
-        if (parsed.audit) Object.assign(state.audit, parsed.audit);
-        if (parsed.builder) Object.assign(state.builder, parsed.builder);
-        if (parsed.shopkit) Object.assign(state.shopkit, parsed.shopkit);
-        if (parsed.profit) Object.assign(state.profit, parsed.profit);
       } catch (_) {}
     }
 
@@ -400,28 +426,27 @@
       return word.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/ies$/, "y").replace(/(es\vert{}s)$/, "");
     }
 
-    function setActiveTool(toolKey) {
-      if (!TOOLS[toolKey]) toolKey = "tags";
-      state.activeTool = toolKey;
+    function setActiveTool(key) {
+      if (!TOOLS[key]) key = "tags";
+      state.activeTool = key;
       saveState();
-      document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tool === toolKey));
-      document.getElementById("activeToolTitle").textContent = TOOLS[toolKey].title;
-      document.getElementById("activeToolDesc").textContent = TOOLS[toolKey].desc;
-      document.getElementById("sidebar").classList.remove("open");
-      renderTool(toolKey);
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tool === key));
+      document.getElementById("toolTitle").textContent = TOOLS[key].title;
+      document.getElementById("toolDesc").textContent = TOOLS[key].desc;
+      renderTool(key);
     }
 
-    function renderTool(toolKey) {
+    function renderTool(key) {
       const mount = document.getElementById("toolMount");
 
-      if (toolKey === "tags") {
+      if (key === "tags") {
         mount.innerHTML = `
           <div class="card">
-            <div class="card-toolbar">
-              <div class="card-title">Tag Manager (Max 13 Tags &middot; Max 20 Chars Each)</div>
-              <div class="preset-row">
-                <button class="btn btn-sm" id="presetPlanner">Preset: Wedding Planner</button>
-                <button class="btn btn-sm" id="presetArt">Preset: Wall Art</button>
+            <div class="card-top">
+              <h2>13-Tag Manager (Max 20 Characters Per Tag)</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="pPlan">Sample: Wedding Planner</button>
+                <button class="btn btn-sm" id="pArt">Sample: Wall Art</button>
               </div>
             </div>
             <div class="field">
@@ -432,211 +457,160 @@
               </div>
             </div>
             <div class="grid-3">
-              <div class="metric-box"><div class="metric-label">Tags Used</div><div class="metric-value" id="mTagCount">0 / 13</div></div>
-              <div class="metric-box"><div class="metric-label">Over 20 Chars</div><div class="metric-value" id="mTagOver">0</div></div>
-              <div class="metric-box"><div class="metric-label">Repeated Root Words</div><div class="metric-value" id="mTagStems">0</div></div>
+              <div class="metric"><div class="metric-label">Tags Used</div><div class="metric-val" id="mCount">0 / 13</div></div>
+              <div class="metric"><div class="metric-label">Over 20 Chars</div><div class="metric-val" id="mOver">0</div></div>
+              <div class="metric"><div class="metric-label">Repeated Root Words</div><div class="metric-val" id="mStems">0</div></div>
             </div>
-            <div class="chip-wrap" id="tagChips"></div>
-            <div class="helper-note" id="tagStemNote"></div>
+            <div class="chips" id="tagChips"></div>
+            <div class="note" id="stemNote"></div>
             <div class="btn-row">
               <button class="btn btn-primary" id="copyTagsBtn">Copy All Tags</button>
               <button class="btn" id="cleanTagsBtn">Clean &amp; Deduplicate</button>
               <button class="btn" id="csvTagsBtn">Download CSV</button>
-              <button class="btn btn-ghost" id="clearTagsBtn">Clear All</button>
+              <button class="btn" id="clearTagsBtn">Clear All</button>
             </div>
           </div>`;
 
-        const paintTags = () => {
+        const paint = () => {
           const stemFreq = {};
           state.tags.forEach((t) => t.split(/\s+/).forEach((w) => {
             const s = stemWord(w);
             if (s.length > 2) stemFreq[s] = (stemFreq[s] || 0) + 1;
           }));
-          const overCount = state.tags.filter((t) => t.length > 20).length;
-          const repeatedRoots = Object.entries(stemFreq).filter(([, c]) => c > 1).map(([k]) => k);
-
-          document.getElementById("mTagCount").textContent = `${state.tags.length} / 13`;
-          document.getElementById("mTagOver").textContent = String(overCount);
-          document.getElementById("mTagStems").textContent = String(repeatedRoots.length);
-          document.getElementById("tagStemNote").textContent = repeatedRoots.length
-            ? `Repeated word stems across tags: ${repeatedRoots.slice(0, 8).join(", ")}`
-            : "No repeated word stems detected.";
+          const over = state.tags.filter((t) => t.length > 20).length;
+          const repeats = Object.entries(stemFreq).filter(([, c]) => c > 1).map(([k]) => k);
+          document.getElementById("mCount").textContent = `${state.tags.length} / 13`;
+          document.getElementById("mOver").textContent = String(over);
+          document.getElementById("mStems").textContent = String(repeats.length);
+          document.getElementById("stemNote").textContent = repeats.length ? `Repeated word stems: ${repeats.slice(0, 8).join(", ")}` : "No repeated word stems detected.";
 
           const wrap = document.getElementById("tagChips");
           wrap.innerHTML = "";
-          state.tags.forEach((t, idx) => {
-            const hasRepeat = t.split(/\s+/).some((w) => stemFreq[stemWord(w)] > 2);
-            const cls = t.length > 20 ? "err" : hasRepeat ? "warn" : "ok";
+          state.tags.forEach((t, i) => {
+            const hasRep = t.split(/\s+/).some((w) => stemFreq[stemWord(w)] > 2);
             const span = document.createElement("span");
-            span.className = `chip ${cls}`;
-            span.innerHTML = `${t} <span>(${t.length})</span> <button type="button" aria-label="Remove tag">&times;</button>`;
-            span.querySelector("button").addEventListener("click", () => {
-              state.tags.splice(idx, 1);
-              saveState();
-              paintTags();
-            });
+            span.className = `chip ${t.length > 20 ? "err" : hasRep ? "warn" : "ok"}`;
+            span.innerHTML = `${t} <small>(${t.length})</small> <button type="button">&times;</button>`;
+            span.querySelector("button").onclick = () => { state.tags.splice(i, 1); saveState(); paint(); };
             wrap.appendChild(span);
           });
         };
 
-        const addTags = () => {
+        const add = () => {
           const inp = document.getElementById("newTagInput");
           inp.value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((item) => {
             if (state.tags.length < 13 && !state.tags.includes(item)) state.tags.push(item);
           });
           inp.value = "";
           saveState();
-          paintTags();
+          paint();
         };
 
-        document.getElementById("addTagBtn").addEventListener("click", addTags);
-        document.getElementById("newTagInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addTags(); } });
-        document.getElementById("copyTagsBtn").addEventListener("click", () => copyVal(state.tags.join(", "), "Tags copied"));
-        document.getElementById("cleanTagsBtn").addEventListener("click", () => {
+        document.getElementById("addTagBtn").onclick = add;
+        document.getElementById("newTagInput").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } };
+        document.getElementById("copyTagsBtn").onclick = () => copyVal(state.tags.join(", "), "All tags copied!");
+        document.getElementById("cleanTagsBtn").onclick = () => {
           const seen = new Set();
           state.tags = state.tags.map((t) => t.replace(/[^a-z0-9\s-]/gi, "").replace(/\s+/g, " ").trim().toLowerCase()).filter((t) => t && !seen.has(t) && seen.add(t)).slice(0, 13);
           saveState();
-          paintTags();
+          paint();
           toast("Tags cleaned");
-        });
-        document.getElementById("csvTagsBtn").addEventListener("click", () => {
-          if (!state.tags.length) return toast("No tags to export");
-          const rows = ["Tag,Length,Valid20Chars", ...state.tags.map((t) => `"${t}",${t.length},${t.length <= 20 ? "Yes" : "No"}`)];
-          const url = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
+        };
+        document.getElementById("csvTagsBtn").onclick = () => {
+          if (!state.tags.length) return toast("Add tags first");
+          const csv = ["Tag,Length,Valid", ...state.tags.map((t) => `"${t}",${t.length},${t.length <= 20 ? "Yes" : "No"}`)].join("\n");
           const a = document.createElement("a");
-          a.href = url;
-          a.download = "etsy-tags.csv";
+          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+          a.download = "etsy-13-tags.csv";
           a.click();
-          URL.revokeObjectURL(url);
-        });
-        document.getElementById("clearTagsBtn").addEventListener("click", () => { state.tags = []; saveState(); paintTags(); });
-        document.getElementById("presetPlanner").addEventListener("click", () => {
+        };
+        document.getElementById("clearTagsBtn").onclick = () => { state.tags = []; saveState(); paint(); };
+        document.getElementById("pPlan").onclick = () => {
           state.tags = ["wedding planner", "digital planner", "goodnotes template", "bridal organizer", "wedding checklist", "ipad planner", "printable binder", "bride gift", "engagement gift", "wedding budget", "guest list tracker", "boho wedding", "instant download"];
           saveState();
-          paintTags();
-        });
-        document.getElementById("presetArt").addEventListener("click", () => {
+          paint();
+        };
+        document.getElementById("pArt").onclick = () => {
           state.tags = ["boho wall art", "minimalist print", "living room decor", "abstract print", "neutral wall decor", "printable wall art", "gallery wall set", "mid century art", "bedroom wall art", "digital download", "earthy wall art", "modern home decor", "housewarming gift"];
           saveState();
-          paintTags();
-        });
-        paintTags();
+          paint();
+        };
+        paint();
         return;
       }
 
-      if (toolKey === "combiner") {
+      if (key === "combiner") {
         mount.innerHTML = `
           <div class="card">
-            <div class="card-toolbar">
-              <div class="card-title">Keyword Matrix Combiner (One Phrase Per Line)</div>
-              <button class="btn btn-sm" id="combPresetBtn">Load Budget Preset</button>
+            <div class="card-top">
+              <h2>Long-Tail Keyword Matrix Combiner</h2>
+              <button class="btn btn-sm" id="combPreset">Load Budget Preset</button>
             </div>
             <div class="grid-3">
-              <div class="field"><label for="cColA">Group A (Style / Tool)</label><textarea id="cColA" rows="5">${state.combiner.a}</textarea></div>
-              <div class="field"><label for="cColB">Group B (Core Product)</label><textarea id="cColB" rows="5">${state.combiner.b}</textarea></div>
-              <div class="field"><label for="cColC">Group C (Buyer / Format)</label><textarea id="cColC" rows="5">${state.combiner.c}</textarea></div>
+              <div class="field"><label>Column A (Style / Platform)</label><textarea id="cA" rows="5">${state.combiner.a}</textarea></div>
+              <div class="field"><label>Column B (Core Product)</label><textarea id="cB" rows="5">${state.combiner.b}</textarea></div>
+              <div class="field"><label>Column C (Buyer / Format)</label><textarea id="cC" rows="5">${state.combiner.c}</textarea></div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" id="runCombBtn">Generate Phrases</button>
-              <button class="btn" id="copyCombBtn">Copy First 13 Valid (&le;20 Chars)</button>
+              <button class="btn btn-primary" id="runComb">Generate Phrases</button>
+              <button class="btn" id="copyComb">Copy Top 13 Valid (&le;20 Chars)</button>
             </div>
-            <div class="helper-note" id="combSummary"></div>
-            <div class="chip-wrap" id="combChips"></div>
+            <div class="note" id="combNote"></div>
+            <div class="chips" id="combChips"></div>
           </div>`;
 
-        const runComb = () => {
-          state.combiner.a = document.getElementById("cColA").value;
-          state.combiner.b = document.getElementById("cColB").value;
-          state.combiner.c = document.getElementById("cColC").value;
+        const run = () => {
+          state.combiner.a = document.getElementById("cA").value;
+          state.combiner.b = document.getElementById("cB").value;
+          state.combiner.c = document.getElementById("cC").value;
           saveState();
-          const splitLines = (v) => v.split("\n").map((s) => s.trim().toLowerCase()).filter(Boolean);
-          const aList = splitLines(state.combiner.a), bList = splitLines(state.combiner.b), cList = splitLines(state.combiner.c);
+          const lines = (v) => v.split("\n").map((s) => s.trim().toLowerCase()).filter(Boolean);
+          const a = lines(state.combiner.a), b = lines(state.combiner.b), c = lines(state.combiner.c);
           const all = [];
-          (aList.length ? aList : [""]).forEach((a) => (bList.length ? bList : [""]).forEach((b) => (cList.length ? cList : [""]).forEach((c) => {
-            const phrase = [a, b, c].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
-            if (phrase && !all.includes(phrase)) all.push(phrase);
+          (a.length ? a : [""]).forEach((x) => (b.length ? b : [""]).forEach((y) => (c.length ? c : [""]).forEach((z) => {
+            const p = [x, y, z].filter(Boolean).join(" ").trim();
+            if (p && !all.includes(p)) all.push(p);
           })));
           const valid = all.filter((p) => p.length <= 20);
           lastGeneratedCombos = valid;
-          document.getElementById("combSummary").textContent = `${all.length} total combinations · ${valid.length} fit within 20 characters.`;
-          document.getElementById("combChips").innerHTML = all.slice(0, 60).map((p) => `<span class="chip ${p.length <= 20 ? "ok" : "err"}">${p} <span>(${p.length})</span></span>`).join("");
+          document.getElementById("combNote").textContent = `${all.length} total combinations · ${valid.length} fit Etsy's 20-char tag limit.`;
+          document.getElementById("combChips").innerHTML = all.slice(0, 60).map((p) => `<span class="chip ${p.length <= 20 ? "ok" : "err"}">${p} <small>(${p.length})</small></span>`).join("");
         };
-
-        document.getElementById("runCombBtn").addEventListener("click", runComb);
-        document.getElementById("copyCombBtn").addEventListener("click", () => copyVal(lastGeneratedCombos.slice(0, 13).join(", "), "Top 13 tags copied"));
-        document.getElementById("combPresetBtn").addEventListener("click", () => {
+        document.getElementById("runComb").onclick = run;
+        document.getElementById("copyComb").onclick = () => copyVal(lastGeneratedCombos.slice(0, 13).join(", "), "Top 13 valid tags copied!");
+        document.getElementById("combPreset").onclick = () => {
           state.combiner = { a: "minimalist\ngoogle sheets\nprintable", b: "budget tracker\npaycheck planner", c: "template\n2026" };
           saveState();
           renderTool("combiner");
-        });
-        runComb();
+        };
+        run();
         return;
       }
 
-      if (toolKey === "extractor") {
+      if (key === "extractor") {
         mount.innerHTML = `
           <div class="card">
-            <div class="card-toolbar">
-              <div class="card-title">Competitor Tag Frequency Miner</div>
-              <button class="btn btn-sm" id="extPresetBtn">Load Sample Tags</button>
+            <div class="card-top">
+              <h2>Competitor Tag Frequency Miner</h2>
+              <button class="btn btn-sm" id="extPreset">Load Sample Tags</button>
             </div>
             <div class="field">
-              <label for="extInput">Paste tags from multiple listings (comma or line separated)</label>
-              <textarea id="extInput" rows="5">${state.extractorRaw}</textarea>
+              <label>Paste tags from multiple competing listings (comma or line separated)</label>
+              <textarea id="extIn" rows="5">${state.extractorRaw}</textarea>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" id="extRunBtn">Rank Frequent Tags</button>
-              <button class="btn" id="extCopyBtn">Copy Top 13 Tags</button>
+              <button class="btn btn-primary" id="extRun">Rank Frequent Tags</button>
+              <button class="btn" id="extCopy">Copy Top 13 Tags</button>
             </div>
-            <div class="chip-wrap" id="extChips"></div>
+            <div class="chips" id="extChips"></div>
           </div>`;
 
-        const runExt = () => {
-          state.extractorRaw = document.getElementById("extInput").value;
+        const run = () => {
+          state.extractorRaw = document.getElementById("extIn").value;
           saveState();
           const items = state.extractorRaw.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter((t) => t && t.length <= 20);
           const counts = {};
           items.forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
           const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
           lastExtractedTop = ranked.slice(0, 13).map(([t]) => t);
-          document.getElementById("extChips").innerHTML = ranked.slice(0, 30).map(([t, c]) => `<span class="chip ${c > 1 ? "ok" : ""}">${t} <span>(${c}x)</span></span>`).join("");
-        };
-
-        document.getElementById("extRunBtn").addEventListener("click", runExt);
-        document.getElementById("extCopyBtn").addEventListener("click", () => copyVal(lastExtractedTop.join(", "), "Top 13 extracted tags copied"));
-        document.getElementById("extPresetBtn").addEventListener("click", () => {
-          state.extractorRaw = "wedding planner, digital planner, goodnotes template, bridal organizer, wedding checklist\ndigital planner, wedding budget, guest list tracker, wedding planner, ipad planner\ngoodnotes template, wedding planner, bridal gift, engagement gift, digital planner";
-          saveState();
-          renderTool("extractor");
-        });
-        runExt();
-        return;
-      }
-
-      if (toolKey === "comparator") {
-        mount.innerHTML = `
-          <div class="card">
-            <div class="card-toolbar">
-              <div class="card-title">Side-by-Side Listing Keyword Gap Check</div>
-              <button class="btn btn-sm" id="cmpPresetBtn">Load Sample</button>
-            </div>
-            <div class="grid-2">
-              <div>
-                <div class="field"><label for="cmpMyTitle">Your Title</label><input type="text" id="cmpMyTitle" value="${state.comparator.myTitle}" /></div>
-                <div class="field"><label for="cmpMyTags">Your Tags (Comma-separated)</label><textarea id="cmpMyTags" rows="3">${state.comparator.myTags}</textarea></div>
-              </div>
-              <div>
-                <div class="field"><label for="cmpTheirTitle">Competitor Title</label><input type="text" id="cmpTheirTitle" value="${state.comparator.theirTitle}" /></div>
-                <div class="field"><label for="cmpTheirTags">Competitor Tags (Comma-separated)</label><textarea id="cmpTheirTags" rows="3">${state.comparator.theirTags}</textarea></div>
-              </div>
-            </div>
-            <div class="card-title" style="margin-top:8px;">Competitor Tags Missing From Your Draft</div>
-            <div class="chip-wrap" id="cmpGaps"></div>
-            <div class="helper-note" id="cmpWordGaps"></div>
-          </div>`;
-
-        const paintCmp = () => {
-          state.comparator.myTitle = document.getElementById("cmpMyTitle").value;
-          state.comparator.myTags = document.getElementById("cmpMyTags").value;
-          state.comparator.theirTitle = document.getElementById("cmpTheirTitle").value;
-          state.comparator.theirTags = document.getElementById("cmpTheir
+          document.getElementById
