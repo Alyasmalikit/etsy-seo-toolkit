@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RankCraft — Etsy Trend, Low/High KD, Shop Age, SEO &amp; Auto-Upload Suite</title>
+  <title>RankCraft — Complete Etsy SEO, Keyword, Shop &amp; Upload Suite</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -14,9 +14,6 @@
       --muted: #94a3b8;
       --accent: #f97316;
       --accent-hover: #ea580c;
-      --low: #22c55e;
-      --mid: #eab308;
-      --high: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,7 +32,7 @@
       z-index: 20;
     }
     .head-inner {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -45,15 +42,15 @@
     }
     .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
     .sub { font-size: 0.78rem; color: var(--muted); }
-    .container { max-width: 1220px; margin: 20px auto 0; padding: 0 18px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .container { max-width: 1280px; margin: 18px auto 0; padding: 0 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .tab {
       background: var(--panel);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 13px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -63,21 +60,21 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
     }
-    .view-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-    .view-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .view-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 5px; }
+    .view-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin: 10px 0 5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+    label { display: block; font-size: 0.81rem; font-weight: 600; color: #cbd5e1; margin: 10px 0 5px; }
     input, textarea, select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-family: inherit;
     }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
@@ -86,46 +83,40 @@
       background: #334155;
       color: var(--text);
       border: 1px solid #475569;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
     .btn:hover { background: #475569; }
     .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-accent:hover { background: var(--accent-hover); }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 12px;
     }
-    .kpi-label { font-size: 0.75rem; color: var(--muted); }
-    .kpi-val { font-size: 1.25rem; font-weight: 800; margin-top: 3px; color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; background: var(--card); }
-    .kd-badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      display: inline-block;
-    }
-    .kd-low { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
-    .kd-mid { background: rgba(234,179,8,0.16); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
-    .kd-high { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); }
+    .kpi-val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; background: var(--card); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .b-low { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    .b-mid { background: rgba(234,179,8,0.16); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
+    .b-high { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
     .box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 12px;
       margin-top: 10px;
       white-space: pre-wrap;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
     .toast {
       position: fixed;
@@ -146,11 +137,11 @@
   <header>
     <div class="head-inner">
       <div>
-        <div class="brand">RankCraft Seller Suite</div>
-        <div class="sub">Trends &middot; Keyword Search &middot; Low/High KD &middot; Shop Age &amp; SEO &middot; Auto-Listing &amp; Uploader</div>
+        <div class="brand">RankCraft All-in-One Etsy Suite</div>
+        <div class="sub">Keywords &middot; KD &middot; Trends &middot; Bulk &middot; Rank &middot; Gap &middot; Top Sellers &middot; Competitor Sales &middot; My Shop &amp; Listings &middot; Tag/Title Gen &middot; Shop Age &amp; SEO &middot; Image/Meta SEO &middot; Auto-Upload &middot; API Check</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <span class="sub" id="savedTagsPill">Saved Tags: 0/13</span>
+        <span class="sub" id="tagBadge">13-Tag Vault: 0/13</span>
         <button class="btn btn-sm" id="resetBtn" type="button">Reset</button>
       </div>
     </div>
@@ -158,11 +149,18 @@
 
   <main class="container">
     <nav class="tabs" id="tabBar">
-      <button class="tab active" data-v="kwkd" type="button">1. Keyword Search &amp; Low/High KD</button>
-      <button class="tab" data-v="trends" type="button">2. Seasonal Trends</button>
-      <button class="tab" data-v="shopseo" type="button">3. Shop Age &amp; Shop SEO</button>
-      <button class="tab" data-v="imgmeta" type="button">4. Image &amp; Meta SEO</button>
-      <button class="tab" data-v="autoupload" type="button">5. Auto-Writer &amp; Uploader</button>
+      <button class="tab active" data-v="kwkd" type="button">1. Keyword &amp; Low/High KD</button>
+      <button class="tab" data-v="bulk" type="button">2. Bulk Keywords</button>
+      <button class="tab" data-v="gap" type="button">3. Keyword Gap</button>
+      <button class="tab" data-v="rank" type="button">4. Rank Checker</button>
+      <button class="tab" data-v="trends" type="button">5. Seasonal Trends</button>
+      <button class="tab" data-v="topcomp" type="button">6. Top Sellers &amp; Comp Sales</button>
+      <button class="tab" data-v="myshop" type="button">7. My Shop &amp; Listings</button>
+      <button class="tab" data-v="tagtitle" type="button">8. Tag &amp; Title Generator</button>
+      <button class="tab" data-v="shopseo" type="button">9. Shop Age &amp; Shop SEO</button>
+      <button class="tab" data-v="imgmeta" type="button">10. Image &amp; Meta SEO</button>
+      <button class="tab" data-v="autoupload" type="button">11. Auto-Writer &amp; Uploader</button>
+      <button class="tab" data-v="apicheck" type="button">12. Etsy API Status</button>
     </nav>
 
     <section class="view" id="viewMount"></section>
@@ -171,18 +169,36 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "rankcraft_pro_v1";
+    const STORE = "rankcraft_full_v1";
     const app = {
       view: "kwkd",
       seed: "wedding budget",
       kdFilter: "all",
       kwRows: [],
       tags: [],
+      bulkRaw: "wedding budget spreadsheet\nprintable wall art\ncustom couple mug\ngoodnotes planner\nbudget tracker\nboho decor",
+      gapMine: "budget spreadsheet, wedding checklist, minimalist planner",
+      gapComp: "budget spreadsheet, wedding checklist, bridal budget, guest list tracker, honeymoon fund, vendor tracker",
+      rankTitle: "Minimalist Wedding Budget Spreadsheet Google Sheets & Excel Tracker",
+      rankTags: "wedding budget, budget spreadsheet, google sheets, bridal tracker",
+      rankQuery: "wedding budget spreadsheet",
       trendMonth: "11",
+      compPrice: "18",
+      compSales: "420",
+      compViews: "9500",
+      topNiche: "digital",
+      myShopName: "TheSheetsStudio",
+      myShopId: "",
+      myListings: [
+        { title: "Wedding Budget Spreadsheet Google Sheets", price: "14.00", status: "Active", views: "420", tags: "wedding budget, google sheets, budget template" },
+        { title: "Monthly Paycheck Budget Planner Excel", price: "12.00", status: "Draft", views: "0", tags: "paycheck budget, excel template, expense tracker" }
+      ],
+      genProduct: "Wedding Budget Spreadsheet",
+      genAudience: "Engaged Couples",
+      genFormat: "Google Sheets & Excel",
       shopOpened: "2025-06-15",
-      shopName: "TheSheetsStudio",
       shopTitle: "Digital Spreadsheets & Planners for Organized Living",
-      shopAnn: "Instant digital downloads ready right after checkout. Custom spreadsheet requests welcome!",
+      shopAnn: "Instant digital downloads right after checkout. Custom spreadsheet requests welcome!",
       shopAbout: "We create clean Google Sheets and Excel templates for budgets, planners, and small business tracking.",
       imgProduct: "Minimalist Budget Spreadsheet",
       imgScene: "clean laptop desk with financial chart preview",
@@ -190,65 +206,58 @@
       metaProduct: "Digital Wedding Budget Spreadsheet (Google Sheets & Excel)",
       metaBenefit: "track wedding vendors, guest costs, and payments automatically",
       metaCta: "Instant download with step-by-step setup guide.",
-      proxyUrl: "",
-      shopId: "",
-      oauthToken: "",
-      apiKey: "",
       autoTitle: "Minimalist Wedding Budget Spreadsheet Google Sheets & Excel Tracker",
       autoPrice: "14.00",
       autoQuantity: "99",
       autoTaxonomyId: "1",
-      autoWhoMade: "i_did",
-      autoWhenMade: "made_to_order",
       autoIsDigital: true,
-      autoDesc: ""
+      autoDesc: "",
+      proxyUrl: "",
+      oauthToken: ""
     };
 
     try {
-      const s = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (s) Object.assign(app, s);
+      const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (saved) Object.assign(app, saved);
     } catch (_) {}
 
     function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(app)); } catch (_) {}
-      document.getElementById("savedTagsPill").textContent = `Saved Tags: ${app.tags.length}/13`;
+      try { localStorage.setItem(STORE, JSON.stringify(app)); } catch (_) {}
+      document.getElementById("tagBadge").textContent = `13-Tag Vault: ${app.tags.length}/13`;
     }
 
-    function toast(m) {
+    function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = m;
+      el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => { el.style.display = "none"; }, 1800);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 1700);
     }
 
-    function copyTxt(t) {
-      if (!t) return toast("Nothing to copy");
-      navigator.clipboard.writeText(t).then(() => toast("Copied to clipboard"));
+    function copyTxt(val) {
+      if (!val) return toast("Nothing to copy");
+      navigator.clipboard.writeText(String(val)).then(() => toast("Copied!"));
     }
 
-    // Estimate Keyword Difficulty (0-100): shorter/head terms = higher KD; long-tail specific = lower KD
     function estimateKD(phrase, seed) {
       const words = phrase.trim().split(/\s+/).filter(Boolean);
-      const isExactSeed = phrase.trim() === seed.trim();
-      let kd = isExactSeed ? 84 : 72;
-      if (words.length >= 3) kd -= 22;
+      let kd = phrase.trim() === seed.trim() ? 85 : 70;
+      if (words.length >= 3) kd -= 20;
       if (words.length >= 4) kd -= 14;
-      if (phrase.length > 20) kd -= 8;
-      const nicheModifiers = ["template", "printable", "tracker", "checklist", "spreadsheet", "canva", "excel", "sheets", "svg", "bundle"];
-      if (nicheModifiers.some((m) => phrase.includes(m))) kd -= 10;
-      kd = Math.max(14, Math.min(95, kd));
+      const spec = ["template", "printable", "tracker", "checklist", "spreadsheet", "canva", "excel", "sheets", "svg", "bundle"];
+      if (spec.some((m) => phrase.includes(m))) kd -= 10;
+      kd = Math.max(15, Math.min(95, kd));
       const tier = kd <= 38 ? "LOW" : kd <= 65 ? "MED" : "HIGH";
       return { kd, tier };
     }
 
     function fetchSuggest(q) {
       return new Promise((resolve) => {
-        const cb = "jsonpcb_" + Math.random().toString(36).slice(2);
+        const cb = "ac_" + Math.random().toString(36).slice(2);
         const sc = document.createElement("script");
-        const timer = setTimeout(() => { cleanup(); resolve([]); }, 2200);
+        const tm = setTimeout(() => { cleanup(); resolve([]); }, 2000);
         function cleanup() {
-          clearTimeout(timer);
+          clearTimeout(tm);
           delete window[cb];
           if (sc.parentNode) sc.parentNode.removeChild(sc);
         }
@@ -267,93 +276,161 @@
       document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.v === app.view));
       const mount = document.getElementById("viewMount");
 
-      // 1. KEYWORD SEARCH + LOW / HIGH KD
+      // 1. KEYWORD & LOW/HIGH KD
       if (app.view === "kwkd") {
-        const filtered = app.kwRows.filter((r) => {
-          if (app.kdFilter === "low") return r.tier === "LOW";
-          if (app.kdFilter === "high") return r.tier === "HIGH";
-          return true;
-        });
-
+        const list = app.kwRows.filter((r) => app.kdFilter === "all" || r.tier.toLowerCase() === app.kdFilter);
         mount.innerHTML = `
-          <div class="view-title">Keyword Search &amp; Low / High KD Analyzer</div>
-          <div class="view-desc">Search buyer phrases and filter Low-KD (easier ranking opportunities) vs. High-KD (competitive core keywords).</div>
-          <label for="seedInp">Seed Keyword:</label>
+          <div class="view-title">Keyword Search &amp; Low / High KD</div>
+          <div class="view-desc">Discover phrases and separate Low-KD long-tail tags from High-KD competitive terms.</div>
           <div class="row">
-            <input id="seedInp" value="${app.seed}" placeholder="e.g. budget tracker, wall art, wedding planner" />
-            <button class="btn btn-accent" id="searchKwBtn" type="button">Search Keywords</button>
+            <input id="seedIn" value="${app.seed}" placeholder="Enter seed keyword..." />
+            <button class="btn btn-accent" id="kwGo" type="button">Search</button>
           </div>
           <div class="btn-row">
-            <button class="btn btn-sm ${app.kdFilter === "all" ? "btn-accent" : ""}" data-f="all" type="button">All (${app.kwRows.length})</button>
-            <button class="btn btn-sm ${app.kdFilter === "low" ? "btn-accent" : ""}" data-f="low" type="button">Low KD (&le;38)</button>
-            <button class="btn btn-sm ${app.kdFilter === "high" ? "btn-accent" : ""}" data-f="high" type="button">High KD (&gt;65)</button>
-            <button class="btn btn-sm" id="copyLow13Btn" type="button">Copy Top 13 Low-KD Tags (&le;20c)</button>
+            <button class="btn btn-sm ${app.kdFilter === "all" ? "btn-accent" : ""}" data-kf="all" type="button">All</button>
+            <button class="btn btn-sm ${app.kdFilter === "low" ? "btn-accent" : ""}" data-kf="low" type="button">Low KD</button>
+            <button class="btn btn-sm ${app.kdFilter === "high" ? "btn-accent" : ""}" data-kf="high" type="button">High KD</button>
+            <button class="btn btn-sm" id="cpLow13" type="button">Copy Top 13 Low-KD (&le;20c)</button>
           </div>
           <table>
-            <thead>
-              <tr><th>Keyword</th><th>Chars</th><th>Est. KD</th><th>Difficulty</th><th>Action</th></tr>
-            </thead>
+            <thead><tr><th>Keyword</th><th>Chars</th><th>KD</th><th>Level</th><th>Vault</th></tr></thead>
             <tbody>
-              ${filtered.map((r, i) => `
+              ${list.map((r, idx) => `
                 <tr>
                   <td><strong>${r.phrase}</strong></td>
                   <td>${r.phrase.length}/20</td>
-                  <td>${r.kd}/100</td>
-                  <td><span class="kd-badge ${r.tier === "LOW" ? "kd-low" : r.tier === "MED" ? "kd-mid" : "kd-high"}">${r.tier} KD</span></td>
-                  <td><button class="btn btn-sm" data-add="${i}" type="button">+ Tag</button></td>
+                  <td>${r.kd}</td>
+                  <td><span class="badge ${r.tier === "LOW" ? "b-low" : r.tier === "MED" ? "b-mid" : "b-high"}">${r.tier}</span></td>
+                  <td><button class="btn btn-sm" data-addkw="${idx}" type="button">+ Tag</button></td>
                 </tr>
-              `).join("") || `<tr><td colspan="5" class="sub">Enter a seed keyword and click "Search Keywords".</td></tr>`}
+              `).join("") || `<tr><td colspan="5" class="sub">Click Search to load keyword rows.</td></tr>`}
             </tbody>
           </table>`;
 
-        const doSearch = async () => {
-          const s = document.getElementById("seedInp").value.trim().toLowerCase();
-          if (!s) return toast("Enter a keyword");
+        const run = async () => {
+          const s = document.getElementById("seedIn").value.trim().toLowerCase();
+          if (!s) return toast("Enter a seed keyword");
           app.seed = s;
-          const queries = [s, `${s} template`, `${s} printable`, `${s} gift`, `${s} digital`, `${s} for`, `${s} a`, `${s} b`, `${s} c`];
-          const batches = await Promise.all(queries.map(fetchSuggest));
+          const batches = await Promise.all([s, `${s} template`, `${s} printable`, `${s} digital`, `${s} gift`, `${s} a`, `${s} b`, `${s} c`].map(fetchSuggest));
           let pool = batches.flat();
-          if (pool.length < 4) {
-            pool = [s, `${s} template`, `${s} printable`, `${s} digital`, `${s} gift`, `${s} tracker`, `${s} bundle`, `custom ${s}`, `minimalist ${s}`, `${s} for beginners`];
-          }
+          if (pool.length < 4) pool = [s, `${s} template`, `${s} printable`, `${s} digital`, `${s} gift`, `${s} tracker`, `custom ${s}`, `${s} bundle`, `${s} checklist`, `minimalist ${s}`];
           const seen = new Set();
-          const rows = [];
+          app.kwRows = [];
           pool.forEach((p) => {
             const clean = p.replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ").trim();
             if (clean && !seen.has(clean)) {
               seen.add(clean);
-              const est = estimateKD(clean, s);
-              rows.push({ phrase: clean, kd: est.kd, tier: est.tier });
+              const k = estimateKD(clean, s);
+              app.kwRows.push({ phrase: clean, kd: k.kd, tier: k.tier });
             }
           });
-          app.kwRows = rows.slice(0, 35);
           render();
         };
-
-        document.getElementById("searchKwBtn").onclick = doSearch;
-        document.getElementById("seedInp").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); doSearch(); } };
-        mount.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { app.kdFilter = b.dataset.f; render(); });
-        document.getElementById("copyLow13Btn").onclick = () => {
-          const low13 = app.kwRows.filter((r) => r.tier === "LOW" && r.phrase.length <= 20).slice(0, 13).map((r) => r.phrase);
-          copyTxt(low13.join(", "));
-        };
-        mount.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => {
-          const item = filtered[Number(b.dataset.add)].phrase;
-          if (app.tags.length >= 13) return toast("Max 13 tags reached");
-          if (!app.tags.includes(item)) { app.tags.push(item); render(); toast(`Added "${item}"`); }
+        document.getElementById("kwGo").onclick = run;
+        document.getElementById("seedIn").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); run(); } };
+        mount.querySelectorAll("[data-kf]").forEach((b) => b.onclick = () => { app.kdFilter = b.dataset.kf; render(); });
+        document.getElementById("cpLow13").onclick = () => copyTxt(app.kwRows.filter((r) => r.tier === "LOW" && r.phrase.length <= 20).slice(0, 13).map((r) => r.phrase).join(", "));
+        mount.querySelectorAll("[data-addkw]").forEach((b) => b.onclick = () => {
+          const item = list[Number(b.dataset.addkw)].phrase;
+          if (app.tags.length >= 13) return toast("13-Tag Vault full");
+          if (!app.tags.includes(item)) { app.tags.push(item); render(); toast(`Saved "${item}"`); }
         });
         return;
       }
 
-      // 2. SEASONAL TRENDS
+      // 2. BULK KEYWORDS
+      if (app.view === "bulk") {
+        const lines = app.bulkRaw.split(/[\n,]+/).map((s) => s.replace(/\s+/g, " ").trim().toLowerCase()).filter(Boolean);
+        const unique = [...new Set(lines)];
+        const analyzed = unique.map((k) => ({ k, ...estimateKD(k, k) }));
+
+        mount.innerHTML = `
+          <div class="view-title">Bulk Keyword Analyzer</div>
+          <div class="view-desc">Paste dozens of keywords at once to deduplicate, check 20-character tag limits, and score KD.</div>
+          <label>Paste Keywords (one per line or comma-separated):</label>
+          <textarea id="bulkTa" rows="5">${app.bulkRaw}</textarea>
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Unique Keywords</div><div class="kpi-val">${unique.length}</div></div>
+            <div class="kpi"><div class="kpi-label">Valid &le;20-Char Tags</div><div class="kpi-val">${unique.filter((x) => x.length <= 20).length}</div></div>
+            <div class="kpi"><div class="kpi-label">Low-KD Count</div><div class="kpi-val">${analyzed.filter((x) => x.tier === "LOW").length}</div></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-accent" id="cpBulkValid" type="button">Copy All &le;20-Char Keywords</button></div>
+          <table>
+            <thead><tr><th>Keyword</th><th>Length</th><th>Est. KD</th><th>Tag Fit</th></tr></thead>
+            <tbody>
+              ${analyzed.map((x) => `<tr><td>${x.k}</td><td>${x.k.length}</td><td>${x.kd} (${x.tier})</td><td>${x.k.length <= 20 ? "Yes" : "Too Long"}</td></tr>`).join("")}
+            </tbody>
+          </table>`;
+
+        document.getElementById("bulkTa").oninput = (e) => { app.bulkRaw = e.target.value; render(); };
+        document.getElementById("cpBulkValid").onclick = () => copyTxt(unique.filter((x) => x.length <= 20).join(", "));
+        return;
+      }
+
+      // 3. KEYWORD GAP
+      if (app.view === "gap") {
+        const mineSet = new Set(app.gapMine.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
+        const compList = [...new Set(app.gapComp.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean))];
+        const missing = compList.filter((t) => !mineSet.has(t));
+
+        mount.innerHTML = `
+          <div class="view-title">Keyword Gap Finder</div>
+          <div class="view-desc">Spot competitor tags missing from your current tag set.</div>
+          <div class="grid-2">
+            <div><label>Your Tags (comma-separated):</label><textarea id="gMine" rows="3">${app.gapMine}</textarea></div>
+            <div><label>Competitor Tags (comma-separated):</label><textarea id="gComp" rows="3">${app.gapComp}</textarea></div>
+          </div>
+          <label>Missing Keyword Opportunities (${missing.length}):</label>
+          <div class="box">${missing.length ? missing.join(", ") : "No gaps found."}</div>
+          <div class="btn-row"><button class="btn btn-accent" id="cpGap" type="button">Copy Missing Keywords</button></div>`;
+
+        document.getElementById("gMine").oninput = (e) => { app.gapMine = e.target.value; render(); };
+        document.getElementById("gComp").oninput = (e) => { app.gapComp = e.target.value; render(); };
+        document.getElementById("cpGap").onclick = () => copyTxt(missing.join(", "));
+        return;
+      }
+
+      // 4. RANK CHECKER (Query Match & Alignment Estimator)
+      if (app.view === "rank") {
+        const q = app.rankQuery.toLowerCase().trim();
+        const words = q.split(/\s+/).filter((w) => w.length > 2);
+        const titleLower = app.rankTitle.toLowerCase();
+        const tagsLower = app.rankTags.toLowerCase();
+        const exactInTitle = q && titleLower.includes(q);
+        const exactInTags = q && tagsLower.includes(q);
+        const matchedWords = words.filter((w) => titleLower.includes(w) || tagsLower.includes(w)).length;
+        const matchPct = words.length ? Math.round((matchedWords / words.length) * 100) : 0;
+
+        mount.innerHTML = `
+          <div class="view-title">Listing Keyword Rank &amp; Relevance Checker</div>
+          <div class="view-desc">Test how closely your listing title and tags match a target search query (exact phrase match in title &amp; tags strengthens indexing).</div>
+          <label>Target Search Query:</label>
+          <input id="rkQ" value="${app.rankQuery}" />
+          <label>Listing Title:</label>
+          <input id="rkT" value="${app.rankTitle}" />
+          <label>Listing Tags:</label>
+          <input id="rkG" value="${app.rankTags}" />
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Keyword Coverage</div><div class="kpi-val">${matchPct}%</div></div>
+            <div class="kpi"><div class="kpi-label">Exact Title Match</div><div class="kpi-val">${exactInTitle ? "YES" : "NO"}</div></div>
+            <div class="kpi"><div class="kpi-label">Exact Tag Match</div><div class="kpi-val">${exactInTags ? "YES" : "NO"}</div></div>
+          </div>`;
+
+        document.getElementById("rkQ").oninput = (e) => { app.rankQuery = e.target.value; render(); };
+        document.getElementById("rkT").oninput = (e) => { app.rankTitle = e.target.value; render(); };
+        document.getElementById("rkG").oninput = (e) => { app.rankTags = e.target.value; render(); };
+        return;
+      }
+
+      // 5. SEASONAL TRENDS
       if (app.view === "trends") {
-        const CALENDAR = {
+        const CAL = {
           "01": { wave: "New Year Planners, Budgets & Organization", prep: "Publish by Nov 15", tags: "2026 budget planner, new year goals, habit tracker, debt tracker, meal planner" },
           "02": { wave: "Valentine's Day Gifts, Custom Couples & Galentine's", prep: "Publish by Jan 5", tags: "valentine gift, custom couple art, gift for her, gift for him, anniversary gift" },
           "03": { wave: "Spring Refresh, St. Patrick's & Easter Decor", prep: "Publish by Feb 1", tags: "spring wall art, easter decor, floral print, spring wreath, pastel decor" },
-          "04": { wave: "Earth Day, Spring Weddings & Mother's Day Prep", prep: "Publish by Mar 1", tags: "mothers day gift, mom gift idea, wedding invite, botanical art, garden decor" },
+          "04": { wave: "Spring Weddings & Mother's Day Prep", prep: "Publish by Mar 1", tags: "mothers day gift, mom gift idea, wedding invite, botanical art, garden decor" },
           "05": { wave: "Mother's Day, Teacher Appreciation & Graduation", prep: "Publish by Mar 20", tags: "teacher gift, graduation gift, mom shirt, bridal gift, summer party" },
-          "06": { wave: "Summer Weddings, Father's Day & Pride/Travel", prep: "Publish by Apr 15", tags: "fathers day gift, dad gift idea, wedding planner, travel journal, summer decor" },
+          "06": { wave: "Summer Weddings, Father's Day & Travel", prep: "Publish by Apr 15", tags: "fathers day gift, dad gift idea, wedding planner, travel journal, summer decor" },
           "07": { wave: "Back-to-School Early Prep & Summer Hosting", prep: "Publish by Jun 1", tags: "back to school, student planner, teacher planner, summer print, outdoor decor" },
           "08": { wave: "Back-to-School Peak & Early Fall/Halloween", prep: "Publish by Jul 1", tags: "classroom decor, study planner, fall decor, autumn print, halloween decor" },
           "09": { wave: "Fall Decor, Halloween & Early Holiday Gift Guides", prep: "Publish by Aug 1", tags: "halloween shirt, fall wall art, autumn wreath, spooky decor, gift guide" },
@@ -362,219 +439,340 @@
           "12": { wave: "Last-Minute Gifts, New Year & Winter Clearance", prep: "Publish by Oct 15", tags: "digital gift card, instant download, 2027 planner, winter art, cozy decor" }
         };
         const cur = CALENDAR[app.trendMonth] || CALENDAR["11"];
-
         mount.innerHTML = `
-          <div class="view-title">Seasonal Trend &amp; Launch Timing Planner</div>
-          <div class="view-desc">Pick a target shopping month to see peak buyer demand, recommended publish deadline, and starter tags.</div>
-          <label for="mSel">Target Shopping Month:</label>
-          <select id="mSel">
-            ${Object.keys(CALENDAR).map((m) => `<option value="${m}" ${app.trendMonth === m ? "selected" : ""}>Month ${m}</option>`).join("")}
-          </select>
-          <div class="grid-3">
-            <div class="kpi"><div class="kpi-label">Peak Demand Focus</div><div class="kpi-val" style="font-size:1rem;">${cur.wave}</div></div>
-            <div class="kpi"><div class="kpi-label">Recommended Launch Window</div><div class="kpi-val" style="font-size:1rem;">${cur.prep}</div></div>
+          <div class="view-title">Seasonal Trends &amp; Launch Calendar</div>
+          <label>Select Target Shopping Month:</label>
+          <select id="trM">${Object.keys(CAL).map((m) => `<option value="${m}" ${app.trendMonth === m ? "selected" : ""}>Month ${m}</option>`).join("")}</select>
+          <div class="grid-2">
+            <div class="kpi"><div class="kpi-label">Seasonal Demand Wave</div><div class="kpi-val" style="font-size:1rem;">${cur.wave}</div></div>
+            <div class="kpi"><div class="kpi-label">Recommended Launch Lead Time</div><div class="kpi-val" style="font-size:1rem;">${cur.prep}</div></div>
           </div>
-          <label>Starter Tags for This Window:</label>
           <div class="box">${cur.tags}</div>
-          <div class="btn-row"><button class="btn btn-accent" id="cpTrendTags" type="button">Copy Starter Tags</button></div>`;
-
-        document.getElementById("mSel").onchange = (e) => { app.trendMonth = e.target.value; render(); };
-        document.getElementById("cpTrendTags").onclick = () => copyTxt(cur.tags);
+          <div class="btn-row"><button class="btn btn-accent" id="cpTr" type="button">Copy Seasonal Tags</button></div>`;
+        document.getElementById("trM").onchange = (e) => { app.trendMonth = e.target.value; render(); };
+        document.getElementById("cpTr").onclick = () => copyTxt(cur.tags);
         return;
       }
 
-      // 3. SHOP AGE & SHOP SEO
+      // 6. TOP SELLERS & COMPETITOR SALES ESTIMATOR
+      if (app.view === "topcomp") {
+        const price = parseFloat(app.compPrice) || 0;
+        const sales = parseFloat(app.compSales) || 0;
+        const views = parseFloat(app.compViews) || 0;
+        const grossRev = price * sales;
+        const estConv = views > 0 ? ((sales / views) * 100).toFixed(2) : "0.00";
+
+        const TOP_IDEAS = {
+          digital: [
+            { item: "Wedding Budget & Guest List Spreadsheet", angle: "Google Sheets + Excel bundle", lowKdTag: "wedding budget sheet" },
+            { item: "Paycheck & Debt Snowball Tracker", angle: "Automated charts & payoff date", lowKdTag: "paycheck tracker" },
+            { item: "GoodNotes Digital Daily & Weekly Planner", angle: "Hyperlinked tabs + stickers", lowKdTag: "goodnotes planner" }
+          ],
+          art: [
+            { item: "Minimalist Neutral Line Art Print Set", angle: "Printable sizes A2–A4 + 4:5", lowKdTag: "minimalist line art" },
+            { item: "Nursery Animal & Botanical Wall Art", angle: "Soft pastel room decor bundle", lowKdTag: "nursery wall art" }
+          ],
+          gifts: [
+            { item: "Personalized Bridesmaid Proposal Box / Card", angle: "Custom names + role options", lowKdTag: "bridesmaid proposal" },
+            { item: "Custom Pet Portrait Minimalist Print", angle: "Turn buyer pet photo into art", lowKdTag: "custom pet art" }
+          ]
+        };
+
+        mount.innerHTML = `
+          <div class="view-title">Top Seller Angles &amp; Competitor Revenue Estimator</div>
+          <div class="view-desc">Model estimated gross revenue and conversion rate from competitor price, known/estimated sales count, and views.</div>
+          <div class="grid-3">
+            <div><label>Competitor Price ($):</label><input type="number" step="0.01" id="cPr" value="${app.compPrice}" /></div>
+            <div><label>Estimated / Recorded Sales:</label><input type="number" id="cSa" value="${app.compSales}" /></div>
+            <div><label>Estimated Views:</label><input type="number" id="cVi" value="${app.compViews}" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Est. Gross Revenue</div><div class="kpi-val">$${grossRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div></div>
+            <div class="kpi"><div class="kpi-label">Est. Views-to-Sale Rate</div><div class="kpi-val">${estConv}%</div></div>
+          </div>
+          <label>High-Demand Niche Angles:</label>
+          <select id="topN" style="max-width:280px;">
+            <option value="digital" ${app.topNiche === "digital" ? "selected" : ""}>Digital Spreadsheets &amp; Planners</option>
+            <option value="art" ${app.topNiche === "art" ? "selected" : ""}>Printable Wall Art</option>
+            <option value="gifts" ${app.topNiche === "gifts" ? "selected" : ""}>Personalized Gifts</option>
+          </select>
+          <table>
+            <thead><tr><th>Top Seller Concept</th><th>Differentiation Angle</th><th>Starter Tag</th></tr></thead>
+            <tbody>${(TOP_IDEAS[app.topNiche] || TOP_IDEAS.digital).map((x) => `<tr><td><strong>${x.item}</strong></td><td>${x.angle}</td><td>${x.lowKdTag}</td></tr>`).join("")}</tbody>
+          </table>`;
+
+        document.getElementById("cPr").oninput = (e) => { app.compPrice = e.target.value; render(); };
+        document.getElementById("cSa").oninput = (e) => { app.compSales = e.target.value; render(); };
+        document.getElementById("cVi").oninput = (e) => { app.compViews = e.target.value; render(); };
+        document.getElementById("topN").onchange = (e) => { app.topNiche = e.target.value; render(); };
+        return;
+      }
+
+      // 7. MY SHOP & LISTINGS MANAGER
+      if (app.view === "myshop") {
+        mount.innerHTML = `
+          <div class="view-title">My Shop &amp; Listings Workspace</div>
+          <div class="view-desc">Manage your shop profile details and track your listing drafts/active items locally (or sync once your Etsy API proxy is active).</div>
+          <div class="grid-2">
+            <div><label>My Shop Name:</label><input id="msN" value="${app.myShopName}" /></div>
+            <div><label>My Etsy Shop ID (when connected):</label><input id="msI" value="${app.myShopId}" placeholder="e.g. 12345678" /></div>
+          </div>
+          <div class="grid-3">
+            <div><label>New Listing Title:</label><input id="nlT" placeholder="e.g. Budget Tracker Template" /></div>
+            <div><label>Price ($):</label><input id="nlP" placeholder="12.00" /></div>
+            <div><label>Status:</label><select id="nlS"><option>Draft</option><option>Active</option></select></div>
+          </div>
+          <button class="btn btn-accent btn-sm" id="addLstBtn" type="button">+ Add Listing to My Workspace</button>
+          <table>
+            <thead><tr><th>Title</th><th>Price</th><th>Status</th><th>Views</th></tr></thead>
+            <tbody>${app.myListings.map((l) => `<tr><td><strong>${l.title}</strong></td><td>$${l.price}</td><td>${l.status}</td><td>${l.views}</td></tr>`).join("")}</tbody>
+          </table>`;
+
+        document.getElementById("msN").oninput = (e) => { app.myShopName = e.target.value; render(); };
+        document.getElementById("msI").oninput = (e) => { app.myShopId = e.target.value; render(); };
+        document.getElementById("addLstBtn").onclick = () => {
+          const t = document.getElementById("nlT").value.trim();
+          const p = document.getElementById("nlP").value.trim() || "9.99";
+          const s = document.getElementById("nlS").value;
+          if (!t) return toast("Enter a listing title");
+          app.myListings.unshift({ title: t, price: p, status: s, views: "0", tags: app.tags.join(", ") });
+          render();
+          toast("Listing added");
+        };
+        return;
+      }
+
+      // 8. TAG & TITLE GENERATOR
+      if (app.view === "tagtitle") {
+        const prod = app.genProduct.trim() || "Planner";
+        const aud = app.genAudience.trim() || "Buyers";
+        const fmt = app.genFormat.trim() || "Digital Download";
+        const title = `${prod} for ${aud} | ${fmt} | Instant Access`.slice(0, 140);
+        const rawCandidates = [
+          prod.toLowerCase(),
+          `${prod.toLowerCase()} template`,
+          `printable ${prod.toLowerCase()}`,
+          `digital ${prod.toLowerCase()}`,
+          `${aud.toLowerCase()} gift`,
+          `gift for ${aud.toLowerCase()}`,
+          `${fmt.toLowerCase()}`,
+          `instant download`,
+          `minimalist planner`,
+          `easy tracker`,
+          `custom template`,
+          `organizer sheet`,
+          `planner bundle`
+        ].map((x) => x.replace(/\s+/g, " ").trim().slice(0, 20));
+        const gen13 = [...new Set(rawCandidates)].slice(0, 13);
+
+        mount.innerHTML = `
+          <div class="view-title">1-Click Tag &amp; Title Generator</div>
+          <div class="view-desc">Generate a 140-char listing title and 13 (&le;20-char) tags from a product, audience, and format.</div>
+          <div class="grid-3">
+            <div><label>Product:</label><input id="gPr" value="${app.genProduct}" /></div>
+            <div><label>Target Audience:</label><input id="gAu" value="${app.genAudience}" /></div>
+            <div><label>Format / Delivery:</label><input id="gFo" value="${app.genFormat}" /></div>
+          </div>
+          <label>Generated Title (${title.length}/140):</label>
+          <div class="box">${title}</div>
+          <div class="btn-row"><button class="btn btn-accent btn-sm" id="cpGenT" type="button">Copy Title</button></div>
+          <label>Generated 13 Tags (&le;20 chars each):</label>
+          <div class="box">${gen13.join(", ")}</div>
+          <div class="btn-row">
+            <button class="btn btn-accent btn-sm" id="cpGenG" type="button">Copy 13 Tags</button>
+            <button class="btn btn-sm" id="saveGenG" type="button">Save to 13-Tag Vault</button>
+          </div>`;
+
+        document.getElementById("gPr").oninput = (e) => { app.genProduct = e.target.value; render(); };
+        document.getElementById("gAu").oninput = (e) => { app.genAudience = e.target.value; render(); };
+        document.getElementById("gFo").oninput = (e) => { app.genFormat = e.target.value; render(); };
+        document.getElementById("cpGenT").onclick = () => copyTxt(title);
+        document.getElementById("cpGenG").onclick = () => copyTxt(gen13.join(", "));
+        document.getElementById("saveGenG").onclick = () => { app.tags = gen13; render(); toast("Saved 13 tags to Vault"); };
+        return;
+      }
+
+      // 9. SHOP AGE & SHOP SEO
       if (app.view === "shopseo") {
         const opened = new Date(app.shopOpened + "T00:00:00");
-        const now = new Date();
-        const diffDays = isNaN(opened.getTime()) ? 0 : Math.max(0, Math.floor((now - opened) / 86400000));
-        const years = (diffDays / 365.25).toFixed(1);
-        const ageStage = diffDays < 90 ? "Brand-New Shop (Focus on Low-KD long-tail keywords & conversion)" : diffDays < 365 ? "Growing Shop (Expand seasonal listings & internal linking)" : "Established Shop (Test broader head terms & optimize top winners)";
-
-        const titleLen = app.shopTitle.trim().length;
-        const annLen = app.shopAnn.trim().length;
-        const aboutLen = app.shopAbout.trim().length;
-        const seoScore = (titleLen >= 30 && titleLen <= 100 ? 35 : 15) + (annLen >= 60 ? 30 : 10) + (aboutLen >= 80 ? 35 : 15);
+        const days = isNaN(opened.getTime()) ? 0 : Math.max(0, Math.floor((new Date() - opened) / 86400000));
+        const tLen = app.shopTitle.trim().length;
+        const aLen = app.shopAnn.trim().length;
+        const bLen = app.shopAbout.trim().length;
+        const score = (tLen >= 30 && tLen <= 100 ? 35 : 15) + (aLen >= 60 ? 30 : 10) + (bLen >= 80 ? 35 : 15);
 
         mount.innerHTML = `
-          <div class="view-title">Shop Age Calculator &amp; Shop-Level SEO Audit</div>
-          <div class="view-desc">Track your shop's age and audit your shop title, announcement, and About section for Etsy &amp; Google search visibility.</div>
+          <div class="view-title">Shop Age &amp; Shop SEO Audit</div>
           <div class="grid-2">
             <div>
-              <label for="sDate">Shop Opened Date:</label>
-              <input type="date" id="sDate" value="${app.shopOpened}" />
-              <label for="sName">Shop Name:</label>
-              <input id="sName" value="${app.shopName}" />
-              <label for="sTitle">Shop Title (${titleLen} chars):</label>
-              <input id="sTitle" value="${app.shopTitle}" />
+              <label>Shop Opened Date:</label><input type="date" id="sDt" value="${app.shopOpened}" />
+              <label>Shop Title (${tLen} chars):</label><input id="sTi" value="${app.shopTitle}" />
             </div>
             <div>
-              <label for="sAnn">Shop Announcement (${annLen} chars):</label>
-              <textarea id="sAnn" rows="3">${app.shopAnn}</textarea>
-              <label for="sAbout">Shop About Summary (${aboutLen} chars):</label>
-              <textarea id="sAbout" rows="3">${app.shopAbout}</textarea>
+              <label>Shop Announcement (${aLen} chars):</label><textarea id="sAn" rows="2">${app.shopAnn}</textarea>
+              <label>Shop About Summary (${bLen} chars):</label><textarea id="sAb" rows="2">${app.shopAbout}</textarea>
             </div>
           </div>
-          <div class="grid-3">
-            <div class="kpi"><div class="kpi-label">Shop Age</div><div class="kpi-val">${diffDays} days (${years} yrs)</div></div>
-            <div class="kpi"><div class="kpi-label">Shop SEO Readiness</div><div class="kpi-val">${seoScore} / 100</div></div>
-          </div>
-          <div class="box"><strong>Stage Guidance:</strong> ${ageStage}</div>`;
+          <div class="grid-2">
+            <div class="kpi"><div class="kpi-label">Shop Age</div><div class="kpi-val">${days} days (${(days / 365.25).toFixed(1)} yrs)</div></div>
+            <div class="kpi"><div class="kpi-label">Shop SEO Score</div><div class="kpi-val">${score} / 100</div></div>
+          </div>`;
 
-        document.getElementById("sDate").onchange = (e) => { app.shopOpened = e.target.value; render(); };
-        document.getElementById("sName").oninput = (e) => { app.shopName = e.target.value; render(); };
-        document.getElementById("sTitle").oninput = (e) => { app.shopTitle = e.target.value; render(); };
-        document.getElementById("sAnn").oninput = (e) => { app.shopAnn = e.target.value; render(); };
-        document.getElementById("sAbout").oninput = (e) => { app.shopAbout = e.target.value; render(); };
+        document.getElementById("sDt").onchange = (e) => { app.shopOpened = e.target.value; render(); };
+        document.getElementById("sTi").oninput = (e) => { app.shopTitle = e.target.value; render(); };
+        document.getElementById("sAn").oninput = (e) => { app.shopAnn = e.target.value; render(); };
+        document.getElementById("sAb").oninput = (e) => { app.shopAbout = e.target.value; render(); };
         return;
       }
 
-      // 4. IMAGE & META DESCRIPTION SEO
+      // 10. IMAGE & META DESCRIPTION SEO
       if (app.view === "imgmeta") {
-        // Keep alt text concise (under Etsy's 250-char limit) and meta description around <=160 chars for search snippets
-        const altText = `${app.imgProduct} — ${app.imgScene} for ${app.imgPurpose}`.replace(/\s+/g, " ").trim().slice(0, 250);
-        const metaDesc = `${app.metaProduct}: ${app.metaBenefit}. ${app.metaCta}`.replace(/\s+/g, " ").trim().slice(0, 160);
+        const alt = `${app.imgProduct} — ${app.imgScene} for ${app.imgPurpose}`.replace(/\s+/g, " ").trim().slice(0, 250);
+        const meta = `${app.metaProduct}: ${app.metaBenefit}. ${app.metaCta}`.replace(/\s+/g, " ").trim().slice(0, 160);
 
         mount.innerHTML = `
-          <div class="view-title">Listing Image Alt-Text &amp; Meta Description SEO</div>
-          <div class="view-desc">Generate descriptive image alt text (up to 250 chars) for accessibility &amp; image search and a crisp meta description (&le;160 chars).</div>
+          <div class="view-title">Image Alt-Text &amp; Meta Description SEO</div>
           <div class="grid-2">
             <div>
-              <label>Product Shown in Image:</label><input id="iP" value="${app.imgProduct}" />
-              <label>Visual / Mockup Scene:</label><input id="iS" value="${app.imgScene}" />
-              <label>Use Case / Context:</label><input id="iU" value="${app.imgPurpose}" />
+              <label>Image Product:</label><input id="imP" value="${app.imgProduct}" />
+              <label>Visual Scene:</label><input id="imS" value="${app.imgScene}" />
+              <label>Use Case:</label><input id="imU" value="${app.imgPurpose}" />
             </div>
             <div>
-              <label>Listing Product &amp; Format:</label><input id="mP" value="${app.metaProduct}" />
-              <label>Primary Buyer Outcome:</label><input id="mB" value="${app.metaBenefit}" />
-              <label>Short Closing Hook:</label><input id="mC" value="${app.metaCta}" />
+              <label>Listing &amp; Format:</label><input id="meP" value="${app.metaProduct}" />
+              <label>Buyer Benefit:</label><input id="meB" value="${app.metaBenefit}" />
+              <label>Closing Hook:</label><input id="meC" value="${app.metaCta}" />
             </div>
           </div>
-          <label>Generated Image Alt Text (${altText.length}/250 chars):</label>
-          <div class="box">${altText}</div>
-          <div class="btn-row"><button class="btn btn-accent btn-sm" id="cpAlt" type="button">Copy Alt Text</button></div>
+          <label>Image Alt Text (${alt.length}/250):</label>
+          <div class="box">${alt}</div>
+          <div class="btn-row"><button class="btn btn-accent btn-sm" id="cpIm" type="button">Copy Alt Text</button></div>
+          <label>Meta Description (${meta.length}/160):</label>
+          <div class="box">${meta}</div>
+          <div class="btn-row"><button class="btn btn-accent btn-sm" id="cpMe" type="button">Copy Meta Description</button></div>`;
 
-          <label>Generated Meta Description (${metaDesc.length}/160 chars):</label>
-          <div class="box">${metaDesc}</div>
-          <div class="btn-row"><button class="btn btn-accent btn-sm" id="cpMeta" type="button">Copy Meta Description</button></div>`;
-
-        document.getElementById("iP").oninput = (e) => { app.imgProduct = e.target.value; render(); };
-        document.getElementById("iS").oninput = (e) => { app.imgScene = e.target.value; render(); };
-        document.getElementById("iU").oninput = (e) => { app.imgPurpose = e.target.value; render(); };
-        document.getElementById("mP").oninput = (e) => { app.metaProduct = e.target.value; render(); };
-        document.getElementById("mB").oninput = (e) => { app.metaBenefit = e.target.value; render(); };
-        document.getElementById("mC").oninput = (e) => { app.metaCta = e.target.value; render(); };
-        document.getElementById("cpAlt").onclick = () => copyTxt(altText);
-        document.getElementById("cpMeta").onclick = () => copyTxt(metaDesc);
+        document.getElementById("imP").oninput = (e) => { app.imgProduct = e.target.value; render(); };
+        document.getElementById("imS").oninput = (e) => { app.imgScene = e.target.value; render(); };
+        document.getElementById("imU").oninput = (e) => { app.imgPurpose = e.target.value; render(); };
+        document.getElementById("meP").oninput = (e) => { app.metaProduct = e.target.value; render(); };
+        document.getElementById("meB").oninput = (e) => { app.metaBenefit = e.target.value; render(); };
+        document.getElementById("meC").oninput = (e) => { app.metaCta = e.target.value; render(); };
+        document.getElementById("cpIm").onclick = () => copyTxt(alt);
+        document.getElementById("cpMe").onclick = () => copyTxt(meta);
         return;
       }
 
-      // 5. AUTO-WRITER & ETSY DRAFT / IMAGE UPLOADER
+      // 11. AUTO-WRITER & ETSY DRAFT UPLOADER
       if (app.view === "autoupload") {
-        const generatedDesc = app.autoDesc ||
-`${app.autoTitle.toUpperCase()}
-
-WHAT YOU GET:
-- Ready-to-use template/item structured for quick setup
-- Clean layout with clear sections and instructions
-- Instant access after checkout (for digital items)
-
-HOW IT WORKS:
-1. Complete your purchase on Etsy.
-2. Download your files from Purchases & Reviews (or watch for shipping tracking).
-3. Start using right away and message us anytime if you need help.`;
-
-        const payloadPreview = JSON.stringify({
+        const desc = app.autoDesc || `${app.autoTitle}\n\nWHAT'S INCLUDED:\n- Clean, structured template ready to use\n- Step-by-step instructions\n\nHOW TO ACCESS:\n1. Complete checkout on Etsy.\n2. Download from Purchases & Reviews.\n3. Open and customize right away.`;
+        const payload = JSON.stringify({
           title: app.autoTitle.slice(0, 140),
-          description: generatedDesc,
+          description: desc,
           price: Number(app.autoPrice) || 9.99,
           quantity: Number(app.autoQuantity) || 1,
           taxonomy_id: Number(app.autoTaxonomyId) || 1,
-          who_made: app.autoWhoMade,
-          when_made: app.autoWhenMade,
           type: app.autoIsDigital ? "download" : "physical",
           tags: app.tags.slice(0, 13)
         }, null, 2);
 
         mount.innerHTML = `
-          <div class="view-title">Automated Listing Writer &amp; Etsy Draft / Image Uploader</div>
-          <div class="view-desc">Drafts your listing copy automatically, builds the exact Etsy Open API v3 draft payload, and pushes to your proxy endpoint when configured.</div>
+          <div class="view-title">Automated Listing Writer &amp; Etsy Draft Uploader</div>
+          <div class="view-desc">Generates listing copy &amp; JSON payload now; posts to your proxy endpoint once Etsy API credentials &amp; OAuth (listings_w) are live.</div>
           <div class="grid-2">
             <div>
-              <label>Listing Title (Max 140 chars):</label>
-              <input id="auTitle" maxlength="140" value="${app.autoTitle}" />
+              <label>Title (max 140):</label><input id="auT" maxlength="140" value="${app.autoTitle}" />
               <div class="grid-3">
-                <div><label>Price ($):</label><input id="auPrice" type="number" step="0.01" value="${app.autoPrice}" /></div>
-                <div><label>Quantity:</label><input id="auQty" type="number" value="${app.autoQuantity}" /></div>
-                <div><label>Taxonomy ID:</label><input id="auTax" type="number" value="${app.autoTaxonomyId}" /></div>
+                <div><label>Price ($):</label><input id="auP" type="number" step="0.01" value="${app.autoPrice}" /></div>
+                <div><label>Quantity:</label><input id="auQ" type="number" value="${app.autoQuantity}" /></div>
+                <div><label>Taxonomy ID:</label><input id="auX" type="number" value="${app.autoTaxonomyId}" /></div>
               </div>
-              <label>Listing Description:</label>
-              <textarea id="auDesc" rows="7">${generatedDesc}</textarea>
-              <label>Listing Image File (for API image upload):</label>
-              <input type="file" id="auImgFile" accept="image/*" />
+              <label>Description:</label><textarea id="auD" rows="6">${desc}</textarea>
             </div>
             <div>
-              <label>Proxy Worker URL (e.g. https://...workers.dev):</label>
-              <input id="auProxy" value="${app.proxyUrl}" placeholder="Optional until Etsy API is approved" />
-              <label>Etsy Shop ID:</label>
-              <input id="auShopId" value="${app.shopId}" placeholder="Your numeric Etsy Shop ID" />
-              <label>OAuth Bearer Token (listings_w scope):</label>
-              <input id="auToken" type="password" value="${app.oauthToken}" placeholder="Paste OAuth access token when ready" />
-              <label>JSON Draft Payload (Ready to Export or POST):</label>
-              <div class="box" style="max-height:220px;overflow:auto;">${payloadPreview}</div>
+              <label>Proxy Worker URL:</label><input id="auPr" value="${app.proxyUrl}" placeholder="https://your-worker.workers.dev" />
+              <label>Shop ID:</label><input id="auSh" value="${app.myShopId}" placeholder="Your Etsy Shop ID" />
+              <label>OAuth Access Token:</label><input id="auTk" type="password" value="${app.oauthToken}" placeholder="OAuth token with listings_w" />
+              <label>Draft Payload JSON:</label><div class="box" style="max-height:190px;overflow:auto;">${payload}</div>
             </div>
           </div>
           <div class="btn-row">
-            <button class="btn btn-accent" id="pushDraftBtn" type="button">Upload Draft Listing (via Proxy)</button>
-            <button class="btn" id="dlJsonBtn" type="button">Download Listing JSON</button>
-            <button class="btn" id="cpJsonBtn" type="button">Copy JSON</button>
+            <button class="btn btn-accent" id="auSend" type="button">Upload Draft via Proxy</button>
+            <button class="btn" id="auDl" type="button">Download JSON</button>
+            <button class="btn" id="auCp" type="button">Copy JSON</button>
           </div>
-          <div class="box" id="uploadStatus">Status: Ready. Export JSON anytime or connect Proxy URL + OAuth Token to create a draft listing on Etsy.</div>`;
+          <div class="box" id="auLog">Ready. Export JSON anytime or connect Proxy + Shop ID + Token.</div>`;
 
-        document.getElementById("auTitle").oninput = (e) => { app.autoTitle = e.target.value; render(); };
-        document.getElementById("auPrice").oninput = (e) => { app.autoPrice = e.target.value; render(); };
-        document.getElementById("auQty").oninput = (e) => { app.autoQuantity = e.target.value; render(); };
-        document.getElementById("auTax").oninput = (e) => { app.autoTaxonomyId = e.target.value; render(); };
-        document.getElementById("auDesc").oninput = (e) => { app.autoDesc = e.target.value; save(); };
-        document.getElementById("auProxy").oninput = (e) => { app.proxyUrl = e.target.value.trim(); save(); };
-        document.getElementById("auShopId").oninput = (e) => { app.shopId = e.target.value.trim(); save(); };
-        document.getElementById("auToken").oninput = (e) => { app.oauthToken = e.target.value.trim(); save(); };
-
-        document.getElementById("cpJsonBtn").onclick = () => copyTxt(payloadPreview);
-        document.getElementById("dlJsonBtn").onclick = () => {
+        document.getElementById("auT").oninput = (e) => { app.autoTitle = e.target.value; render(); };
+        document.getElementById("auP").oninput = (e) => { app.autoPrice = e.target.value; render(); };
+        document.getElementById("auQ").oninput = (e) => { app.autoQuantity = e.target.value; render(); };
+        document.getElementById("auX").oninput = (e) => { app.autoTaxonomyId = e.target.value; render(); };
+        document.getElementById("auD").oninput = (e) => { app.autoDesc = e.target.value; save(); };
+        document.getElementById("auPr").oninput = (e) => { app.proxyUrl = e.target.value.trim(); save(); };
+        document.getElementById("auSh").oninput = (e) => { app.myShopId = e.target.value.trim(); save(); };
+        document.getElementById("auTk").oninput = (e) => { app.oauthToken = e.target.value.trim(); save(); };
+        document.getElementById("auCp").onclick = () => copyTxt(payload);
+        document.getElementById("auDl").onclick = () => {
           const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([payloadPreview], { type: "application/json" }));
-          a.download = "etsy-draft-listing.json";
+          a.href = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
+          a.download = "etsy-draft.json";
           a.click();
         };
-
-        document.getElementById("pushDraftBtn").onclick = async () => {
-          const st = document.getElementById("uploadStatus");
-          if (!app.proxyUrl || !app.shopId || !app.oauthToken) {
-            st.textContent = "Status: Missing Proxy URL, Shop ID, or OAuth Token. Use 'Download Listing JSON' now, or fill those fields once your Etsy app is approved.";
+        document.getElementById("auSend").onclick = async () => {
+          const log = document.getElementById("auLog");
+          if (!app.proxyUrl || !app.myShopId || !app.oauthToken) {
+            log.textContent = "Proxy URL, Shop ID, or OAuth token not set yet. Use 'Download JSON' now or add credentials once approved.";
             return;
           }
-          st.textContent = "Status: Sending draft listing request to proxy...";
+          log.textContent = "Sending draft request...";
           try {
-            const resp = await fetch(`${app.proxyUrl.replace(/\/$/, "")}/create-draft`, {
+            const r = await fetch(`${app.proxyUrl.replace(/\/$/, "")}/create-draft`, {
               method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${app.oauthToken}`
-              },
-              body: JSON.stringify({ shop_id: app.shopId, listing: JSON.parse(payloadPreview) })
+              headers: { "Content-Type": "application/json", "Authorization": `Bearer ${app.oauthToken}` },
+              body: JSON.stringify({ shop_id: app.myShopId, listing: JSON.parse(payload) })
             });
-            const text = await resp.text();
-            st.textContent = `Response (${resp.status}): ${text.slice(0, 400)}`;
+            log.textContent = `HTTP ${r.status}: ${(await r.text()).slice(0, 400)}`;
           } catch (err) {
-            st.textContent = `Upload error: ${err.message}`;
+            log.textContent = `Error: ${err.message}`;
+          }
+        };
+        return;
+      }
+
+      // 12. ETSY API STATUS CHECK
+      if (app.view === "apicheck") {
+        mount.innerHTML = `
+          <div class="view-title">Etsy Open API v3 Status &amp; Endpoint Ping</div>
+          <div class="view-desc">Check whether your backend proxy can reach Etsy's Open API v3 with your API key and optional OAuth token.</div>
+          <label>Proxy Base URL (e.g. https://your-worker.workers.dev):</label>
+          <input id="apiPr" value="${app.proxyUrl}" placeholder="Enter your proxy URL when deployed" />
+          <label>Test Path (default /health or /ping):</label>
+          <input id="apiPath" value="/health" />
+          <div class="btn-row"><button class="btn btn-accent" id="pingApiBtn" type="button">Run API Check</button></div>
+          <div class="box" id="apiResult">Current known status: Etsy developer preview URL returned "Unrecognised action", and your app keystring (mievcmnr3ivwq0tvgdfawz5m) is not yet approved/active for live production calls.</div>`;
+
+        document.getElementById("apiPr").oninput = (e) => { app.proxyUrl = e.target.value.trim(); save(); };
+        document.getElementById("pingApiBtn").onclick = async () => {
+          const resEl = document.getElementById("apiResult");
+          const base = document.getElementById("apiPr").value.trim().replace(/\/$/, "");
+          const path = document.getElementById("apiPath").value.trim() || "/health";
+          if (!base) {
+            resEl.textContent = "Result: Not working yet — no Proxy Base URL entered and Etsy API app is still pending approval.";
+            return;
+          }
+          resEl.textContent = "Checking endpoint...";
+          try {
+            const resp = await fetch(`${base}${path.startsWith("/") ? path : "/" + path}`);
+            const body = await resp.text();
+            resEl.textContent = `Endpoint responded (${resp.status}): ${body.slice(0, 400)}`;
+          } catch (e) {
+            resEl.textContent = `Check failed (${e.message}). Confirm your Worker is deployed and Etsy API key is approved.`;
           }
         };
       }
     }
 
     document.querySelectorAll(".tab").forEach((b) => b.onclick = () => { app.view = b.dataset.v; render(); });
-    document.getElementById("resetBtn").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+    document.getElementById("resetBtn").onclick = () => { localStorage.removeItem(STORE); location.reload(); };
 
     render();
   </script>
