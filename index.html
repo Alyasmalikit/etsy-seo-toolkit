@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RankCraft — 16-in-1 Etsy SEO, Keyword, Profit, Shop &amp; Auto-Upload Suite</title>
+  <title>RankCraft — 20-in-1 Etsy SEO, Keyword, Profit, Shop &amp; Auto-Upload Suite</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -32,7 +32,7 @@
       z-index: 20;
     }
     .head-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -41,16 +41,16 @@
       gap: 10px;
     }
     .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .sub { font-size: 0.77rem; color: var(--muted); }
-    .container { max-width: 1320px; margin: 18px auto 0; padding: 0 16px; }
+    .sub { font-size: 0.76rem; color: var(--muted); }
+    .container { max-width: 1360px; margin: 18px auto 0; padding: 0 16px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .tab {
       background: var(--panel);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -148,8 +148,8 @@
   <header>
     <div class="head-inner">
       <div>
-        <div class="brand">RankCraft 16-in-1 Etsy Seller Suite</div>
-        <div class="sub">Keywords &middot; KD &middot; Bulk &middot; Gap &middot; Rank &middot; Trends &middot; Top Sellers &middot; Sales &middot; My Shop &middot; Tag/Title &middot; Shop Age/SEO &middot; Image/Meta &middot; Auto-Upload &middot; Profit/CPC &middot; Reverse Price &middot; SEO Audit &middot; Scripts &middot; API Check</div>
+        <div class="brand">RankCraft 20-in-1 Etsy Seller Suite</div>
+        <div class="sub">Keywords &middot; KD &middot; Bulk &middot; Gap &middot; Rank &middot; Trends &middot; Top Sellers &middot; Sales &middot; My Shop &middot; Tag/Title &middot; Shop Age/SEO &middot; Image/Meta &middot; Auto-Upload &middot; Profit/CPC &middot; Reverse Price &middot; Audit &middot; Scripts &middot; API &middot; Attributes &middot; Recency &middot; Diversity &middot; Bundles</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <span class="sub" id="tagBadge">13-Tag Vault: 0/13</span>
@@ -176,6 +176,10 @@
       <button class="tab" data-v="audit" type="button">14. 100-Pt Listing Audit</button>
       <button class="tab" data-v="scripts" type="button">15. Buyer &amp; Review Scripts</button>
       <button class="tab" data-v="apicheck" type="button">16. Etsy API Status</button>
+      <button class="tab" data-v="attrgap" type="button">17. Attribute Planner</button>
+      <button class="tab" data-v="recency" type="button">18. Recency &amp; Renewal</button>
+      <button class="tab" data-v="diversity" type="button">19. Tag Diversity</button>
+      <button class="tab" data-v="bundles" type="button">20. Bundle Margin Sim</button>
     </nav>
 
     <section class="view" id="viewMount"></section>
@@ -184,7 +188,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORE = "rankcraft_16_v1";
+    const STORE = "rankcraft_20_v1";
     const app = {
       view: "kwkd",
       seed: "wedding budget",
@@ -245,7 +249,19 @@
       audDesc: "Plan your entire wedding budget effortlessly with automated totals, vendor payment reminders, and guest cost breakdowns in Google Sheets and Excel.",
       scrType: "thanks",
       scrItem: "Wedding Budget Spreadsheet",
-      scrShop: "TheSheetsStudio"
+      scrShop: "TheSheetsStudio",
+      attrCategory: "Planners & Organizers",
+      attrRecipient: "Engaged Couples",
+      attrOccasion: "Wedding / Engagement",
+      attrStyle: "Minimalist Modern",
+      attrFormat: "Google Sheets, Excel & PDF",
+      lastListedDate: "2026-10-15",
+      renewalCycleDays: "30",
+      divInput: "wedding planner, wedding budget, wedding checklist, bride gift, bridal planner, digital planner, printable planner, budget template, expense tracker, guest list, wedding tracker, minimalist sheet, instant download",
+      bunSinglePrice: "12.00",
+      bunSingleCogs: "1.00",
+      bunPackSize: "3",
+      bunPackDiscount: "20"
     };
 
     try {
@@ -502,10 +518,7 @@
           <div class="grid-3">
             <div><label>Competitor Price ($):</label><input type="number" step="0.01" id="cPr" value="${app.compPrice}" /></div>
             <div><label>Estimated / Recorded Sales:</label><input type="number" id="cSa" value="${app.compSales}" /></div>
-            <div><label>Estimated Views:</label><input type="number" id="cVi" value="${app.compViews}" /></div>
-          </div>
-          <div class="grid-3">
-            <div class="kpi"><div class="kpi-label">Est. Gross Revenue</div><div class="kpi-val">$${grossRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div></div>
+            <div><label>Estimated Views:</label><input type="number" id="cVi" value="${app.compViews}" /></div> </div> <div class="grid-3"> <div class="kpi"><div class="kpi-label">Est. Gross Revenue</div><div class="kpi-val">$${grossRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div></div>
             <div class="kpi"><div class="kpi-label">Est. Views-to-Sale Rate</div><div class="kpi-val">${estConv}%</div></div>
           </div>
           <label>High-Demand Niche Angles:</label>
@@ -562,13 +575,11 @@
         const prod = app.genProduct.trim() || "Planner";
         const aud = app.genAudience.trim() || "Buyers";
         const fmt = app.genFormat.trim() || "Digital Download";
-        const title = `${prod} for ${aud} | ${fmt} | Instant Access`.slice(0, 140);
+        const title = `${prod} for ${aud} \vert{}${fmt} | Instant Access`.slice(0, 140);
         const gen13 = [...new Set([
           prod.toLowerCase(),
-          `${prod.toLowerCase()} template`,
-          `printable ${prod.toLowerCase()}`,
-          `digital ${prod.toLowerCase()}`,
-          `${aud.toLowerCase()} gift`,
+          `${prod.toLowerCase()} template`, `printable ${prod.toLowerCase()}`,
+          `digital ${prod.toLowerCase()}`, `${aud.toLowerCase()} gift`,
           `gift for ${aud.toLowerCase()}`,
           fmt.toLowerCase(),
           "instant download",
@@ -637,8 +648,7 @@
 
       // 10. IMAGE & META DESCRIPTION SEO
       if (app.view === "imgmeta") {
-        const alt = `${app.imgProduct} — ${app.imgScene} for ${app.imgPurpose}`.replace(/\s+/g, " ").trim().slice(0, 250);
-        const meta = `${app.metaProduct}: ${app.metaBenefit}. ${app.metaCta}`.replace(/\s+/g, " ").trim().slice(0, 160);
+        const alt = `${app.imgProduct} —${app.imgScene} for ${app.imgPurpose}`.replace(/\s+/g, " ").trim().slice(0, 250); const meta = `${app.metaProduct}: ${app.metaBenefit}.${app.metaCta}`.replace(/\s+/g, " ").trim().slice(0, 160);
         mount.innerHTML = `
           <div class="view-title">Image Alt-Text &amp; Meta Description SEO</div>
           <div class="grid-2">
@@ -684,6 +694,7 @@
         }, null, 2);
         mount.innerHTML = `
           <div class="view-title">Automated Listing Writer &amp; Etsy Draft Uploader</div>
+          <div class="view-desc">Generates listing copy &amp; JSON payload now; posts to your proxy endpoint once Etsy API credentials &amp; OAuth (listings_w) are live.</div>
           <div class="grid-2">
             <div>
               <label>Title (max 140):</label><input id="auT" maxlength="140" value="${app.autoTitle}" />
@@ -732,12 +743,7 @@
           try {
             const r = await fetch(`${app.proxyUrl.replace(/\/$/, "")}/create-draft`, {
               method: "POST",
-              headers: { "Content-Type": "application/json", "Authorization": `Bearer ${app.oauthToken}` },
-              body: JSON.stringify({ shop_id: app.myShopId, listing: JSON.parse(payload) })
-            });
-            log.textContent = `HTTP ${r.status}: ${(await r.text()).slice(0, 400)}`;
-          } catch (err) {
-            log.textContent = `Error: ${err.message}`;
+              headers: { "Content-Type": "application/json", "Authorization": `Bearer ${app.oauthToken}` }, body: JSON.stringify({ shop_id: app.myShopId, listing: JSON.parse(payload) }) }); log.textContent = `HTTP ${r.status}: ${(await r.text()).slice(0, 400)}`; } catch (err) { log.textContent = `Error: ${err.message}`;
           }
         };
         return;
@@ -764,14 +770,7 @@
               <select id="p6">
                 <option value="0" ${off === 0 ? "selected" : ""}>0% (None)</option>
                 <option value="0.15" ${off === 0.15 ? "selected" : ""}>15% (Standard)</option>
-                <option value="0.12" ${off === 0.12 ? "selected" : ""}>12% (High Volume)</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-3">
-            <div class="kpi"><div class="kpi-label">Est. Etsy Fees</div><div class="kpi-val">$${fees.toFixed(2)}</div></div>
-            <div class="kpi"><div class="kpi-label">Net Profit Before Ads</div><div class="kpi-val">$${net.toFixed(2)}</div></div>
-            <div class="kpi"><div class="kpi-label">Max CPC / Break-Even ROAS</div><div class="kpi-val">$${maxCpc.toFixed(2)} / ${roas}x</div></div>
+                <option value="0.12" ${off === 0.12 ? "selected" : ""}>12\% (High Volume)</option> </select> </div> </div> <div class="grid-3"> <div class="kpi"><div class="kpi-label">Est. Etsy Fees</div><div class="kpi-val">$${fees.toFixed(2)}</div></div> <div class="kpi"><div class="kpi-label">Net Profit Before Ads</div><div class="kpi-val">$${net.toFixed(2)}</div></div> <div class="kpi"><div class="kpi-label">Max CPC / Break-Even ROAS</div><div class="kpi-val">$${maxCpc.toFixed(2)} /${roas}x</div></div>
           </div>`;
         document.getElementById("p1").oninput = (e) => { app.pPrice = e.target.value; render(); };
         document.getElementById("p2").oninput = (e) => { app.pShipIn = e.target.value; render(); };
@@ -793,126 +792,3 @@
         const listPrice = (1 - disc / 100) > 0 ? saleCheckout / (1 - disc / 100) : saleCheckout;
         mount.innerHTML = `
           <div class="view-title">Reverse Target-Profit &amp; Sale Discount Solver</div>
-          <div class="view-desc">Find the exact listing price to set so your net profit survives a planned Etsy sale discount.</div>
-          <div class="grid-3">
-            <div><label>Desired Net Profit ($):</label><input type="number" step="0.50" id="r1" value="${app.rTarget}" /></div>
-            <div><label>Planned Sale Discount (%):</label><input type="number" step="1" max="85" id="r2" value="${app.rDiscount}" /></div>
-            <div><label>Item Cost / COGS ($):</label><input type="number" step="0.50" id="r3" value="${app.rCogs}" /></div>
-            <div><label>Shipping Cost ($):</label><input type="number" step="0.50" id="r4" value="${app.rShip}" /></div>
-            <div><label>Offsite Ads:</label>
-              <select id="r5">
-                <option value="0" ${off === 0 ? "selected" : ""}>0%</option>
-                <option value="0.15" ${off === 0.15 ? "selected" : ""}>15%</option>
-                <option value="0.12" ${off === 0.12 ? "selected" : ""}>12%</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="kpi"><div class="kpi-label">Required Checkout Price (After ${disc}% Off)</div><div class="kpi-val">$${saleCheckout.toFixed(2)}</div></div>
-            <div class="kpi"><div class="kpi-label">Set Original List Price To</div><div class="kpi-val">$${listPrice.toFixed(2)}</div></div>
-          </div>`;
-        document.getElementById("r1").oninput = (e) => { app.rTarget = e.target.value; render(); };
-        document.getElementById("r2").oninput = (e) => { app.rDiscount = e.target.value; render(); };
-        document.getElementById("r3").oninput = (e) => { app.rCogs = e.target.value; render(); };
-        document.getElementById("r4").oninput = (e) => { app.rShip = e.target.value; render(); };
-        document.getElementById("r5").onchange = (e) => { app.rOffsite = e.target.value; render(); };
-        return;
-      }
-
-      // 14. 100-POINT LISTING SEO AUDIT
-      if (app.view === "audit") {
-        const t = app.audTitle.trim();
-        const tagArr = app.audTags.split(",").map((s) => s.trim()).filter(Boolean);
-        const d = app.audDesc.trim();
-        const c1 = t.length >= 60 && t.length <= 140;
-        const c2 = tagArr.length === 13;
-        const c3 = tagArr.length > 0 && tagArr.every((x) => x.length <= 20);
-        const c4 = d.length >= 100;
-        const score = (c1 ? 25 : 0) + (c2 ? 25 : 0) + (c3 ? 25 : 0) + (c4 ? 25 : 0);
-        mount.innerHTML = `
-          <div class="view-title">100-Point Listing SEO &amp; Mobile Preview Audit — Score: ${score}/100</div>
-          <label>Title (${t.length}/140 chars — Mobile first 40 chars: "${t.slice(0, 40)}"):</label>
-          <input id="au1" maxlength="140" value="${app.audTitle}" />
-          <label>Tags (${tagArr.length}/13 tags):</label>
-          <textarea id="au2" rows="2">${app.audTags}</textarea>
-          <label>Opening Description (${d.length} chars):</label>
-          <textarea id="au3" rows="3">${app.audDesc}</textarea>
-          <div class="audit-item"><span>Title length between 60 and 140 characters</span><span class="badge ${c1 ? "b-low" : "b-high"}">${c1 ? "PASS" : "FIX"}</span></div>
-          <div class="audit-item"><span>All 13 tag slots filled (${tagArr.length}/13)</span><span class="badge ${c2 ? "b-low" : "b-high"}">${c2 ? "PASS" : "FIX"}</span></div>
-          <div class="audit-item"><span>Every tag &le;20 characters</span><span class="badge ${c3 ? "b-low" : "b-high"}">${c3 ? "PASS" : "FIX"}</span></div>
-          <div class="audit-item"><span>Opening description &ge;100 characters</span><span class="badge ${c4 ? "b-low" : "b-high"}">${c4 ? "PASS" : "FIX"}</span></div>`;
-        document.getElementById("au1").oninput = (e) => { app.audTitle = e.target.value; render(); };
-        document.getElementById("au2").oninput = (e) => { app.audTags = e.target.value; render(); };
-        document.getElementById("au3").oninput = (e) => { app.audDesc = e.target.value; render(); };
-        return;
-      }
-
-      // 15. BUYER & REVIEW SCRIPTS
-      if (app.view === "scripts") {
-        const item = app.scrItem.trim() || "your order";
-        const shop = app.scrShop.trim() || "Our Shop";
-        const map = {
-          thanks: `Hi! Thank you for supporting ${shop} and ordering ${item}.\n\nYour files are ready under You > Purchases & Reviews in any web browser. Reply anytime if you need help getting started!\n\nBest,\n${shop}`,
-          review: `Hi! Hope you are enjoying ${item}.\n\nIf everything worked smoothly, a quick review on Etsy helps our small shop (${shop}) grow. Please message me anytime if you need assistance!\n\nThank you,\n${shop}`,
-          mobile: `Hi! Etsy's mobile app does not support direct file downloads.\n\nTo download ${item}:\n1. Open Safari or Chrome on your phone or computer.\n2. Visit etsy.com and sign in.\n3. Open You > Purchases & Reviews > Download Files.\n\nLet me know if you need anything!\n${shop}`
-        };
-        const out = map[app.scrType] || map.thanks;
-        mount.innerHTML = `
-          <div class="view-title">Buyer Follow-Up &amp; 5-Star Review Script Generator</div>
-          <div class="grid-3">
-            <div><label>Message Type:</label>
-              <select id="sc1">
-                <option value="thanks" ${app.scrType === "thanks" ? "selected" : ""}>Order Thank-You &amp; Download Guide</option>
-                <option value="review" ${app.scrType === "review" ? "selected" : ""}>Polite 5-Star Review Follow-Up</option>
-                <option value="mobile" ${app.scrType === "mobile" ? "selected" : ""}>Mobile App Download Help</option>
-              </select>
-            </div>
-            <div><label>Item Name:</label><input id="sc2" value="${app.scrItem}" /></div>
-            <div><label>Shop Name:</label><input id="sc3" value="${app.scrShop}" /></div>
-          </div>
-          <div class="box">${out}</div>
-          <div class="btn-row"><button class="btn btn-accent" id="cpScr" type="button">Copy Message</button></div>`;
-        document.getElementById("sc1").onchange = (e) => { app.scrType = e.target.value; render(); };
-        document.getElementById("sc2").oninput = (e) => { app.scrItem = e.target.value; render(); };
-        document.getElementById("sc3").oninput = (e) => { app.scrShop = e.target.value; render(); };
-        document.getElementById("cpScr").onclick = () => copyTxt(out);
-        return;
-      }
-
-      // 16. ETSY API STATUS CHECK
-      if (app.view === "apicheck") {
-        mount.innerHTML = `
-          <div class="view-title">Etsy Open API v3 Status &amp; Proxy Diagnostic</div>
-          <label>Proxy Base URL:</label>
-          <input id="apiPr" value="${app.proxyUrl}" placeholder="https://your-worker.workers.dev" />
-          <label>Test Path:</label>
-          <input id="apiPath" value="/health" />
-          <div class="btn-row"><button class="btn btn-accent" id="pingApiBtn" type="button">Test API Connection</button></div>
-          <div class="box" id="apiResult">Status: Etsy developer preview URL returned "Unrecognised action", and your app key is awaiting approval before live Etsy v3 production calls succeed.</div>`;
-        document.getElementById("apiPr").oninput = (e) => { app.proxyUrl = e.target.value.trim(); save(); };
-        document.getElementById("pingApiBtn").onclick = async () => {
-          const resEl = document.getElementById("apiResult");
-          const base = document.getElementById("apiPr").value.trim().replace(/\/$/, "");
-          const path = document.getElementById("apiPath").value.trim() || "/health";
-          if (!base) {
-            resEl.textContent = "Not working yet: No Proxy Base URL configured and Etsy API app is still pending approval.";
-            return;
-          }
-          resEl.textContent = "Checking...";
-          try {
-            const resp = await fetch(`${base}${path.startsWith("/") ? path : "/" + path}`);
-            resEl.textContent = `HTTP ${resp.status}: ${(await resp.text()).slice(0, 400)}`;
-          } catch (e) {
-            resEl.textContent = `Connection failed: ${e.message}`;
-          }
-        };
-      }
-    }
-
-    document.querySelectorAll(".tab").forEach((b) => b.onclick = () => { app.view = b.dataset.v; render(); });
-    document.getElementById("resetBtn").onclick = () => { localStorage.removeItem(STORE); location.reload(); };
-
-    render();
-  </script>
-</body>
-</html>
