@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,157 +6,301 @@
   <title>RankCraft — 20-in-1 Etsy SEO, Keyword, Profit, Shop &amp; Auto-Upload Suite</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --card: #0b1220;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f97316;
-      --accent-hover: #ea580c;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fdba74;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
+
+    /* Top Header */
     header {
-      background: var(--panel);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 24px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
     }
     .head-inner {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .sub { font-size: 0.76rem; color: var(--muted); }
-    .container { max-width: 1360px; margin: 18px auto 0; padding: 0 16px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .tab {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 10px;
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      font-size: 0.77rem;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .sub { font-size: 0.78rem; color: var(--muted); }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .vault-pill {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container { max-width: 1380px; margin: 20px auto 0; padding: 0 20px; }
+
+    /* Grouped Navigation Matrix */
+    .nav-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .nav-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tab {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .tab:hover { color: var(--text); border-color: var(--accent); }
-    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab:hover {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: var(--accent-border);
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.25);
+    }
+
+    /* Main Workspace Card */
     .view {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
     }
-    .view-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 5px; }
-    .view-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
-    label { display: block; font-size: 0.81rem; font-weight: 600; color: #cbd5e1; margin: 10px 0 5px; }
+    .view-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .view-title { font-size: 1.22rem; font-weight: 800; color: var(--text); letter-spacing: -0.015em; }
+    .view-desc { font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px; }
+
+    /* Grids & Form Elements */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 12px 0 5px;
+    }
     input, textarea, select {
       width: 100%;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text);
       font-size: 0.88rem;
       font-family: inherit;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
-    .row { display: flex; gap: 8px; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+
+    /* Buttons */
     .btn {
-      background: #334155;
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid #475569;
-      padding: 8px 13px;
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .btn:hover { background: #475569; }
-    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-accent:hover { background: var(--accent-hover); }
-    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    /* KPI Cards */
     .kpi {
-      background: var(--card);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 14px;
     }
-    .kpi-label { font-size: 0.74rem; color: var(--muted); }
-    .kpi-val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; background: var(--card); }
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
-    .b-low { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
-    .b-mid { background: rgba(234,179,8,0.16); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
-    .b-high { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .kpi-label { font-size: 0.74rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; color: var(--accent-hover); }
+
+    /* Data Table */
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--border); }
+    th {
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-alt);
+    }
+    tbody tr:hover { background: #fafafa; }
+
+    /* Badges */
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .b-low { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .b-mid { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .b-high { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Output Box & Audit Rows */
     .box {
-      background: var(--card);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px;
-      margin-top: 10px;
+      padding: 13px;
+      margin-top: 8px;
       white-space: pre-wrap;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--text);
     }
     .audit-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 12px;
-      background: var(--card);
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 8px;
       margin-top: 8px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* 13-Tag Vault Chips */
+    .vault-panel {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .chip {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid var(--accent-border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      padding: 4px 11px;
+      font-size: 0.79rem;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .chip button {
       background: none;
       border: none;
-      color: #fca5a5;
-      font-weight: 700;
+      color: var(--accent-hover);
+      font-weight: 800;
+      font-size: 0.9rem;
       cursor: pointer;
+      line-height: 1;
     }
+
+    /* Footer */
+    footer {
+      max-width: 1380px;
+      margin: 22px auto 0;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--accent); }
+
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--accent);
-      color: #fff;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: #ffffff;
       padding: 10px 16px;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.84rem;
+      box-shadow: var(--shadow-md);
       display: none;
       z-index: 99;
     }
@@ -166,55 +309,89 @@
 <body>
   <header>
     <div class="head-inner">
-      <div>
-        <div class="brand">RankCraft 20-in-1 Etsy Seller Suite</div>
-        <div class="sub">Keywords &middot; KD &middot; Bulk &middot; Gap &middot; Rank &middot; Trends &middot; Top Sellers &middot; Sales &middot; My Shop &middot; Tag/Title &middot; Shop Age/SEO &middot; Image/Meta &middot; Auto-Upload &middot; Profit/CPC &middot; Reverse Price &middot; Audit &middot; Scripts &middot; API &middot; Attributes &middot; Recency &middot; Diversity &middot; Bundles</div>
+      <div class="brand-wrap">
+        <div class="brand-mark">R</div>
+        <div>
+          <div class="brand">Rank<span>Craft</span> &middot; 20-in-1 Etsy Seller Suite</div>
+          <div class="sub">Keywords, KD, SEO Audit, Profit &amp; CPC, Bundle Pricing, Scripts &amp; Draft Builder</div>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <span class="sub" id="tagBadge">13-Tag Vault: 0/13</span>
+      <div class="head-actions">
+        <span class="vault-pill" id="tagBadge">13-Tag Vault: 0/13</span>
         <button class="btn btn-sm" id="cpVaultBtn" type="button">Copy Vault</button>
-        <button class="btn btn-sm" id="resetBtn" type="button">Reset</button>
+        <button class="btn btn-sm" id="resetBtn" type="button">Reset All</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <nav class="tabs" id="tabBar">
-      <button class="tab active" data-v="kwkd" type="button">1. Keyword &amp; Low/High KD</button>
-      <button class="tab" data-v="bulk" type="button">2. Bulk Keywords</button>
-      <button class="tab" data-v="gap" type="button">3. Keyword Gap</button>
-      <button class="tab" data-v="rank" type="button">4. Rank Checker</button>
-      <button class="tab" data-v="trends" type="button">5. Seasonal Trends</button>
-      <button class="tab" data-v="topcomp" type="button">6. Top Sellers &amp; Comp Sales</button>
-      <button class="tab" data-v="myshop" type="button">7. My Shop &amp; Listings</button>
-      <button class="tab" data-v="tagtitle" type="button">8. Tag &amp; Title Generator</button>
-      <button class="tab" data-v="shopseo" type="button">9. Shop Age &amp; Shop SEO</button>
-      <button class="tab" data-v="imgmeta" type="button">10. Image &amp; Meta SEO</button>
-      <button class="tab" data-v="autoupload" type="button">11. Auto-Writer &amp; Uploader</button>
-      <button class="tab" data-v="profit" type="button">12. Profit &amp; Ads CPC</button>
-      <button class="tab" data-v="reverse" type="button">13. Target Price &amp; Sale Sim</button>
-      <button class="tab" data-v="audit" type="button">14. 100-Pt Listing Audit</button>
-      <button class="tab" data-v="scripts" type="button">15. Buyer &amp; Review Scripts</button>
-      <button class="tab" data-v="apicheck" type="button">16. Etsy API Status</button>
-      <button class="tab" data-v="attrgap" type="button">17. Attribute Planner</button>
-      <button class="tab" data-v="recency" type="button">18. Recency &amp; Renewal</button>
-      <button class="tab" data-v="diversity" type="button">19. Tag Diversity</button>
-      <button class="tab" data-v="bundles" type="button">20. Bundle Margin Sim</button>
+    <nav class="nav-groups" aria-label="Etsy Seller Tools">
+      <div class="nav-group">
+        <div class="nav-group-title">Keywords &amp; Market Research</div>
+        <div class="tabs">
+          <button class="tab active" data-v="kwkd" type="button">1. Keyword &amp; KD</button>
+          <button class="tab" data-v="bulk" type="button">2. Bulk Keywords</button>
+          <button class="tab" data-v="gap" type="button">3. Keyword Gap</button>
+          <button class="tab" data-v="rank" type="button">4. Rank Checker</button>
+          <button class="tab" data-v="trends" type="button">5. Seasonal Trends</button>
+          <button class="tab" data-v="topcomp" type="button">6. Top Sellers &amp; Sales</button>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Shop &amp; Listing Builder</div>
+        <div class="tabs">
+          <button class="tab" data-v="myshop" type="button">7. My Shop &amp; Listings</button>
+          <button class="tab" data-v="tagtitle" type="button">8. Tag &amp; Title Gen</button>
+          <button class="tab" data-v="shopseo" type="button">9. Shop Age &amp; SEO</button>
+          <button class="tab" data-v="imgmeta" type="button">10. Image &amp; Meta SEO</button>
+          <button class="tab" data-v="autoupload" type="button">11. Auto-Writer &amp; Draft</button>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Profit, Pricing &amp; Conversion</div>
+        <div class="tabs">
+          <button class="tab" data-v="profit" type="button">12. Profit &amp; Ads CPC</button>
+          <button class="tab" data-v="reverse" type="button">13. Target Price &amp; Sale</button>
+          <button class="tab" data-v="bundles" type="button">20. Bundle Margin</button>
+          <button class="tab" data-v="scripts" type="button">15. Buyer Scripts</button>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Audits, Attributes &amp; Diagnostics</div>
+        <div class="tabs">
+          <button class="tab" data-v="audit" type="button">14. 100-Pt Listing Audit</button>
+          <button class="tab" data-v="apicheck" type="button">16. Etsy API Status</button>
+          <button class="tab" data-v="attrgap" type="button">17. Attribute Planner</button>
+          <button class="tab" data-v="recency" type="button">18. Recency &amp; Renewal</button>
+          <button class="tab" data-v="diversity" type="button">19. Tag Diversity</button>
+        </div>
+      </div>
     </nav>
 
     <section class="view" id="viewMount"></section>
   </main>
 
+  <footer>
+    <div>RankCraft 20-in-1 Etsy Seller Suite &middot; Saved locally in your browser</div>
+    <div style="display:flex;gap:16px;">
+      <a href="#top" id="footerCopyVault">Copy 13-Tag Vault</a>
+      <a href="#top" id="footerResetVault">Clear Vault</a>
+    </div>
+  </footer>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORE = "rankcraft_20_functional_v1";
+    const STORE = "rankcraft_20_light_v1";
     const app = {
       view: "kwkd",
       seed: "wedding budget",
       kdFilter: "all",
       kwRows: [],
-      tags: [],
+      tags: ["wedding budget", "budget spreadsheet", "bridal tracker", "google sheets", "planner template"],
       bulkRaw: "wedding budget spreadsheet\nprintable wall art\ncustom couple mug\ngoodnotes planner\nbudget tracker\nboho decor",
       gapMine: "budget spreadsheet, wedding checklist, minimalist planner",
       gapComp: "budget spreadsheet, wedding checklist, bridal budget, guest list tracker, honeymoon fund, vendor tracker",
@@ -304,7 +481,7 @@
 
     function copyTxt(val) {
       if (!val) return toast("Nothing to copy");
-      navigator.clipboard.writeText(String(val)).then(() => toast("Copied!"));
+      navigator.clipboard.writeText(String(val)).then(() => toast("Copied to clipboard!"));
     }
 
     function estimateKD(phrase, seed) {
@@ -341,14 +518,23 @@
 
     function vaultSectionHtml() {
       return `
-        <label>13-Tag Vault (${app.tags.length}/13 — shared across your tools):</label>
-        <div class="chip-wrap">
-          ${app.tags.map((t, i) => `<span class="chip">${t}<button type="button" data-rmtag="${i}" title="Remove">&times;</button></span>`).join("") || `<span class="sub">No tags saved yet. Add tags from Keyword Search or Tag &amp; Title Generator.</span>`}
-        </div>
-        ${app.tags.length ? `<div class="btn-row"><button class="btn btn-sm" id="pushVaultAud" type="button">Send Vault to Audit</button><button class="btn btn-sm" id="clrVault" type="button">Clear Vault</button></div>` : ""}`;
+        <div class="vault-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <label style="margin:0;">13-Tag Vault (${app.tags.length}/13 — shared across your tools)</label>
+            <div class="btn-row" style="margin:0;">
+              <button class="btn btn-sm" id="cpVaultInline" type="button">Copy All</button>
+              ${app.tags.length ? `<button class="btn btn-sm" id="pushVaultAud" type="button">Send to 100-Pt Audit</button><button class="btn btn-sm" id="clrVault" type="button">Clear Vault</button>` : ""}
+            </div>
+          </div>
+          <div class="chip-wrap">
+            ${app.tags.map((t, i) => `<span class="chip">${t}<button type="button" data-rmtag="${i}" title="Remove">&times;</button></span>`).join("") || `<span class="sub">No tags saved yet. Add tags from Keyword Search or Tag &amp; Title Generator.</span>`}
+          </div>
+        </div>`;
     }
 
     function bindVaultActions() {
+      const cpBtn = document.getElementById("cpVaultInline");
+      if (cpBtn) cpBtn.onclick = () => copyTxt(app.tags.join(", "));
       document.querySelectorAll("[data-rmtag]").forEach((b) => {
         b.onclick = () => { app.tags.splice(Number(b.dataset.rmtag), 1); render(); };
       });
@@ -367,8 +553,10 @@
       if (app.view === "kwkd") {
         const list = app.kwRows.filter((r) => app.kdFilter === "all" || r.tier.toLowerCase() === app.kdFilter);
         mount.innerHTML = `
-          <div class="view-title">Keyword Search &amp; Low / High KD</div>
-          <div class="view-desc">Discover buyer phrases and separate Low-KD long-tail tags from High-KD competitive terms.</div>
+          <div class="view-header">
+            <div class="view-title">Keyword Search &amp; Low / High KD</div>
+            <div class="view-desc">Discover buyer phrases and separate Low-KD long-tail tags from High-KD competitive terms.</div>
+          </div>
           <div class="row">
             <input id="seedIn" value="${app.seed}" placeholder="Enter seed keyword..." />
             <button class="btn btn-accent" id="kwGo" type="button">Search</button>
@@ -443,8 +631,10 @@
         const unique = [...new Set(lines)];
         const analyzed = unique.map((k) => ({ k, ...estimateKD(k, k) }));
         mount.innerHTML = `
-          <div class="view-title">Bulk Keyword Analyzer</div>
-          <div class="view-desc">Paste dozens of keywords at once to deduplicate, check 20-character tag limits, and score KD.</div>
+          <div class="view-header">
+            <div class="view-title">Bulk Keyword Analyzer</div>
+            <div class="view-desc">Paste dozens of keywords at once to deduplicate, check 20-character tag limits, and score KD.</div>
+          </div>
           <label>Paste Keywords (one per line or comma-separated):</label>
           <textarea id="bulkTa" rows="5">${app.bulkRaw}</textarea>
           <div class="grid-3">
@@ -468,8 +658,10 @@
         const compList = [...new Set(app.gapComp.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean))];
         const missing = compList.filter((t) => !mineSet.has(t));
         mount.innerHTML = `
-          <div class="view-title">Keyword Gap Finder</div>
-          <div class="view-desc">Spot competitor tags missing from your current tag set.</div>
+          <div class="view-header">
+            <div class="view-title">Keyword Gap Finder</div>
+            <div class="view-desc">Spot competitor tags missing from your current tag set.</div>
+          </div>
           <div class="grid-2">
             <div><label>Your Tags (comma-separated):</label><textarea id="gMine" rows="3">${app.gapMine}</textarea></div>
             <div><label>Competitor Tags (comma-separated):</label><textarea id="gComp" rows="3">${app.gapComp}</textarea></div>
@@ -506,8 +698,10 @@
         const matchedWords = words.filter((w) => titleLower.includes(w) || tagsLower.includes(w)).length;
         const matchPct = words.length ? Math.round((matchedWords / words.length) * 100) : 0;
         mount.innerHTML = `
-          <div class="view-title">Listing Keyword Rank &amp; Relevance Checker</div>
-          <div class="view-desc">Test how closely your listing title and tags match a target search query.</div>
+          <div class="view-header">
+            <div class="view-title">Listing Keyword Rank &amp; Relevance Checker</div>
+            <div class="view-desc">Test how closely your listing title and tags match a target search query.</div>
+          </div>
           <label>Target Search Query:</label><input id="rkQ" value="${app.rankQuery}" />
           <label>Listing Title:</label><input id="rkT" value="${app.rankTitle}" />
           <label>Listing Tags:</label><input id="rkG" value="${app.rankTags}" />
@@ -540,12 +734,15 @@
         };
         const cur = CALENDAR[app.trendMonth] || CALENDAR["12"];
         mount.innerHTML = `
-          <div class="view-title">Seasonal Trends &amp; Launch Calendar</div>
+          <div class="view-header">
+            <div class="view-title">Seasonal Trends &amp; Launch Calendar</div>
+            <div class="view-desc">Plan listing launches ahead of peak shopping waves and grab seasonal starter tags.</div>
+          </div>
           <label>Select Target Shopping Month:</label>
           <select id="trM">${Object.keys(CALENDAR).map((m) => `<option value="${m}" ${app.trendMonth === m ? "selected" : ""}>Month ${m}</option>`).join("")}</select>
-          <div class="grid-2">
-            <div class="kpi"><div class="kpi-label">Seasonal Demand Wave</div><div class="kpi-val" style="font-size:1rem;">${cur.wave}</div></div>
-            <div class="kpi"><div class="kpi-label">Recommended Launch Lead Time</div><div class="kpi-val" style="font-size:1rem;">${cur.prep}</div></div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="kpi"><div class="kpi-label">Seasonal Demand Wave</div><div class="kpi-val" style="font-size:1.02rem;">${cur.wave}</div></div>
+            <div class="kpi"><div class="kpi-label">Recommended Launch Lead Time</div><div class="kpi-val" style="font-size:1.02rem;">${cur.prep}</div></div>
           </div>
           <div class="box">${cur.tags}</div>
           <div class="btn-row"><button class="btn btn-accent" id="cpTr" type="button">Copy Seasonal Tags</button></div>`;
@@ -577,7 +774,10 @@
           ]
         };
         mount.innerHTML = `
-          <div class="view-title">Top Seller Angles &amp; Competitor Revenue Estimator</div>
+          <div class="view-header">
+            <div class="view-title">Top Seller Angles &amp; Competitor Revenue Estimator</div>
+            <div class="view-desc">Estimate competitor gross sales volume and explore high-demand product angles.</div>
+          </div>
           <div class="grid-3">
             <div><label>Competitor Price ($):</label><input type="number" step="0.01" id="cPr" value="${app.compPrice}" /></div>
             <div><label>Estimated / Recorded Sales:</label><input type="number" id="cSa" value="${app.compSales}" /></div>
@@ -588,7 +788,7 @@
             <div class="kpi"><div class="kpi-label">Est. Views-to-Sale Rate</div><div class="kpi-val">${estConv}%</div></div>
           </div>
           <label>High-Demand Niche Angles:</label>
-          <select id="topN" style="max-width:280px;">
+          <select id="topN" style="max-width:300px;">
             <option value="digital" ${app.topNiche === "digital" ? "selected" : ""}>Digital Spreadsheets &amp; Planners</option>
             <option value="art" ${app.topNiche === "art" ? "selected" : ""}>Printable Wall Art</option>
             <option value="gifts" ${app.topNiche === "gifts" ? "selected" : ""}>Personalized Gifts</option>
@@ -607,7 +807,10 @@
       // 7. MY SHOP & LISTINGS
       if (app.view === "myshop") {
         mount.innerHTML = `
-          <div class="view-title">My Shop &amp; Listings Workspace</div>
+          <div class="view-header">
+            <div class="view-title">My Shop &amp; Listings Workspace</div>
+            <div class="view-desc">Track your shop profile, manage active/draft listings, and export a CSV backup.</div>
+          </div>
           <div class="grid-2">
             <div><label>My Shop Name:</label><input id="msN" value="${app.myShopName}" /></div>
             <div><label>My Etsy Shop ID:</label><input id="msI" value="${app.myShopId}" placeholder="e.g. 12345678" /></div>
@@ -679,7 +882,10 @@
         ].map((x) => x.replace(/\s+/g, " ").trim().slice(0, 20)))].slice(0, 13);
 
         mount.innerHTML = `
-          <div class="view-title">1-Click Tag &amp; Title Generator</div>
+          <div class="view-header">
+            <div class="view-title">1-Click Tag &amp; Title Generator</div>
+            <div class="view-desc">Generate a 140-character title and 13 &le;20-character tags from your product details.</div>
+          </div>
           <div class="grid-3">
             <div><label>Product:</label><input id="gPr" value="${app.genProduct}" /></div>
             <div><label>Target Audience:</label><input id="gAu" value="${app.genAudience}" /></div>
@@ -718,7 +924,10 @@
         const bLen = app.shopAbout.trim().length;
         const score = (tLen >= 30 && tLen <= 100 ? 35 : 15) + (aLen >= 60 ? 30 : 10) + (bLen >= 80 ? 35 : 15);
         mount.innerHTML = `
-          <div class="view-title">Shop Age &amp; Shop SEO Audit</div>
+          <div class="view-header">
+            <div class="view-title">Shop Age &amp; Shop SEO Audit</div>
+            <div class="view-desc">Check shop maturity and score your shop title, announcement, and about summary.</div>
+          </div>
           <div class="grid-2">
             <div>
               <label>Shop Opened Date:</label><input type="date" id="sDt" value="${app.shopOpened}" />
@@ -729,7 +938,7 @@
               <label>Shop About Summary (${bLen} chars):</label><textarea id="sAb" rows="2">${app.shopAbout}</textarea>
             </div>
           </div>
-          <div class="grid-2">
+          <div class="grid-2" style="margin-top:14px;">
             <div class="kpi"><div class="kpi-label">Shop Age</div><div class="kpi-val">${days} days (${(days / 365.25).toFixed(1)} yrs)</div></div>
             <div class="kpi"><div class="kpi-label">Shop SEO Score</div><div class="kpi-val">${score} / 100</div></div>
           </div>`;
@@ -745,7 +954,10 @@
         const alt = `${app.imgProduct} — ${app.imgScene} for ${app.imgPurpose}`.replace(/\s+/g, " ").trim().slice(0, 250);
         const meta = `${app.metaProduct}: ${app.metaBenefit}. ${app.metaCta}`.replace(/\s+/g, " ").trim().slice(0, 160);
         mount.innerHTML = `
-          <div class="view-title">Image Alt-Text &amp; Meta Description SEO</div>
+          <div class="view-header">
+            <div class="view-title">Image Alt-Text &amp; Meta Description SEO</div>
+            <div class="view-desc">Write accessible image alt text (&le;250 chars) and search-friendly meta descriptions (&le;160 chars).</div>
+          </div>
           <div class="grid-2">
             <div>
               <label>Image Product:</label><input id="imP" value="${app.imgProduct}" />
@@ -789,8 +1001,10 @@
           tags: activeTags
         }, null, 2);
         mount.innerHTML = `
-          <div class="view-title">Automated Listing Writer &amp; Etsy Draft Uploader</div>
-          <div class="view-desc">Generates listing copy &amp; JSON payload now; posts to your proxy endpoint once Etsy API credentials &amp; OAuth (listings_w) are live.</div>
+          <div class="view-header">
+            <div class="view-title">Automated Listing Writer &amp; Etsy Draft Uploader</div>
+            <div class="view-desc">Generate listing copy &amp; JSON now; send via proxy once your Etsy Open API v3 app &amp; OAuth token (listings_w) are active.</div>
+          </div>
           <div class="grid-2">
             <div>
               <label>Title (max 140):</label><input id="auT" maxlength="140" value="${app.autoTitle}" />
@@ -866,7 +1080,10 @@
         const maxCpc = net > 0 && conv > 0 ? net * (conv / 100) : 0;
         const roas = net > 0 ? (rev / net).toFixed(1) : "0.0";
         mount.innerHTML = `
-          <div class="view-title">Etsy Profit, Fee &amp; Max Ads CPC Calculator</div>
+          <div class="view-header">
+            <div class="view-title">Etsy Profit, Fee &amp; Max Ads CPC Calculator</div>
+            <div class="view-desc">Calculate listing/transaction/processing/offsite fees, net profit, break-even ROAS, and max CPC.</div>
+          </div>
           <div class="grid-3">
             <div><label>Item Price ($):</label><input type="number" step="0.01" id="p1" value="${app.pPrice}" /></div>
             <div><label>Shipping Charged ($):</label><input type="number" step="0.01" id="p2" value="${app.pShipIn}" /></div>
@@ -903,244 +1120,4 @@
         const pctFee = 0.065 + 0.03 + off;
         const fixed = 0.20 + 0.25 + (parseFloat(app.rCogs) || 0) + (parseFloat(app.rShip) || 0) + target;
         const saleCheckout = fixed / (1 - pctFee);
-        const listPrice = (1 - disc / 100) > 0 ? saleCheckout / (1 - disc / 100) : saleCheckout;
-        mount.innerHTML = `
-          <div class="view-title">Reverse Target-Profit &amp; Sale Discount Solver</div>
-          <div class="view-desc">Find the exact listing price to set so your net profit survives a planned Etsy sale discount.</div>
-          <div class="grid-3">
-            <div><label>Desired Net Profit ($):</label><input type="number" step="0.50" id="r1" value="${app.rTarget}" /></div>
-            <div><label>Planned Sale Discount (%):</label><input type="number" step="1" max="85" id="r2" value="${app.rDiscount}" /></div>
-            <div><label>Item Cost / COGS ($):</label><input type="number" step="0.50" id="r3" value="${app.rCogs}" /></div>
-            <div><label>Shipping Cost ($):</label><input type="number" step="0.50" id="r4" value="${app.rShip}" /></div>
-            <div><label>Offsite Ads:</label>
-              <select id="r5">
-                <option value="0" ${off === 0 ? "selected" : ""}>0%</option>
-                <option value="0.15" ${off === 0.15 ? "selected" : ""}>15%</option>
-                <option value="0.12" ${off === 0.12 ? "selected" : ""}>12%</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="kpi"><div class="kpi-label">Required Checkout Price (After ${disc}% Off)</div><div class="kpi-val">$${saleCheckout.toFixed(2)}</div></div>
-            <div class="kpi"><div class="kpi-label">Set Original List Price To</div><div class="kpi-val">$${listPrice.toFixed(2)}</div></div>
-          </div>`;
-        document.getElementById("r1").oninput = (e) => { app.rTarget = e.target.value; render(); };
-        document.getElementById("r2").oninput = (e) => { app.rDiscount = e.target.value; render(); };
-        document.getElementById("r3").oninput = (e) => { app.rCogs = e.target.value; render(); };
-        document.getElementById("r4").oninput = (e) => { app.rShip = e.target.value; render(); };
-        document.getElementById("r5").onchange = (e) => { app.rOffsite = e.target.value; render(); };
-        return;
-      }
-
-      // 14. 100-POINT LISTING SEO AUDIT
-      if (app.view === "audit") {
-        const t = app.audTitle.trim();
-        const tagArr = app.audTags.split(",").map((s) => s.trim()).filter(Boolean);
-        const d = app.audDesc.trim();
-        const c1 = t.length >= 60 && t.length <= 140;
-        const c2 = tagArr.length === 13;
-        const c3 = tagArr.length > 0 && tagArr.every((x) => x.length <= 20);
-        const c4 = d.length >= 100;
-        const score = (c1 ? 25 : 0) + (c2 ? 25 : 0) + (c3 ? 25 : 0) + (c4 ? 25 : 0);
-        mount.innerHTML = `
-          <div class="view-title">100-Point Listing SEO &amp; Mobile Preview Audit — Score: ${score}/100</div>
-          <label>Title (${t.length}/140 chars — Mobile first 40 chars: "${t.slice(0, 40)}"):</label>
-          <input id="au1" maxlength="140" value="${app.audTitle}" />
-          <label>Tags (${tagArr.length}/13 tags):</label>
-          <textarea id="au2" rows="2">${app.audTags}</textarea>
-          <label>Opening Description (${d.length} chars):</label>
-          <textarea id="au3" rows="3">${app.audDesc}</textarea>
-          <div class="audit-item"><span>Title length between 60 and 140 characters</span><span class="badge ${c1 ? "b-low" : "b-high"}">${c1 ? "PASS" : "FIX"}</span></div>
-          <div class="audit-item"><span>All 13 tag slots filled (${tagArr.length}/13)</span><span class="badge ${c2 ? "b-low" : "b-high"}">${c2 ? "PASS" : "FIX"}</span></div>
-          <div class="audit-item"><span>Every tag &le;20 characters</span><span class="badge ${c3 ? "b-low" : "b-high"}">${c3 ? "PASS" : "FIX"}</span></div>
-          <div class="audit-item"><span>Opening description &ge;100 characters</span><span class="badge ${c4 ? "b-low" : "b-high"}">${c4 ? "PASS" : "FIX"}</span></div>`;
-        document.getElementById("au1").oninput = (e) => { app.audTitle = e.target.value; render(); };
-        document.getElementById("au2").oninput = (e) => { app.audTags = e.target.value; render(); };
-        document.getElementById("au3").oninput = (e) => { app.audDesc = e.target.value; render(); };
-        return;
-      }
-
-      // 15. BUYER & REVIEW SCRIPTS
-      if (app.view === "scripts") {
-        const item = app.scrItem.trim() || "your order";
-        const shop = app.scrShop.trim() || "Our Shop";
-        const map = {
-          thanks: `Hi! Thank you for supporting ${shop} and ordering ${item}.\n\nYour files are ready under You > Purchases & Reviews in any web browser. Reply anytime if you need help getting started!\n\nBest,\n${shop}`,
-          review: `Hi! Hope you are enjoying ${item}.\n\nIf everything worked smoothly, a quick review on Etsy helps our small shop (${shop}) grow. Please message me anytime if you need assistance!\n\nThank you,\n${shop}`,
-          mobile: `Hi! Etsy's mobile app does not support direct file downloads.\n\nTo download ${item}:\n1. Open Safari or Chrome on your phone or computer.\n2. Visit etsy.com and sign in.\n3. Open You > Purchases & Reviews > Download Files.\n\nLet me know if you need anything!\n${shop}`
-        };
-        const out = map[app.scrType] || map.thanks;
-        mount.innerHTML = `
-          <div class="view-title">Buyer Follow-Up &amp; 5-Star Review Script Generator</div>
-          <div class="grid-3">
-            <div><label>Message Type:</label>
-              <select id="sc1">
-                <option value="thanks" ${app.scrType === "thanks" ? "selected" : ""}>Order Thank-You &amp; Download Guide</option>
-                <option value="review" ${app.scrType === "review" ? "selected" : ""}>Polite 5-Star Review Follow-Up</option>
-                <option value="mobile" ${app.scrType === "mobile" ? "selected" : ""}>Mobile App Download Help</option>
-              </select>
-            </div>
-            <div><label>Item Name:</label><input id="sc2" value="${app.scrItem}" /></div>
-            <div><label>Shop Name:</label><input id="sc3" value="${app.scrShop}" /></div>
-          </div>
-          <div class="box">${out}</div>
-          <div class="btn-row"><button class="btn btn-accent" id="cpScr" type="button">Copy Message</button></div>`;
-        document.getElementById("sc1").onchange = (e) => { app.scrType = e.target.value; render(); };
-        document.getElementById("sc2").oninput = (e) => { app.scrItem = e.target.value; render(); };
-        document.getElementById("sc3").oninput = (e) => { app.scrShop = e.target.value; render(); };
-        document.getElementById("cpScr").onclick = () => copyTxt(out);
-        return;
-      }
-
-      // 16. ETSY API STATUS CHECK
-      if (app.view === "apicheck") {
-        mount.innerHTML = `
-          <div class="view-title">Etsy Open API v3 Status &amp; Proxy Diagnostic</div>
-          <div class="view-desc">Current tab shows Etsy developer preview returning "Unrecognised action"; test a live proxy endpoint below once deployed.</div>
-          <label>Proxy Base URL:</label>
-          <input id="apiPr" value="${app.proxyUrl}" placeholder="https://your-worker.workers.dev" />
-          <label>Test Path:</label>
-          <input id="apiPath" value="/health" />
-          <div class="btn-row"><button class="btn btn-accent" id="pingApiBtn" type="button">Test API Connection</button></div>
-          <div class="box" id="apiResult">Status: Etsy developer registration preview returned "Unrecognised action", so live Etsy Open API v3 calls are not active yet.</div>`;
-        document.getElementById("apiPr").oninput = (e) => { app.proxyUrl = e.target.value.trim(); save(); };
-        document.getElementById("pingApiBtn").onclick = async () => {
-          const resEl = document.getElementById("apiResult");
-          const base = document.getElementById("apiPr").value.trim().replace(/\/$/, "");
-          const path = document.getElementById("apiPath").value.trim() || "/health";
-          if (!base) {
-            resEl.textContent = "Not working yet: No Proxy Base URL configured and Etsy API registration preview showed 'Unrecognised action'.";
-            return;
-          }
-          resEl.textContent = "Checking...";
-          try {
-            const resp = await fetch(`${base}${path.startsWith("/") ? path : "/" + path}`);
-            resEl.textContent = `HTTP ${resp.status}: ${(await resp.text()).slice(0, 400)}`;
-          } catch (e) {
-            resEl.textContent = `Connection failed: ${e.message}`;
-          }
-        };
-        return;
-      }
-
-      // 17. ATTRIBUTE & CATEGORY PLANNER
-      if (app.view === "attrgap") {
-        const summary = `Category: ${app.attrCategory} | Recipient: ${app.attrRecipient} | Occasion: ${app.attrOccasion} | Style: ${app.attrStyle} | Format: ${app.attrFormat}`;
-        mount.innerHTML = `
-          <div class="view-title">Attribute &amp; Category Slot Planner</div>
-          <div class="view-desc">Map structured listing attributes so your 13 tags focus on multi-word search phrases instead of repeating basic attributes.</div>
-          <div class="grid-2">
-            <div>
-              <label>Category Path:</label><input id="at1" value="${app.attrCategory}" />
-              <label>Recipient / Buyer:</label><input id="at2" value="${app.attrRecipient}" />
-              <label>Occasion:</label><input id="at3" value="${app.attrOccasion}" />
-            </div>
-            <div>
-              <label>Style / Aesthetic:</label><input id="at4" value="${app.attrStyle}" />
-              <label>File / Material Format:</label><input id="at5" value="${app.attrFormat}" />
-            </div>
-          </div>
-          <div class="box">${summary}</div>
-          <div class="btn-row"><button class="btn btn-accent btn-sm" id="cpAttr" type="button">Copy Attribute Summary</button></div>`;
-        document.getElementById("at1").oninput = (e) => { app.attrCategory = e.target.value; render(); };
-        document.getElementById("at2").oninput = (e) => { app.attrRecipient = e.target.value; render(); };
-        document.getElementById("at3").oninput = (e) => { app.attrOccasion = e.target.value; render(); };
-        document.getElementById("at4").oninput = (e) => { app.attrStyle = e.target.value; render(); };
-        document.getElementById("at5").oninput = (e) => { app.attrFormat = e.target.value; render(); };
-        document.getElementById("cpAttr").onclick = () => copyTxt(summary);
-        return;
-      }
-
-      // 18. LISTING RECENCY & RENEWAL SCHEDULER
-      if (app.view === "recency") {
-        const listed = new Date(app.lastListedDate + "T00:00:00");
-        const ageDays = isNaN(listed.getTime()) ? 0 : Math.max(0, Math.floor((new Date() - listed) / 86400000));
-        const cycle = Math.max(7, parseInt(app.renewalCycleDays, 10) || 30);
-        const dueIn = cycle - ageDays;
-        mount.innerHTML = `
-          <div class="view-title">Listing Recency &amp; Renewal Cycle Tracker</div>
-          <div class="view-desc">Track listing age since creation or renewal so you can time content updates or renewals intentionally.</div>
-          <div class="grid-2">
-            <div><label>Last Published / Renewed Date:</label><input type="date" id="rcD" value="${app.lastListedDate}" /></div>
-            <div><label>Review / Renewal Check Cycle (Days):</label><input type="number" min="7" max="120" id="rcC" value="${app.renewalCycleDays}" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="kpi"><div class="kpi-label">Listing Age</div><div class="kpi-val">${ageDays} days</div></div>
-            <div class="kpi"><div class="kpi-label">Next Check Status</div><div class="kpi-val">${dueIn <= 0 ? "Review Due" : `In ${dueIn} days`}</div></div>
-          </div>`;
-        document.getElementById("rcD").onchange = (e) => { app.lastListedDate = e.target.value; render(); };
-        document.getElementById("rcC").oninput = (e) => { app.renewalCycleDays = e.target.value; render(); };
-        return;
-      }
-
-      // 19. TAG DIVERSITY & WORD REPETITION CHECKER
-      if (app.view === "diversity") {
-        const arr = app.divInput.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-        const wordCounts = {};
-        arr.forEach((tag) => tag.split(/\s+/).forEach((w) => {
-          const clean = w.replace(/[^a-z0-9]/g, "");
-          if (clean.length > 2) wordCounts[clean] = (wordCounts[clean] || 0) + 1;
-        }));
-        const repeatedWords = Object.entries(wordCounts).filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]);
-        mount.innerHTML = `
-          <div class="view-title">Tag Diversity &amp; Repeated Word Analyzer</div>
-          <div class="view-desc">Spot words repeated across multiple tags so you can diversify phrases and cover more buyer terms.</div>
-          <label>Tags to Analyze (comma-separated):</label>
-          <textarea id="dvIn" rows="3">${app.divInput}</textarea>
-          <div class="grid-2">
-            <div class="kpi"><div class="kpi-label">Tags Entered</div><div class="kpi-val">${arr.length}</div></div>
-            <div class="kpi"><div class="kpi-label">Repeated Words (&gt;1x)</div><div class="kpi-val">${repeatedWords.length}</div></div>
-          </div>
-          <div class="box">${repeatedWords.length ? "Repeated words: " + repeatedWords.map(([w, c]) => `${w} (${c}x)`).join(", ") : "Great variety — no words repeated across multiple tags."}</div>`;
-        document.getElementById("dvIn").oninput = (e) => { app.divInput = e.target.value; render(); };
-        return;
-      }
-
-      // 20. BUNDLE / MULTI-PACK MARGIN SIMULATOR
-      if (app.view === "bundles") {
-        const sPrice = parseFloat(app.bunSinglePrice) || 0;
-        const sCogs = parseFloat(app.bunSingleCogs) || 0;
-        const pack = Math.max(2, parseInt(app.bunPackSize, 10) || 2);
-        const disc = Math.min(70, Math.max(0, parseFloat(app.bunPackDiscount) || 0));
-
-        const singleFees = 0.20 + sPrice * 0.065 + (sPrice * 0.03 + 0.25);
-        const singleNet = sPrice - singleFees - sCogs;
-
-        const bundleGross = sPrice * pack;
-        const bundlePrice = bundleGross * (1 - disc / 100);
-        const bundleFees = 0.20 + bundlePrice * 0.065 + (bundlePrice * 0.03 + 0.25);
-        const bundleNet = bundlePrice - bundleFees - (sCogs * pack);
-
-        mount.innerHTML = `
-          <div class="view-title">Bundle / Multi-Pack Margin Simulator</div>
-          <div class="view-desc">Compare net profit on a single item sale vs. a discounted multi-item bundle (saving on per-order fixed fees).</div>
-          <div class="grid-2">
-            <div>
-              <label>Single Item Price ($):</label><input type="number" step="0.50" id="bnP" value="${app.bunSinglePrice}" />
-              <label>Single Item Cost / COGS ($):</label><input type="number" step="0.50" id="bnC" value="${app.bunSingleCogs}" />
-            </div>
-            <div>
-              <label>Bundle Pack Size (Items):</label><input type="number" min="2" max="20" id="bnK" value="${app.bunPackSize}" />
-              <label>Bundle Discount (%):</label><input type="number" min="0" max="70" id="bnD" value="${app.bunPackDiscount}" />
-            </div>
-          </div>
-          <div class="grid-3">
-            <div class="kpi"><div class="kpi-label">Single Item Net Profit</div><div class="kpi-val">$${singleNet.toFixed(2)}</div></div>
-            <div class="kpi"><div class="kpi-label">Bundle Price (${pack}x @ -${disc}%)</div><div class="kpi-val">$${bundlePrice.toFixed(2)}</div></div>
-            <div class="kpi"><div class="kpi-label">Bundle Net Profit</div><div class="kpi-val">$${bundleNet.toFixed(2)}</div></div>
-          </div>`;
-        document.getElementById("bnP").oninput = (e) => { app.bunSinglePrice = e.target.value; render(); };
-        document.getElementById("bnC").oninput = (e) => { app.bunSingleCogs = e.target.value; render(); };
-        document.getElementById("bnK").oninput = (e) => { app.bunPackSize = e.target.value; render(); };
-        document.getElementById("bnD").oninput = (e) => { app.bunPackDiscount = e.target.value; render(); };
-      }
-    }
-
-    document.querySelectorAll(".tab").forEach((b) => b.onclick = () => { app.view = b.dataset.v; render(); });
-    document.getElementById("cpVaultBtn").onclick = () => copyTxt(app.tags.join(", "));
-    document.getElementById("resetBtn").onclick = () => { localStorage.removeItem(STORE); location.reload(); };
-
-    render();
-  </script>
-</body>
-</html>
+        const listPrice = (1 - disc / 100) > 0 ? saleCheckout / (1 - disc / 100) : saleCheckout
