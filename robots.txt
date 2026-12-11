@@ -1,3 +1,4 @@
+# Public single-page app; keep the page and its resources crawlable.
 User-agent: *
 Allow: /
 

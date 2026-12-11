@@ -6,20 +6,20 @@
   <title>RankCraft — 20-in-1 Etsy SEO, Keyword, Profit, Shop &amp; Auto-Upload Suite</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --muted: #64748b;
-      --accent: #ea580c;
-      --accent-hover: #c2410c;
-      --accent-soft: #fff7ed;
-      --accent-border: #fdba74;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --bg: #f6f2e9;
+      --surface: #fffefa;
+      --surface-alt: #f7f4ed;
+      --border: #e7dfd2;
+      --border-strong: #d5cabc;
+      --text: #303229;
+      --text-secondary: #606257;
+      --muted: #77786d;
+      --accent: #b5523d;
+      --accent-hover: #923d2d;
+      --accent-soft: #faeee7;
+      --accent-border: #e5c4b8;
+      --shadow-sm: 0 2px 6px rgba(63, 49, 33, 0.04);
+      --shadow-md: 0 8px 24px rgba(63, 49, 33, 0.07);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -309,6 +309,330 @@
       display: none;
       z-index: 99;
     }
+
+    body {
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 32px;
+    }
+    header {
+      background: rgba(255, 254, 250, 0.96);
+      border-bottom-color: var(--border);
+      padding: 16px 28px;
+      box-shadow: none;
+    }
+    .head-inner, .container, footer { max-width: 1480px; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #52705c;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+    }
+    .brand { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; }
+    .sub { margin-top: 2px; }
+    .container { margin-top: 28px; }
+    .tool-browser {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 0 16px;
+    }
+    .tool-browser-copy { min-width: 220px; }
+    .tool-eyebrow {
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .tool-browser h1 {
+      margin-top: 2px;
+      font: 600 1.65rem/1.2 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+    }
+    .tool-browser-copy p {
+      margin-top: 5px;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+    .tool-filters {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .tool-search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .tool-search {
+      width: min(280px, 48vw);
+      padding: 10px 13px;
+      background: var(--surface);
+      border-color: var(--border-strong);
+      border-radius: 10px;
+    }
+    .tool-count {
+      min-width: 90px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      text-align: right;
+    }
+    .favorites-filter[aria-pressed="true"] {
+      background: #52705c;
+      border-color: #52705c;
+      color: #fff;
+    }
+    .nav-groups {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-group {
+      border-color: var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-group-title {
+      color: #52705c;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      min-height: 2em;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tool-entry {
+      display: flex;
+      min-width: 0;
+      align-items: stretch;
+      gap: 3px;
+    }
+    .tab {
+      flex: 1;
+      min-width: 0;
+      min-height: 39px;
+      padding: 7px 8px;
+      background: var(--surface-alt);
+      border-color: transparent;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      line-height: 1.35;
+      text-align: left;
+    }
+    .tab:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+    }
+    .tab.active {
+      background: #52705c;
+      border-color: #52705c;
+      color: #fff;
+      box-shadow: none;
+    }
+    .tool-favorite {
+      width: 30px;
+      flex: 0 0 30px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: #a09a8e;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .tool-favorite:hover,
+    .tool-favorite[aria-pressed="true"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .nav-group[hidden], .tool-entry[hidden] { display: none !important; }
+    .view {
+      border-color: var(--border);
+      border-radius: 16px;
+      padding: clamp(18px, 3vw, 30px);
+      box-shadow: var(--shadow-md);
+    }
+    .keyword-search-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .keyword-dashboard {
+      display: grid;
+      grid-template-columns: minmax(210px, 0.85fr) minmax(320px, 1.8fr) minmax(210px, 0.85fr);
+      gap: 12px;
+    }
+    .keyword-panel {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid #e1e9e5;
+      border-radius: 14px;
+      background: #f2f6f4;
+    }
+    .keyword-panel-title {
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .keyword-metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      border-top: 1px solid #dfe7e3;
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+    }
+    .keyword-metric:first-of-type { border-top: 0; }
+    .keyword-metric strong {
+      color: #52705c;
+      font-size: 0.8rem;
+      text-align: right;
+    }
+    .keyword-metric .unavailable { color: #77786d; font-weight: 600; }
+    .keyword-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+    .keyword-chart-empty {
+      display: grid;
+      min-height: 150px;
+      place-content: center;
+      border: 1px dashed #cbd9d1;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .keyword-chart-empty strong {
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+    .keyword-country-empty {
+      display: grid;
+      min-height: 150px;
+      align-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.79rem;
+    }
+    .keyword-source-note {
+      margin: 14px 0 18px;
+      padding: 11px 13px;
+      border-left: 3px solid #52705c;
+      border-radius: 0 8px 8px 0;
+      background: #f2f6f4;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+    .keyword-results-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+    .keyword-results-heading h2 {
+      font: 600 1.1rem Georgia, "Times New Roman", serif;
+    }
+    .keyword-results-heading span { color: var(--muted); font-size: 0.76rem; }
+    .keyword-table-wrap { overflow-x: auto; }
+    .keyword-table { min-width: 620px; margin-top: 0; }
+    .keyword-table th { white-space: nowrap; }
+    .keyword-table td { vertical-align: middle; }
+    .keyword-source-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e8f0eb;
+      color: #42604c;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .keyword-empty-row {
+      padding: 22px 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .view-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+    .view-desc { line-height: 1.65; }
+    .nav-group, .view, .kpi, .box, .audit-item { border-radius: 12px; }
+    input, textarea, select {
+      border-color: var(--border-strong);
+      border-radius: 9px;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(181, 82, 61, 0.13);
+    }
+    .btn { border-radius: 9px; }
+    .tab:focus-visible, .tool-favorite:focus-visible, .btn:focus-visible,
+    input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(82, 112, 92, 0.38);
+      outline-offset: 2px;
+    }
+    footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 1120px) {
+      .nav-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      header { padding: 12px 16px; }
+      .container { margin-top: 20px; padding: 0 14px; }
+      .keyword-dashboard { grid-template-columns: 1fr; }
+      .keyword-country-empty { min-height: 90px; }
+      .keyword-search-form { grid-template-columns: 1fr; }
+      .tool-browser { align-items: stretch; flex-direction: column; gap: 12px; }
+      .tool-filters { display: grid; grid-template-columns: 1fr auto; }
+      .tool-search { width: 100%; }
+      .tool-count { grid-column: 1 / -1; text-align: left; }
+      .nav-groups { grid-template-columns: 1fr; }
+      .nav-group-title { min-height: 0; }
+      .head-actions { justify-content: flex-start; }
+      footer { padding: 18px 14px; }
+    }
+    @media (max-width: 390px) {
+      .brand { font-size: 1.1rem; }
+      .sub { max-width: 230px; }
+      .tabs { grid-template-columns: 1fr; }
+      .tool-filters { grid-template-columns: 1fr; }
+      .tool-count { grid-column: auto; }
+    }
   </style>
 </head>
 <body>
@@ -318,7 +642,7 @@
         <div class="brand-mark">R</div>
         <div>
           <div class="brand">Rank<span>Craft</span> &middot; 20-in-1 Etsy Seller Suite</div>
-          <div class="sub">Keywords, KD, SEO Audit, Profit &amp; CPC, Bundle Pricing, Scripts &amp; Draft Builder</div>
+          <div class="sub">Keyword Research, SEO Audits, Profit &amp; CPC, Bundle Pricing, Scripts &amp; Draft Builder</div>
         </div>
       </div>
       <div class="head-actions">
@@ -330,11 +654,24 @@
   </header>
 
   <main class="container">
+    <section class="tool-browser" aria-labelledby="workspaceTitle">
+      <div class="tool-browser-copy">
+        <span class="tool-eyebrow">A calmer seller workspace</span>
+        <h1 id="workspaceTitle">Your Etsy toolkit</h1>
+        <p>Pick a task, work at your own pace, and keep your shop details close.</p>
+      </div>
+      <div class="tool-filters">
+        <label class="tool-search-label" for="toolSearch">Search the seller tools</label>
+        <input class="tool-search" id="toolSearch" type="search" placeholder="Find one of the 20 tools..." autocomplete="off" />
+        <button class="btn favorites-filter" id="favoritesFilter" type="button" aria-pressed="false">☆ Favorites</button>
+        <span class="tool-count" id="toolCount" aria-live="polite">20 tools</span>
+      </div>
+    </section>
     <nav class="nav-groups" aria-label="Etsy Seller Tools">
       <div class="nav-group">
         <div class="nav-group-title">Keywords &amp; Market Research</div>
         <div class="tabs">
-          <button class="tab active" data-v="kwkd" type="button">1. Keyword &amp; KD</button>
+          <button class="tab active" data-v="kwkd" type="button">1. Keyword Explorer</button>
           <button class="tab" data-v="bulk" type="button">2. Bulk Keywords</button>
           <button class="tab" data-v="gap" type="button">3. Keyword Gap</button>
           <button class="tab" data-v="rank" type="button">4. Rank Checker</button>
@@ -391,6 +728,7 @@
 
   <script>
     const STORE = "rankcraft_20_light_v1";
+    const FAVORITES_STORE = "rankcraft_tool_favorites_v1";
     const app = {
       view: "kwkd",
       seed: "wedding budget",
@@ -473,7 +811,12 @@
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (saved) Object.assign(app, saved);
+      if (saved) {
+        Object.assign(app, saved);
+        app.kwRows = Array.isArray(saved.kwRows)
+          ? saved.kwRows.filter((row) => row && row.source === "Google Shopping autocomplete" && typeof row.phrase === "string")
+          : [];
+      }
     } catch (_) {}
 
     function save() {
@@ -494,23 +837,11 @@
       navigator.clipboard.writeText(String(val)).then(() => toast("Copied to clipboard!"));
     }
 
-    function estimateKD(phrase, seed) {
-      const words = phrase.trim().split(/\s+/).filter(Boolean);
-      let kd = phrase.trim() === seed.trim() ? 85 : 70;
-      if (words.length >= 3) kd -= 20;
-      if (words.length >= 4) kd -= 14;
-      const spec = ["template", "printable", "tracker", "checklist", "spreadsheet", "canva", "excel", "sheets", "svg", "bundle"];
-      if (spec.some((m) => phrase.includes(m))) kd -= 10;
-      kd = Math.max(15, Math.min(95, kd));
-      const tier = kd <= 38 ? "LOW" : kd <= 65 ? "MED" : "HIGH";
-      return { kd, tier };
-    }
-
     function fetchSuggest(q) {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
         const cb = "ac_" + Math.random().toString(36).slice(2);
         const sc = document.createElement("script");
-        const tm = setTimeout(() => { cleanup(); resolve([]); }, 2000);
+        const tm = setTimeout(() => { cleanup(); reject(new Error("Autocomplete request timed out.")); }, 5000);
         function cleanup() {
           clearTimeout(tm);
           delete window[cb];
@@ -518,10 +849,14 @@
         }
         window[cb] = (res) => {
           cleanup();
-          resolve(Array.isArray(res) && Array.isArray(res[1]) ? res[1].map((x) => String(x).toLowerCase().trim()) : []);
+          if (Array.isArray(res) && Array.isArray(res[1])) {
+            resolve(res[1].map((x) => String(x).toLowerCase().trim()).filter(Boolean));
+          } else {
+            reject(new Error("Autocomplete returned an unexpected response."));
+          }
         };
         sc.src = `https://suggestqueries.google.com/complete/search?client=firefox&ds=sh&q=${encodeURIComponent(q)}&callback=${cb}`;
-        sc.onerror = () => { cleanup(); resolve([]); };
+        sc.onerror = () => { cleanup(); reject(new Error("Could not reach Google Shopping autocomplete.")); };
         document.body.appendChild(sc);
       });
     }
@@ -554,81 +889,117 @@
       if (clrBtn) clrBtn.onclick = () => { app.tags = []; render(); toast("Vault cleared"); };
     }
 
+    let kwSearchMessage = "";
+
     function render() {
       save();
       document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.v === app.view));
       const mount = document.getElementById("viewMount");
 
-      // 1. KEYWORD & LOW/HIGH KD
+      // 1. KEYWORD RESEARCH
       if (app.view === "kwkd") {
-        const list = app.kwRows.filter((r) => app.kdFilter === "all" || r.tier.toLowerCase() === app.kdFilter);
+        const suggestions = app.kwRows.filter((row) => row.source === "Google Shopping autocomplete");
+        const tagReadyCount = suggestions.filter((row) => row.phrase.length <= 20).length;
+        const longPhraseCount = suggestions.filter((row) => row.phrase.trim().split(/\s+/).length >= 3).length;
+        const emptyMessage = kwSearchMessage || "Search to load live autocomplete suggestions. Etsy search-volume metrics are not available here.";
+        const etsySearchUrl = `https://www.etsy.com/search?q=${encodeURIComponent(app.seed)}`;
         mount.innerHTML = `
           <div class="view-header">
-            <div class="view-title">Keyword Search &amp; Low / High KD</div>
-            <div class="view-desc">Discover buyer phrases and separate Low-KD long-tail tags from High-KD competitive terms.</div>
+            <div class="view-title">Keyword Explorer</div>
+            <div class="view-desc">Explore real autocomplete phrases, check Etsy search results directly, and keep keyword metrics honest.</div>
           </div>
-          <div class="row">
-            <input id="seedIn" value="${app.seed}" placeholder="Enter seed keyword..." />
-            <button class="btn btn-accent" id="kwGo" type="button">Search</button>
+          <div class="keyword-search-form">
+            <input id="seedIn" value="${escapeHtml(app.seed)}" placeholder="Enter a product or keyword..." aria-label="Keyword to research" />
+            <button class="btn btn-accent" id="kwGo" type="button">Find suggestions</button>
+          </div>
+          <div class="keyword-dashboard">
+            <section class="keyword-panel" aria-label="Keyword summary">
+              <div class="keyword-panel-title">Suggestion Summary</div>
+              <div class="keyword-metric"><span>Suggestions found</span><strong>${suggestions.length}</strong></div>
+              <div class="keyword-metric"><span>Fit Etsy's 20-character tag limit</span><strong>${tagReadyCount}</strong></div>
+              <div class="keyword-metric"><span>3+ word phrases</span><strong>${longPhraseCount}</strong></div>
+              <p class="keyword-note">These are counts from the returned suggestions, not estimates of buyer demand or ranking difficulty.</p>
+            </section>
+            <section class="keyword-panel" aria-label="Etsy search metrics">
+              <div class="keyword-panel-title">Etsy Search Data</div>
+              <div class="keyword-chart-empty">
+                <strong>Search volume &amp; trend unavailable</strong>
+                <span>Etsy does not provide keyword-level volume, clicks, or CTR in its API.</span>
+              </div>
+              <p class="keyword-note">Open Etsy to inspect current public search results for this phrase.</p>
+              <a class="btn btn-sm" href="${etsySearchUrl}" target="_blank" rel="noopener noreferrer">View Etsy search results</a>
+            </section>
+            <section class="keyword-panel" aria-label="Searchers by country">
+              <div class="keyword-panel-title">Searchers by Country</div>
+              <div class="keyword-country-empty">
+                <strong>Country breakdown unavailable</strong>
+                <span>Etsy does not publish this keyword-level audience data.</span>
+              </div>
+              <p class="keyword-note">No country percentages are shown because no verified source is connected.</p>
+            </section>
+          </div>
+          <div class="keyword-source-note"><strong>Data source:</strong> Suggestions come from Google Shopping autocomplete, not Etsy. Etsy search volume, clicks, CTR, trends, and country split are not available from this tool. We do not invent those figures.</div>
+          <div class="keyword-results-heading">
+            <h2>Suggestions related to “${escapeHtml(app.seed)}”</h2>
+            <span>${suggestions.length} suggestions · Google Shopping autocomplete</span>
+          </div>
+          <div class="keyword-table-wrap">
+            <table class="keyword-table">
+              <thead><tr><th>Keyword phrase</th><th>Characters</th><th>Source</th><th>Etsy search data</th><th>Action</th></tr></thead>
+              <tbody>
+                ${suggestions.map((row, idx) => `
+                  <tr>
+                    <td><strong>${escapeHtml(row.phrase)}</strong></td>
+                    <td>${row.phrase.length}/20</td>
+                    <td><span class="keyword-source-badge">Google Shopping</span></td>
+                    <td><a href="https://www.etsy.com/search?q=${encodeURIComponent(row.phrase)}" target="_blank" rel="noopener noreferrer">View listings</a></td>
+                    <td><button class="btn btn-sm" data-addkw="${idx}" type="button" ${row.phrase.length > 20 || app.tags.includes(row.phrase) ? "disabled" : ""}>${row.phrase.length > 20 ? "Too long" : app.tags.includes(row.phrase) ? "Saved" : "+ Tag"}</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan="5" class="keyword-empty-row">${escapeHtml(emptyMessage)}</td></tr>`}
+              </tbody>
+            </table>
           </div>
           <div class="btn-row">
-            <button class="btn btn-sm ${app.kdFilter === "all" ? "btn-accent" : ""}" data-kf="all" type="button">All</button>
-            <button class="btn btn-sm ${app.kdFilter === "low" ? "btn-accent" : ""}" data-kf="low" type="button">Low KD</button>
-            <button class="btn btn-sm ${app.kdFilter === "high" ? "btn-accent" : ""}" data-kf="high" type="button">High KD</button>
-            <button class="btn btn-sm" id="cpLow13" type="button">Copy Top 13 Low-KD (&le;20c)</button>
-            <button class="btn btn-sm" id="fillLow13" type="button">Fill Vault with Low-KD</button>
+            <button class="btn btn-sm" id="cpSuggested" type="button" ${suggestions.length ? "" : "disabled"}>Copy suggestions</button>
           </div>
-          <table>
-            <thead><tr><th>Keyword</th><th>Chars</th><th>KD</th><th>Level</th><th>Vault</th></tr></thead>
-            <tbody>
-              ${list.map((r, idx) => `
-                <tr>
-                  <td><strong>${r.phrase}</strong></td>
-                  <td>${r.phrase.length}/20</td>
-                  <td>${r.kd}</td>
-                  <td><span class="badge ${r.tier === "LOW" ? "b-low" : r.tier === "MED" ? "b-mid" : "b-high"}">${r.tier}</span></td>
-                  <td><button class="btn btn-sm" data-addkw="${idx}" type="button">+ Tag</button></td>
-                </tr>
-              `).join("") || `<tr><td colspan="5" class="sub">Click Search to load keyword rows.</td></tr>`}
-            </tbody>
-          </table>
           ${vaultSectionHtml()}`;
 
         const run = async () => {
           const s = document.getElementById("seedIn").value.trim().toLowerCase();
           if (!s) return toast("Enter a seed keyword");
           app.seed = s;
-          const batches = await Promise.all([s, `${s} template`, `${s} printable`, `${s} digital`, `${s} gift`, `${s} a`, `${s} b`, `${s} c`].map(fetchSuggest));
-          let pool = batches.flat();
-          if (pool.length < 4) pool = [s, `${s} template`, `${s} printable`, `${s} digital`, `${s} gift`, `${s} tracker`, `custom ${s}`, `${s} bundle`, `${s} checklist`, `minimalist ${s}`];
-          const seen = new Set();
           app.kwRows = [];
-          pool.forEach((p) => {
-            const clean = p.replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ").trim();
-            if (clean && !seen.has(clean)) {
-              seen.add(clean);
-              const k = estimateKD(clean, s);
-              app.kwRows.push({ phrase: clean, kd: k.kd, tier: k.tier });
-            }
+          kwSearchMessage = "Loading Google Shopping autocomplete suggestions…";
+          render();
+          const queries = [s, `${s} template`, `${s} printable`, `${s} digital`, `${s} gift`, `${s} a`, `${s} b`, `${s} c`];
+          const results = await Promise.allSettled(queries.map(fetchSuggest));
+          const failedCount = results.filter((result) => result.status === "rejected").length;
+          const pool = results.flatMap((result) => result.status === "fulfilled" ? result.value : []);
+          const seen = new Set();
+          app.kwRows = pool.flatMap((phrase) => {
+            const clean = phrase.replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ").trim();
+            if (!clean || seen.has(clean)) return [];
+            seen.add(clean);
+            return [{ phrase: clean, source: "Google Shopping autocomplete" }];
           });
+          if (!app.kwRows.length) {
+            kwSearchMessage = failedCount
+              ? "Autocomplete could not be reached. Check your connection and try again."
+              : "No suggestions were returned for this search. Try another phrase.";
+          } else {
+            kwSearchMessage = failedCount
+              ? "Some autocomplete requests failed; these results may be incomplete."
+              : "";
+          }
           render();
         };
         document.getElementById("kwGo").onclick = run;
         document.getElementById("seedIn").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); run(); } };
-        mount.querySelectorAll("[data-kf]").forEach((b) => b.onclick = () => { app.kdFilter = b.dataset.kf; render(); });
-        document.getElementById("cpLow13").onclick = () => copyTxt(app.kwRows.filter((r) => r.tier === "LOW" && r.phrase.length <= 20).slice(0, 13).map((r) => r.phrase).join(", "));
-        document.getElementById("fillLow13").onclick = () => {
-          const picks = app.kwRows.filter((r) => r.tier === "LOW" && r.phrase.length <= 20).map((r) => r.phrase);
-          for (const p of picks) {
-            if (app.tags.length >= 13) break;
-            if (!app.tags.includes(p)) app.tags.push(p);
-          }
-          render();
-          toast("Added Low-KD tags to Vault");
-        };
+        document.getElementById("cpSuggested").onclick = () => copyTxt(suggestions.map((row) => row.phrase).join(", "));
         mount.querySelectorAll("[data-addkw]").forEach((b) => b.onclick = () => {
-          const item = list[Number(b.dataset.addkw)].phrase;
+          const item = suggestions[Number(b.dataset.addkw)].phrase;
           if (app.tags.length >= 13) return toast("13-Tag Vault full");
+          if (item.length > 20) return toast("Etsy tags must be 20 characters or fewer");
           if (!app.tags.includes(item)) { app.tags.push(item); render(); toast(`Saved "${item}"`); }
         });
         bindVaultActions();
@@ -639,23 +1010,22 @@
       if (app.view === "bulk") {
         const lines = app.bulkRaw.split(/[\n,]+/).map((s) => s.replace(/\s+/g, " ").trim().toLowerCase()).filter(Boolean);
         const unique = [...new Set(lines)];
-        const analyzed = unique.map((k) => ({ k, ...estimateKD(k, k) }));
         mount.innerHTML = `
           <div class="view-header">
             <div class="view-title">Bulk Keyword Analyzer</div>
-            <div class="view-desc">Paste dozens of keywords at once to deduplicate, check 20-character tag limits, and score KD.</div>
+            <div class="view-desc">Paste keywords to deduplicate and check Etsy's 20-character tag limit. Search demand and ranking difficulty are not estimated.</div>
           </div>
           <label>Paste Keywords (one per line or comma-separated):</label>
           <textarea id="bulkTa" rows="5">${app.bulkRaw}</textarea>
           <div class="grid-3">
             <div class="kpi"><div class="kpi-label">Unique Keywords</div><div class="kpi-val">${unique.length}</div></div>
             <div class="kpi"><div class="kpi-label">Valid &le;20-Char Tags</div><div class="kpi-val">${unique.filter((x) => x.length <= 20).length}</div></div>
-            <div class="kpi"><div class="kpi-label">Low-KD Count</div><div class="kpi-val">${analyzed.filter((x) => x.tier === "LOW").length}</div></div>
+            <div class="kpi"><div class="kpi-label">Over 20 Characters</div><div class="kpi-val">${unique.filter((x) => x.length > 20).length}</div></div>
           </div>
           <div class="btn-row"><button class="btn btn-accent" id="cpBulkValid" type="button">Copy All &le;20-Char Keywords</button></div>
           <table>
-            <thead><tr><th>Keyword</th><th>Length</th><th>Est. KD</th><th>Tag Fit</th></tr></thead>
-            <tbody>${analyzed.map((x) => `<tr><td>${x.k}</td><td>${x.k.length}</td><td>${x.kd} (${x.tier})</td><td>${x.k.length <= 20 ? "Yes" : "Too Long"}</td></tr>`).join("")}</tbody>
+            <thead><tr><th>Keyword</th><th>Length</th><th>Tag Fit</th></tr></thead>
+            <tbody>${unique.map((keyword) => `<tr><td>${escapeHtml(keyword)}</td><td>${keyword.length}</td><td>${keyword.length <= 20 ? "Yes" : "Too Long"}</td></tr>`).join("")}</tbody>
           </table>`;
         document.getElementById("bulkTa").oninput = (e) => { app.bulkRaw = e.target.value; render(); };
         document.getElementById("cpBulkValid").onclick = () => copyTxt(unique.filter((x) => x.length <= 20).join(", "));
@@ -1428,6 +1798,100 @@
       })[char]);
     }
 
+    const favoriteIds = new Set();
+    const navButtons = [...document.querySelectorAll(".tab")];
+    try {
+      const savedFavorites = JSON.parse(localStorage.getItem(FAVORITES_STORE) || "[]");
+      if (Array.isArray(savedFavorites)) {
+        savedFavorites.forEach((id) => {
+          if (navButtons.some((button) => button.dataset.v === id)) favoriteIds.add(id);
+        });
+      }
+    } catch (error) {
+      console.warn("Could not load saved tool favorites.", error);
+    }
+
+    function updateToolNavigation() {
+      const query = document.getElementById("toolSearch").value.trim().toLowerCase();
+      const favoritesOnly = document.getElementById("favoritesFilter").getAttribute("aria-pressed") === "true";
+      let visibleCount = 0;
+
+      document.querySelectorAll(".nav-group").forEach((group) => {
+        let groupCount = 0;
+        group.querySelectorAll(".tool-entry").forEach((entry) => {
+          const button = entry.querySelector(".tab");
+          const matchesQuery = `${button.textContent} ${group.querySelector(".nav-group-title").textContent}`.toLowerCase().includes(query);
+          const visible = matchesQuery && (!favoritesOnly || favoriteIds.has(button.dataset.v));
+          entry.hidden = !visible;
+          if (visible) {
+            groupCount += 1;
+            visibleCount += 1;
+          }
+        });
+        group.hidden = groupCount === 0;
+      });
+
+      document.getElementById("toolCount").textContent = query || favoritesOnly
+        ? `${visibleCount} of ${navButtons.length} tools`
+        : `${navButtons.length} tools`;
+    }
+
+    navButtons.forEach((button) => {
+      const entry = document.createElement("div");
+      entry.className = "tool-entry";
+      button.parentNode.insertBefore(entry, button);
+      entry.appendChild(button);
+
+      const favorite = document.createElement("button");
+      const toolName = button.textContent.replace(/^\d+\.\s*/, "").trim();
+      favorite.className = "tool-favorite";
+      favorite.type = "button";
+      favorite.dataset.favorite = button.dataset.v;
+      favorite.setAttribute("aria-label", `${favoriteIds.has(button.dataset.v) ? "Remove" : "Add"} ${toolName} ${favoriteIds.has(button.dataset.v) ? "from" : "to"} favorites`);
+      favorite.setAttribute("aria-pressed", String(favoriteIds.has(button.dataset.v)));
+      favorite.textContent = favoriteIds.has(button.dataset.v) ? "★" : "☆";
+      favorite.addEventListener("click", () => {
+        const id = button.dataset.v;
+        if (favoriteIds.has(id)) favoriteIds.delete(id);
+        else favoriteIds.add(id);
+        try {
+          localStorage.setItem(FAVORITES_STORE, JSON.stringify([...favoriteIds]));
+        } catch (error) {
+          console.warn("Could not save tool favorites.", error);
+          toast("Favorites could not be saved in this browser");
+        }
+        const isFavorite = favoriteIds.has(id);
+        favorite.textContent = isFavorite ? "★" : "☆";
+        favorite.setAttribute("aria-pressed", String(isFavorite));
+        favorite.setAttribute("aria-label", `${isFavorite ? "Remove" : "Add"} ${toolName} ${isFavorite ? "from" : "to"} favorites`);
+        updateToolNavigation();
+      });
+      entry.appendChild(favorite);
+    });
+
+    document.getElementById("toolSearch").addEventListener("input", updateToolNavigation);
+    document.getElementById("favoritesFilter").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const pressed = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!pressed));
+      button.textContent = pressed ? "☆ Favorites" : "★ Favorites";
+      updateToolNavigation();
+    });
+    document.addEventListener("keydown", (event) => {
+      const target = event.target;
+      const isEditing = target instanceof HTMLElement && (
+        target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+      );
+      if (event.key === "/" && !isEditing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        document.getElementById("toolSearch").focus();
+      } else if (event.key === "Escape" && target.id === "toolSearch") {
+        target.value = "";
+        updateToolNavigation();
+        target.blur();
+      }
+    });
+
     document.querySelectorAll(".tab").forEach((button) => {
       button.addEventListener("click", () => {
         app.view = button.dataset.v;
@@ -1442,6 +1906,7 @@
     document.getElementById("footerResetVault").addEventListener("click", (event) => {
       event.preventDefault();
       app.tags = [];
+      updateToolNavigation();
       render();
       toast("Vault cleared");
     });
