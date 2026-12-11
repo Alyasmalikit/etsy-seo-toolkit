@@ -231,6 +231,11 @@
       font-size: 0.86rem;
       color: var(--text);
     }
+    .helper {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
     .audit-item {
       display: flex;
       justify-content: space-between;
@@ -354,7 +359,7 @@
         <div class="tabs">
           <button class="tab" data-v="profit" type="button">12. Profit &amp; Ads CPC</button>
           <button class="tab" data-v="reverse" type="button">13. Target Price &amp; Sale</button>
-          <button class="tab" data-v="bundles" type="button">20. Bundle Margin</button>
+          <button class="tab" data-v="bundles" type="button">14. Bundle Margin</button>
           <button class="tab" data-v="scripts" type="button">15. Buyer Scripts</button>
         </div>
       </div>
@@ -362,11 +367,11 @@
       <div class="nav-group">
         <div class="nav-group-title">Audits, Attributes &amp; Diagnostics</div>
         <div class="tabs">
-          <button class="tab" data-v="audit" type="button">14. 100-Pt Listing Audit</button>
-          <button class="tab" data-v="apicheck" type="button">16. Etsy API Status</button>
-          <button class="tab" data-v="attrgap" type="button">17. Attribute Planner</button>
-          <button class="tab" data-v="recency" type="button">18. Recency &amp; Renewal</button>
-          <button class="tab" data-v="diversity" type="button">19. Tag Diversity</button>
+          <button class="tab" data-v="audit" type="button">16. 100-Pt Listing Audit</button>
+          <button class="tab" data-v="apicheck" type="button">17. Etsy v3 API Preflight</button>
+          <button class="tab" data-v="attrgap" type="button">18. Filter Attribute Planner</button>
+          <button class="tab" data-v="recency" type="button">19. Recency &amp; Renewal ROI</button>
+          <button class="tab" data-v="diversity" type="button">20. Tag Diversity Analyzer</button>
         </div>
       </div>
     </nav>
@@ -458,7 +463,12 @@
       bunSinglePrice: "12.00",
       bunSingleCogs: "1.00",
       bunPackSize: "3",
-      bunPackDiscount: "20"
+      bunPackDiscount: "20",
+      scrBuyer: "there",
+      recencyViews: "500",
+      recencyOrders: "15",
+      recencyNextViews: "100",
+      diversityTags: "wedding planner, wedding budget, wedding checklist, bride gift, bridal planner, digital planner, printable planner, budget template, expense tracker, guest list, wedding tracker, minimalist sheet, instant download"
     };
 
     try {
@@ -1120,4 +1130,327 @@
         const pctFee = 0.065 + 0.03 + off;
         const fixed = 0.20 + 0.25 + (parseFloat(app.rCogs) || 0) + (parseFloat(app.rShip) || 0) + target;
         const saleCheckout = fixed / (1 - pctFee);
-        const listPrice = (1 - disc / 100) > 0 ? saleCheckout / (1 - disc / 100) : saleCheckout
+        const listPrice = (1 - disc / 100) > 0 ? saleCheckout / (1 - disc / 100) : saleCheckout;
+        const salePrice = listPrice * (1 - disc / 100);
+        const fee = 0.45 + salePrice * pctFee;
+        const profit = salePrice - fee - (parseFloat(app.rCogs) || 0) - (parseFloat(app.rShip) || 0);
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Target Price &amp; Sale Calculator</div>
+            <div class="view-desc">Find the list price needed to keep your target profit after fees, costs, and a sale discount.</div>
+          </div>
+          <div class="grid-2">
+            <div><label>Target Profit per Order ($):</label><input type="number" step="0.01" id="rT" value="${escapeHtml(app.rTarget)}" /></div>
+            <div><label>Sale Discount (%):</label><input type="number" min="0" max="85" step="1" id="rD" value="${escapeHtml(app.rDiscount)}" /></div>
+            <div><label>Item Cost / COGS ($):</label><input type="number" min="0" step="0.01" id="rC" value="${escapeHtml(app.rCogs)}" /></div>
+            <div><label>Shipping Cost ($):</label><input type="number" min="0" step="0.01" id="rS" value="${escapeHtml(app.rShip)}" /></div>
+            <div><label>Offsite Ads Rate:</label>
+              <select id="rO">
+                <option value="0" ${off === 0 ? "selected" : ""}>0% (None)</option>
+                <option value="0.15" ${off === 0.15 ? "selected" : ""}>15%</option>
+                <option value="0.12" ${off === 0.12 ? "selected" : ""}>12%</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Recommended List Price</div><div class="kpi-val">$${listPrice.toFixed(2)}</div></div>
+            <div class="kpi"><div class="kpi-label">Price After Discount</div><div class="kpi-val">$${salePrice.toFixed(2)}</div></div>
+            <div class="kpi"><div class="kpi-label">Estimated Profit After Sale</div><div class="kpi-val">$${profit.toFixed(2)}</div></div>
+          </div>
+          <div class="helper">Estimate includes $0.20 listing and $0.25 payment-processing fixed fees, plus transaction, processing, and selected offsite-ad percentages. Actual fees can vary.</div>`;
+        [["rT", "rTarget"], ["rD", "rDiscount"], ["rC", "rCogs"], ["rS", "rShip"]].forEach(([id, key]) => {
+          document.getElementById(id).oninput = (e) => { app[key] = e.target.value; render(); };
+        });
+        document.getElementById("rO").onchange = (e) => { app.rOffsite = e.target.value; render(); };
+        return;
+      }
+
+      // 14. BUNDLE MARGIN SIMULATOR
+      if (app.view === "bundles") {
+        const unitPrice = Math.max(0, parseFloat(app.bunSinglePrice) || 0);
+        const unitCost = Math.max(0, parseFloat(app.bunSingleCogs) || 0);
+        const packSize = Math.max(1, Math.floor(parseFloat(app.bunPackSize) || 1));
+        const discount = Math.min(85, Math.max(0, parseFloat(app.bunPackDiscount) || 0));
+        const bundlePrice = unitPrice * packSize * (1 - discount / 100);
+        const bundleCost = unitCost * packSize;
+        const bundleFees = 0.45 + bundlePrice * (0.065 + 0.03);
+        const bundleProfit = bundlePrice - bundleCost - bundleFees;
+        const singleProfit = unitPrice - unitCost - 0.45 - unitPrice * (0.065 + 0.03);
+        const margin = bundlePrice > 0 ? (bundleProfit / bundlePrice) * 100 : 0;
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Bundle Margin Simulator</div>
+            <div class="view-desc">Compare a discounted multi-item bundle with selling one item, using estimated Etsy fees.</div>
+          </div>
+          <div class="grid-2">
+            <div><label>Single Item Price ($):</label><input type="number" min="0" step="0.01" id="bPrice" value="${escapeHtml(app.bunSinglePrice)}" /></div>
+            <div><label>Cost per Item ($):</label><input type="number" min="0" step="0.01" id="bCost" value="${escapeHtml(app.bunSingleCogs)}" /></div>
+            <div><label>Items in Bundle:</label><input type="number" min="1" step="1" id="bSize" value="${escapeHtml(app.bunPackSize)}" /></div>
+            <div><label>Bundle Discount (%):</label><input type="number" min="0" max="85" step="1" id="bDiscount" value="${escapeHtml(app.bunPackDiscount)}" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Bundle Price</div><div class="kpi-val">$${bundlePrice.toFixed(2)}</div></div>
+            <div class="kpi"><div class="kpi-label">Estimated Bundle Profit</div><div class="kpi-val">$${bundleProfit.toFixed(2)}</div></div>
+            <div class="kpi"><div class="kpi-label">Profit Margin</div><div class="kpi-val">${margin.toFixed(1)}%</div></div>
+          </div>
+          <div class="box">Estimated profit for ${packSize} single-item orders: $${(singleProfit * packSize).toFixed(2)}. Estimated bundle savings to the buyer: $${(unitPrice * packSize - bundlePrice).toFixed(2)}.</div>
+          <div class="helper">Fee estimate uses a $0.20 listing fee, 6.5% transaction fee, and 3% + $0.25 payment-processing fee. Shipping, taxes, and offsite ads are not included.</div>`;
+        [["bPrice", "bunSinglePrice"], ["bCost", "bunSingleCogs"], ["bSize", "bunPackSize"], ["bDiscount", "bunPackDiscount"]].forEach(([id, key]) => {
+          document.getElementById(id).oninput = (e) => { app[key] = e.target.value; render(); };
+        });
+        return;
+      }
+
+      // 15. BUYER REPLY SCRIPTS
+      if (app.view === "scripts") {
+        const templates = {
+          thanks: `Hi ${app.scrBuyer || "there"},\n\nThank you so much for your order of ${app.scrItem || "your item"}! I truly appreciate you supporting ${app.scrShop || "my shop"}. Please message me if you have any questions.\n\nWarmly,\n${app.scrShop || "The shop owner"}`,
+          digital: `Hi ${app.scrBuyer || "there"},\n\nThanks for your purchase! Your ${app.scrItem || "digital download"} is available in your Etsy account under Purchases and Reviews. If you have trouble finding or opening it, reply here and I’ll be happy to help.\n\nBest,\n${app.scrShop || "The shop owner"}`,
+          custom: `Hi ${app.scrBuyer || "there"},\n\nThanks for reaching out about ${app.scrItem || "a custom order"}. I’d be happy to help. Please send the details, preferred colors or wording, and any timing requirements, and I’ll confirm what’s possible before you order.\n\nBest,\n${app.scrShop || "The shop owner"}`,
+          shipping: `Hi ${app.scrBuyer || "there"},\n\nThanks for checking in about your order. Please see the latest tracking and delivery estimate in Etsy under Purchases and Reviews. Carrier scans can take a little time to update. If it still hasn’t arrived after the estimated delivery window, message me and I’ll help.\n\nBest,\n${app.scrShop || "The shop owner"}`,
+          review: `Hi ${app.scrBuyer || "there"},\n\nI hope you’re enjoying your ${app.scrItem || "purchase"}! If you have a moment, honest feedback about your experience helps my small shop. If anything isn’t right, please message me so I can try to help.\n\nThank you,\n${app.scrShop || "The shop owner"}`
+        };
+        const message = templates[app.scrType] || templates.thanks;
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Buyer Reply Scripts</div>
+            <div class="view-desc">Create a polite response draft. Review and personalize it before sending to a buyer.</div>
+          </div>
+          <div class="grid-2">
+            <div><label>Reply type:</label><select id="scrType">
+              <option value="thanks" ${app.scrType === "thanks" ? "selected" : ""}>Thank-you message</option>
+              <option value="digital" ${app.scrType === "digital" ? "selected" : ""}>Digital download help</option>
+              <option value="custom" ${app.scrType === "custom" ? "selected" : ""}>Custom order inquiry</option>
+              <option value="shipping" ${app.scrType === "shipping" ? "selected" : ""}>Shipping status</option>
+              <option value="review" ${app.scrType === "review" ? "selected" : ""}>Feedback request</option>
+            </select></div>
+            <div><label>Buyer name:</label><input id="scrBuyer" value="${escapeHtml(app.scrBuyer)}" /></div>
+            <div><label>Item:</label><input id="scrItem" value="${escapeHtml(app.scrItem)}" /></div>
+            <div><label>Shop name:</label><input id="scrShop" value="${escapeHtml(app.scrShop)}" /></div>
+          </div>
+          <label>Draft reply:</label><textarea id="scrMessage" rows="9">${escapeHtml(message)}</textarea>
+          <div class="btn-row"><button class="btn btn-accent" id="scrCopy" type="button">Copy Reply</button></div>
+          <div class="helper">This is a draft template, not an automatic message. Edit it to match the buyer’s situation and Etsy policies.</div>`;
+        ["scrType", "scrBuyer", "scrItem", "scrShop"].forEach((id) => {
+          document.getElementById(id).oninput = (e) => { app[id] = e.target.value; render(); };
+          document.getElementById(id).onchange = (e) => { app[id] = e.target.value; render(); };
+        });
+        document.getElementById("scrCopy").onclick = () => copyTxt(document.getElementById("scrMessage").value);
+        return;
+      }
+
+      // 16. 100-POINT LISTING AUDIT
+      if (app.view === "audit") {
+        const title = app.audTitle.trim();
+        const tags = app.audTags.split(/[,\n]+/).map((tag) => tag.trim()).filter(Boolean);
+        const uniqueTags = [...new Set(tags.map((tag) => tag.toLowerCase()))];
+        const description = app.audDesc.trim();
+        const titleWords = title.toLowerCase().split(/\s+/).filter((word) => word.length > 2).slice(0, 3);
+        const opening = description.slice(0, 160).toLowerCase();
+        const keywordInOpening = titleWords.filter((word) => opening.includes(word)).length;
+        const scoreParts = [
+          { label: "Title is present and within 140 characters", score: title.length > 0 && title.length <= 140 ? 10 : 0, max: 10 },
+          { label: "Title includes at least three words", score: title.split(/\s+/).filter(Boolean).length >= 3 ? 5 : 0, max: 5 },
+          { label: "Main title words appear near the beginning", score: titleWords.length ? Math.round((keywordInOpening / titleWords.length) * 5) : 0, max: 5 },
+          { label: "13 tags used", score: Math.min(15, Math.round((tags.length / 13) * 15)), max: 15 },
+          { label: "Tags are unique", score: tags.length ? Math.round((uniqueTags.length / tags.length) * 10) : 0, max: 10 },
+          { label: "Tags meet the 20-character limit", score: tags.length ? Math.round((tags.filter((tag) => tag.length <= 20).length / tags.length) * 10) : 0, max: 10 },
+          { label: "Description has at least 160 characters", score: description.length >= 160 ? 10 : Math.round((description.length / 160) * 10), max: 10 },
+          { label: "Title keywords appear in the opening", score: titleWords.length ? Math.round((keywordInOpening / titleWords.length) * 10) : 0, max: 10 },
+          { label: "Description is formatted for readability", score: /[\n•*-]/.test(description) ? 5 : 0, max: 5 },
+          { label: "Category is selected", score: app.attrCategory ? 5 : 0, max: 5 },
+          { label: "Audience and occasion attributes are filled", score: (app.attrRecipient ? 3 : 0) + (app.attrOccasion ? 2 : 0), max: 5 },
+          { label: "Description provides useful product details", score: description.length >= 300 ? 5 : description.length >= 120 ? 3 : 0, max: 5 }
+        ];
+        const score = scoreParts.reduce((sum, part) => sum + part.score, 0);
+        const issues = scoreParts.filter((part) => part.score < part.max);
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">100-Point Listing Audit</div>
+            <div class="view-desc">Review your title, tags, description, and selected attributes. The score is a checklist, not a prediction of Etsy ranking.</div>
+          </div>
+          <div class="grid-2">
+            <div><label>Listing title (max 140):</label><input id="audTitle" maxlength="140" value="${escapeHtml(app.audTitle)}" /></div>
+            <div><label>13 tags (comma-separated):</label><textarea id="audTags" rows="3">${escapeHtml(app.audTags)}</textarea></div>
+          </div>
+          <label>Description:</label><textarea id="audDesc" rows="6">${escapeHtml(app.audDesc)}</textarea>
+          <div class="kpi" style="margin-top:14px;"><div class="kpi-label">Checklist Score</div><div class="kpi-val">${score} / 100</div></div>
+          <table><thead><tr><th>Checklist item</th><th>Points</th></tr></thead><tbody>
+            ${scoreParts.map((part) => `<tr><td>${part.label}</td><td>${part.score} / ${part.max}</td></tr>`).join("")}
+          </tbody></table>
+          <div class="box">${issues.length ? `Suggested improvements: ${issues.slice(0, 5).map((part) => part.label.toLowerCase()).join("; ")}.` : "All checklist items are met."}</div>`;
+        [["audTitle", "audTitle"], ["audTags", "audTags"], ["audDesc", "audDesc"]].forEach(([id, key]) => {
+          document.getElementById(id).oninput = (e) => { app[key] = e.target.value; render(); };
+        });
+        return;
+      }
+
+      // 17. ETSY V3 API PREFLIGHT
+      if (app.view === "apicheck") {
+        const proxyUrl = (app.proxyUrl || "").trim();
+        const proxyIsValid = (() => {
+          try { return new URL(proxyUrl).protocol === "https:"; } catch (_) { return false; }
+        })();
+        const shopValid = /^\d+$/.test((app.myShopId || "").trim());
+        const hasToken = Boolean((app.oauthToken || "").trim());
+        const checks = [
+          ["HTTPS proxy URL", proxyIsValid, "Set a valid HTTPS URL in Auto-Writer & API Draft."],
+          ["Numeric Etsy Shop ID", shopValid, "Enter your Etsy Shop ID in My Shop & Listings or Auto-Writer."],
+          ["OAuth access token present", hasToken, "Configure an approved token in Auto-Writer & API Draft."],
+          ["API key kept server-side", true, "Store your Etsy keystring and client secret in your proxy, never in this page."],
+          ["Required OAuth scopes confirmed", false, "Confirm the token has the scopes needed by your proxy; this page cannot inspect token permissions."]
+        ];
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Etsy v3 API Preflight</div>
+            <div class="view-desc">Check the local setup before using a proxy. This preflight does not contact Etsy or transmit credentials.</div>
+          </div>
+          <div class="box">Your API key and client secret should stay on your server-side proxy. Never paste them into a public webpage.</div>
+          <table><thead><tr><th>Check</th><th>Status</th><th>Next step</th></tr></thead><tbody>
+            ${checks.map(([label, passed, next]) => `<tr><td>${label}</td><td><span class="badge ${passed ? "b-low" : "b-mid"}">${passed ? "Ready" : "Needs setup"}</span></td><td>${next}</td></tr>`).join("")}
+          </tbody></table>
+          <div class="helper">A green local check only confirms that a value is present and formatted as expected. It does not prove that Etsy has approved your app or that the token works.</div>`;
+        return;
+      }
+
+      // 18. FILTER ATTRIBUTE PLANNER
+      if (app.view === "attrgap") {
+        const attributes = [
+          ["Category", "attrCategory", ["Planners & Organizers", "Wall Art", "Jewelry", "Clothing", "Home Decor", "Craft Supplies"]],
+          ["Recipient", "attrRecipient", ["Engaged Couples", "Brides", "Teachers", "Students", "New Parents", "Pet Owners"]],
+          ["Occasion", "attrOccasion", ["Wedding / Engagement", "Birthday", "Mother's Day", "Graduation", "Housewarming", "Everyday"]],
+          ["Style", "attrStyle", ["Minimalist Modern", "Boho", "Vintage", "Rustic", "Scandinavian", "Whimsical"]],
+          ["Format / Material", "attrFormat", ["Google Sheets, Excel & PDF", "Printable PDF", "Digital Download", "Physical Product", "SVG / PNG"]]
+        ];
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Filter Attribute Planner</div>
+            <div class="view-desc">Plan relevant category and product attributes to help shoppers narrow their search. Confirm available Etsy options for your category.</div>
+          </div>
+          <div class="grid-2">${attributes.map(([label, key, values]) => `
+            <div><label>${label}:</label><select id="attr-${key}">
+              ${values.map((value) => `<option ${app[key] === value ? "selected" : ""}>${escapeHtml(value)}</option>`).join("")}
+            </select></div>`).join("")}</div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="kpi"><div class="kpi-label">Planned Attributes</div><div class="kpi-val">${attributes.filter(([, key]) => Boolean(app[key])).length} / ${attributes.length}</div></div>
+            <div class="kpi"><div class="kpi-label">Suggested Focus</div><div class="kpi-val" style="font-size:1rem;">Match category first, then choose only accurate buyer filters.</div></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-accent" id="attrToAudit" type="button">Review in Listing Audit</button></div>`;
+        attributes.forEach(([, key]) => {
+          document.getElementById(`attr-${key}`).onchange = (e) => { app[key] = e.target.value; render(); };
+        });
+        document.getElementById("attrToAudit").onclick = () => { app.view = "audit"; render(); };
+        return;
+      }
+
+      // 19. RECENCY & RENEWAL ROI
+      if (app.view === "recency") {
+        const listed = new Date(`${app.lastListedDate}T00:00:00`);
+        const ageDays = Number.isNaN(listed.getTime()) ? 0 : Math.max(0, Math.floor((Date.now() - listed.getTime()) / 86400000));
+        const cycle = Math.max(1, parseInt(app.renewalCycleDays, 10) || 30);
+        const renewals = Math.floor(ageDays / cycle);
+        const renewalFee = 0.20;
+        const totalRenewalCost = renewals * renewalFee;
+        const views = Math.max(0, parseFloat(app.recencyViews) || 0);
+        const orders = Math.max(0, parseFloat(app.recencyOrders) || 0);
+        const projectedViews = Math.max(0, parseFloat(app.recencyNextViews) || 0);
+        const conversion = views > 0 ? Math.min(1, orders / views) : 0;
+        const revenuePerOrder = Math.max(0, parseFloat(app.pPrice) || 0) + Math.max(0, parseFloat(app.pShipIn) || 0);
+        const profitPerOrder = Math.max(0, revenuePerOrder * (1 - 0.065 - 0.03 - (parseFloat(app.pOffsite) || 0)) - 0.45 - (parseFloat(app.pCogs) || 0) - (parseFloat(app.pShipOut) || 0));
+        const projectedProfit = projectedViews * conversion * profitPerOrder;
+        const projectedRoi = renewalFee > 0 ? ((projectedProfit - renewalFee) / renewalFee) * 100 : 0;
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Recency &amp; Renewal ROI</div>
+            <div class="view-desc">Estimate listing age, renewal fees, and a scenario ROI from your own views and order inputs.</div>
+          </div>
+          <div class="grid-2">
+            <div><label>Last listed / renewed:</label><input type="date" id="recDate" value="${escapeHtml(app.lastListedDate)}" /></div>
+            <div><label>Renewal cycle (days):</label><input type="number" min="1" id="recCycle" value="${escapeHtml(app.renewalCycleDays)}" /></div>
+            <div><label>Recent listing views:</label><input type="number" min="0" id="recViews" value="${escapeHtml(app.recencyViews)}" /></div>
+            <div><label>Orders from those views:</label><input type="number" min="0" id="recOrders" value="${escapeHtml(app.recencyOrders)}" /></div>
+            <div><label>Possible next-cycle views (estimate):</label><input type="number" min="0" id="recNext" value="${escapeHtml(app.recencyNextViews)}" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Listing Age</div><div class="kpi-val">${ageDays} days</div></div>
+            <div class="kpi"><div class="kpi-label">Estimated Renewals / Fees</div><div class="kpi-val">${renewals} / $${totalRenewalCost.toFixed(2)}</div></div>
+            <div class="kpi"><div class="kpi-label">Renewal Scenario ROI</div><div class="kpi-val">${projectedRoi.toFixed(0)}%</div></div>
+          </div>
+          <div class="box">Based on your inputs: ${(conversion * 100).toFixed(2)}% conversion, about ${(projectedViews * conversion).toFixed(1)} projected orders, and $${projectedProfit.toFixed(2)} estimated profit before the $${renewalFee.toFixed(2)} renewal fee.</div>
+          <div class="helper">Renewing does not guarantee extra views or better rank. The ROI uses your assumed next-cycle views and estimated per-order profit; actual Etsy fees and results vary.</div>`;
+        [["recDate", "lastListedDate"], ["recCycle", "renewalCycleDays"], ["recViews", "recencyViews"], ["recOrders", "recencyOrders"], ["recNext", "recencyNextViews"]].forEach(([id, key]) => {
+          document.getElementById(id).oninput = (e) => { app[key] = e.target.value; render(); };
+          document.getElementById(id).onchange = (e) => { app[key] = e.target.value; render(); };
+        });
+        return;
+      }
+
+      // 20. TAG DIVERSITY ANALYZER
+      if (app.view === "diversity") {
+        const tagList = String(app.diversityTags || "").split(/[,\n]+/).map((tag) => tag.trim().toLowerCase()).filter(Boolean);
+        const unique = [...new Set(tagList)];
+        const wordCounts = {};
+        tagList.forEach((tag) => tag.split(/\s+/).filter((word) => word.length > 2).forEach((word) => {
+          const stem = word.replace(/[^a-z0-9]/g, "").replace(/ies$/, "y").replace(/(es|s)$/, "");
+          if (stem) wordCounts[stem] = (wordCounts[stem] || 0) + 1;
+        }));
+        const repeatedWords = Object.entries(wordCounts).filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1]);
+        const invalid = tagList.filter((tag) => tag.length > 20);
+        const diversity = tagList.length ? Math.round((unique.length / tagList.length) * 100) : 0;
+        mount.innerHTML = `
+          <div class="view-header">
+            <div class="view-title">Tag Diversity Analyzer</div>
+            <div class="view-desc">Find duplicate tags, tags over Etsy’s 20-character limit, and repeated word stems.</div>
+          </div>
+          <label>Tags (one per line or comma-separated):</label>
+          <textarea id="divTags" rows="6">${escapeHtml(app.diversityTags)}</textarea>
+          <div class="grid-3">
+            <div class="kpi"><div class="kpi-label">Tags Entered</div><div class="kpi-val">${tagList.length} / 13</div></div>
+            <div class="kpi"><div class="kpi-label">Unique Tag Diversity</div><div class="kpi-val">${diversity}%</div></div>
+            <div class="kpi"><div class="kpi-label">Over 20 Characters</div><div class="kpi-val">${invalid.length}</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="box"><strong>Repeated words:</strong> ${repeatedWords.length ? repeatedWords.map(([word, count]) => `${escapeHtml(word)} (${count})`).join(", ") : "None detected."}</div>
+            <div class="box"><strong>Duplicate tags:</strong> ${tagList.length - unique.length ? `${tagList.length - unique.length} duplicate(s) found.` : "None detected."}</div>
+          </div>
+          <div class="btn-row"><button class="btn btn-accent" id="useVaultTags" type="button">Analyze 13-Tag Vault</button></div>`;
+        document.getElementById("divTags").oninput = (e) => { app.diversityTags = e.target.value; render(); };
+        document.getElementById("useVaultTags").onclick = () => { app.diversityTags = app.tags.join(", "); render(); };
+        return;
+      }
+
+      mount.innerHTML = `<div class="view-header"><div class="view-title">Tool not found</div><div class="view-desc">Choose a tool from the navigation.</div></div>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    document.querySelectorAll(".tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        app.view = button.dataset.v;
+        render();
+      });
+    });
+    document.getElementById("cpVaultBtn").addEventListener("click", () => copyTxt(app.tags.join(", ")));
+    document.getElementById("footerCopyVault").addEventListener("click", (event) => {
+      event.preventDefault();
+      copyTxt(app.tags.join(", "));
+    });
+    document.getElementById("footerResetVault").addEventListener("click", (event) => {
+      event.preventDefault();
+      app.tags = [];
+      render();
+      toast("Vault cleared");
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORE);
+      location.reload();
+    });
+
+    render();
+  </script>
+</body>
+</html>
